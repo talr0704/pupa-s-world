@@ -1,0 +1,240 @@
+:root { font-family: system-ui, sans-serif; color: #5b4054; background: #e8c8c4; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100svh; overflow: clip; }
+button,a { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible,a:focus-visible { outline: 3px solid #753c74; outline-offset: 4px; }
+.shop-header,.shop-footer {
+  position: absolute; z-index: 10; inset-inline: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px; gap: 6px; pointer-events: none;
+}
+.shop-header { top: 0; }
+.shop-footer { bottom: 0; justify-content: center; }
+.shop-header :is(a,button),.shop-footer button { pointer-events: auto; }
+.shop-header a,.shop-footer button,#tailor-instruction,#tailor-order,.shop-header h1 {
+  background: #fff7e9f2; border: 1px solid #b58b84;
+  border-radius: 14px; padding: 7px 12px; margin: 0;
+}
+.shop-header a { text-decoration: none; }
+.shop-header h1 { font-size: clamp(13px,2vw,21px); white-space: nowrap; }
+.shop-header [data-scene-editor-toggle-slot] .scene-motion-toggle { position: static; }
+#tailor-instruction,#tailor-order {
+  position: absolute; z-index: 9; top: 61px;
+  inset-inline: 0; margin-inline: auto; width: max-content;
+  max-width: calc(100% - 16px); text-align: center;
+  font-size: clamp(13px,1.6vw,18px);
+}
+#tailor-shop {
+  isolation: isolate; position: relative; width: 100%; height: 100svh; overflow: clip; direction: ltr;
+  --room: url('../../assets/scenes/tailor/background/cutting-workbench.png');
+  display: grid; place-items: center;
+  background: #edc5bd;
+}
+#tailor-room {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  --room-width: max(100%, calc(100svh * 16 / 9));
+  --table-edge: 0%;
+  --table-front: 0%;
+  background: var(--room) center / cover no-repeat;
+}
+#tailor-room::after { display:none; }
+#fitting-popa { display:none; }
+#fitting-popa .cat-floor-shadow { visibility: hidden; }
+#tailor-shop button,#tailor-notions {
+  border: 0; padding: 0; background: none;
+}
+#tailor-shop img { user-select: none; -webkit-user-drag: none; }
+.swatches {
+  position: absolute; z-index: 4; left: 15%; bottom: calc(var(--table-front) + 1.6%); transform: translateX(-50%);
+  display: flex; gap: clamp(5px,1vw,13px);
+}
+.swatches button { width: clamp(43px,6.3cqw,104px); border-radius: 8px !important; }
+.swatches img { width: 100%; display: block; pointer-events: none; }
+.swatches button[aria-pressed=true] img { filter: drop-shadow(0 0 5px #fffaac); }
+.swatches button:disabled { cursor: default; }
+#tailor-notions {
+  position: absolute; z-index: 3; width: clamp(36px,6cqw,99px);
+  left: 66%; bottom: calc(var(--table-front) + 1%);
+}
+#sewing-machine {
+  position: absolute; z-index: 4; left: 51%; bottom: calc(var(--table-front) + 4%); transform: translateX(-50%);
+  width: clamp(150px,28cqw,420px); aspect-ratio: 534/335;
+}
+#sewing-machine img { position: absolute; height: auto; pointer-events: none; }
+#machine-body { inset: 0; width: 100%; z-index: 3; }
+#machine-spool { width: 16%; top: -23%; left: 67%; z-index: 4; }
+#machine-wheel { width: 20%; left: 78%; top: 27%; z-index: 4; }
+#machine-needle { width: 6.4%; left: 30%; top: 44%; z-index: 1; }
+#machine-fabric { width: 22%; left: 21%; top: 54%; z-index: 4; transform: scaleY(.46); transform-origin: center; }
+#machine-spool { transform-origin: 50% 70%; }
+#machine-wheel { transform-origin: 50% 50%; }
+#machine-needle { transform-origin: center top; }
+#try-bow {
+  position: absolute; z-index: 5; left: 78%; bottom: calc(var(--table-front) + 1%);
+  width: clamp(61px,10cqw,160px); transform: translateX(-50%);
+}
+#try-bow img { display: block; width: 100%; pointer-events: none; }
+#sewing-machine:enabled,#try-bow { filter: drop-shadow(0 0 5px #fff7b2); }
+#sewing-machine:disabled { cursor: default; }
+[data-fabric-tone=coral] { filter: hue-rotate(60deg) saturate(1.25); }
+[data-fabric-tone=mint] { filter: hue-rotate(235deg) saturate(.8); }
+#fitted-bow {
+  position: absolute; width: 82px; height: auto; left: 264px; top: 64px; rotate: -12deg;
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+
+  #fitting-popa { left: 76%; bottom: calc(var(--table-edge) - 21px); }
+  #sewing-machine { left: 43%; bottom: calc(var(--table-front) + 9%); }
+  .swatches { left: 26%; bottom: calc(var(--table-front) + 1%); }
+  #tailor-notions { left: 68%; bottom: calc(var(--table-front) + 4%); }
+  #try-bow { left: 85%; bottom: calc(var(--table-front) + 1%); }
+}
+@media (max-height: 520px) {
+  #sewing-machine { width: clamp(125px,29cqw,270px); }
+  .shop-header,.shop-footer { padding-block: 4px; }
+  #tailor-instruction { top: 47px; padding-block: 4px; }
+}
+@media (max-width: 510px) {
+  .shop-header { padding-inline: 6px; }
+  .shop-header h1,.shop-header [data-scene-editor-toggle-slot] .scene-motion-toggle,.shop-header a { font-size: 11px; padding: 6px; }
+  #tailor-instruction { top: 48px; }
+}
+.swatches button, #try-bow { touch-action: none; }
+.swatches:has([data-held]) { z-index: 7; }
+.swatches button[data-held], #try-bow[data-held] { cursor: grabbing; }
+#try-bow[data-held] { z-index: 7; }
+#fitting-popa.fitting-in-motion { z-index: 6; }
+#fitting-popa.fitting-in-motion .popa-browser { overflow: visible; }
+#fitting-popa.drop-target { filter: drop-shadow(0 0 7px #fffbb1); }
+#sewing-machine.drop-target { filter: drop-shadow(0 0 7px #fffbb1); }
+
+#machine-seam {
+  position: absolute; z-index: 5; pointer-events: none;
+  left: 24%; top: 70%; width: 16%;
+  scale: var(--stitched, 0) 1;
+  transform-origin: left center;
+  border-top: 2px dashed #fff3d0;
+  filter: drop-shadow(0 1px #73436575) drop-shadow(0 0 1px #fff4d5);
+}
+
+#tailor-order { top: 61px; bottom: auto; }
+#tailor-order:not([hidden]) + #tailor-instruction { top: 104px; }
+@media (max-height: 520px), (max-width: 510px) {
+  #tailor-order { top: 48px; padding-block: 4px; }
+  #tailor-order:not([hidden]) + #tailor-instruction { top: 79px; }
+}
+
+#tailor-cuts {
+  position: absolute; z-index: 8; left: 2%; bottom: calc(var(--table-front) + 3%);
+  width:clamp(160px,22cqw,315px); height:clamp(66px,10cqw,130px); display:flex; gap:clamp(3px,.6cqw,8px); align-items:center;
+  padding:clamp(5px,.8cqw,10px); background:#fff5e8d9; border:2px dashed #b57791; border-radius:17px; box-shadow:0 5px 8px #63415433; direction:ltr;
+}
+#tailor-cuts button { flex:1; align-self:stretch; border:0; padding:0; border-radius:9px; color:transparent; font-size:0; background:#fffaf0 center/contain no-repeat; filter:drop-shadow(0 2px 1px #6b415544); }
+#tailor-cuts button[data-cut=bow]{background-image:url('../../assets/scenes/tailor/props/12-tailor-studio/images/part-21.png')}
+#tailor-cuts button[data-cut=peach]{background-image:url('../../assets/characters/popa/outfits/peach/parts/dress_body.png')}
+#tailor-cuts button[data-cut=lotus]{background-image:url('../../assets/characters/popa/outfits/lotus/parts/shirt_body.png')}
+#tailor-cuts button[data-cut=sakura]{background-image:url('../../assets/characters/popa/outfits/sakura/parts/skirt_body.png')}
+#tailor-cuts button[aria-pressed=true] { outline:3px solid #fff2a4; outline-offset:3px; filter:drop-shadow(0 0 5px #ffd76e) drop-shadow(0 2px 1px #6b415544); }
+#tailor-cuts:not([hidden]) ~ #tailor-instruction { top: 104px; }
+#tailor-order:not([hidden]) + #tailor-cuts:not([hidden]) { top: 104px; }
+#tailor-order:not([hidden]) + #tailor-cuts:not([hidden]) ~ #tailor-instruction { top: 148px; }
+#try-bow[data-garment]:not([data-garment=""],[data-skirt=true]) { width: clamp(48px, 7cqw, 110px); }
+#try-bow[data-garment]:not([data-garment=""],[data-skirt=true]) img { filter: none; }
+#try-bow[data-garment]:not([data-garment=""],[data-skirt=true])::after {
+  content: ''; pointer-events: none; position: absolute; inset: 0;
+  background-image: var(--garment-print),var(--garment-fabric);
+  background-position: center;background-size: 24px auto,24px auto;
+  mask: var(--garment-shape) center / 100% 100% no-repeat;
+  mix-blend-mode: multiply; opacity: .7;
+}
+#tailor-cutting-stage {
+  position:absolute; z-index:10; left:50%; top:51%; transform:translate(-50%,-50%);
+  width:min(66cqw,83svh); aspect-ratio:5/3; touch-action:none; user-select:none;
+  --lilac-cloth: radial-gradient(circle at 5px 5px,#fbe7f8 1.7px,transparent 2px) 0 0/20px 20px,#ca94e4;
+}
+#raw-fabric {
+  position:absolute; inset:0; border-radius:12px; isolation:isolate;
+  background:var(--lilac-cloth); border:3px solid #633970;
+  box-shadow:0 5px 8px #69435855;
+}
+#cut-path { position:absolute; inset:-3px; width:calc(100% + 6px); height:calc(100% + 6px); pointer-events:none; }
+#cut-outline,#cut-mark { fill:none; stroke-width:2; stroke-linejoin:round; }
+#cut-outline { stroke:#633970; stroke-dasharray:5 4; }
+#cut-mark { stroke:#ffebbf; stroke-dasharray:1; }
+#cut-point { fill:#fff6cd; stroke:#633970; stroke-width:1.5; }
+#fabric-hole,#tailor-shop #cut-piece { position:absolute; inset:28.89% 20% 26.67%; border-radius:2px; }
+#fabric-hole { background:#9c71b8; box-shadow:inset 0 0 0 2px #633970; }
+#tailor-shop #cut-piece { background:var(--lilac-cloth); box-shadow:0 0 0 2px #633970,0 4px 5px #69435855; touch-action:none; }
+#cut-piece[data-held] { cursor:grabbing; z-index:5; }
+#cutting-scissors {
+  position:absolute; z-index:4; width:27%; height:auto; pointer-events:none;
+  transform-origin:96.25% 50%; transform:translate(-96.25%,-50%) rotate(var(--cut-angle));
+  filter:drop-shadow(0 2px 2px #70405e66);
+}
+#cutting-scissors[data-started=false]:not([data-cutting]) {
+  left:22% !important; top:107% !important; transform:translate(-96.25%,-50%) rotate(-20deg);
+}
+.scissor-blade { transform-origin:0 0; }
+#tailor-pieces {
+  position:absolute; z-index:8; left:50%; bottom:10%; transform:translateX(-50%);
+  width:min(68cqw,62svh); height:min(16svh,28cqw); display:flex; gap:8px; direction:ltr;
+}
+#tailor-pieces .tailor-piece {
+  flex:1; min-width:0; background:var(--piece-art) center/contain no-repeat;
+  border-radius:8px; color:transparent; font-size:0; filter:drop-shadow(0 3px 2px #69435855); touch-action:none;
+}
+#tailor-pieces .tailor-piece:disabled { visibility:hidden; }
+#tailor-assembly {
+  position:absolute; z-index:7; left:50%; top:48%; transform:translate(-50%,-50%);
+  width:min(68cqw,78svh); aspect-ratio:2; pointer-events:none; touch-action:none;
+}
+#tailor-pieces[inert] + #tailor-assembly { opacity:0; }
+@media (prefers-reduced-motion:no-preference) {
+  #tailor-assembly { transition:opacity 150ms ease; }
+}
+#tailor-assembly.drop-target { filter:drop-shadow(0 0 6px #fff4a8); }
+#tailor-assembly[data-ready=true] { pointer-events:auto; cursor:crosshair; }
+.assembly-piece {
+  position:absolute; inset-block:0; background:var(--piece-art) center/100% 100% no-repeat; opacity:.27;
+}
+.assembly-piece[data-piece="0"] { left:0; width:38%; }
+.assembly-piece[data-piece="1"] { left:28.6667%; width:42.6667%; }
+.assembly-piece[data-piece="2"] { right:0; width:38%; }
+.assembly-piece[data-placed=true] { opacity:1; }
+.assembly-piece[data-placed=true]::after {
+  content:''; position:absolute; top:24%; left:50%; width:8px; height:8px;
+  border-radius:50%; background:#f6dc9b; border:1px solid #633970; box-shadow:1px 2px #71457066;
+}
+.seam-guide { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.seam-guide path { fill:none; stroke:#fff9e4; stroke-width:2.5; stroke-dasharray:4 3; }
+.seam-guide .stitched { stroke:#773d7e; stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--seam-progress,0)); }
+#tailor-assembly[data-seam="0"] .seam-right,#tailor-assembly[data-seam="1"] .seam-left:not(.stitched) { visibility:hidden; }
+#tailor-assembly[data-seam="1"] .seam-left.stitched { stroke-dashoffset:0; }
+#try-bow[data-skirt=true] { left:50%; top:48%; bottom:auto; width:min(68cqw,78svh); transform:translate(-50%,-50%); }
+.shop-footer { padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+
+#tailor-prints { position:absolute; z-index:8; left:31%; bottom:calc(var(--table-front) + 2%); display:flex; gap:5px; align-items:center; padding:5px 7px; border:1px solid #b58b84; border-radius:13px; background:#fff7e9ed; direction:rtl; }
+#tailor-prints button { border:1px solid #bb819f !important; border-radius:9px !important; padding:5px 8px !important; background:#fff0d8 !important; font-size:clamp(11px,1.4cqw,15px); }
+#tailor-prints button[aria-pressed=true] { background:#e7bed8 !important; box-shadow:0 0 0 2px #fff6ca; }
+@media (max-aspect-ratio:1/1){#tailor-prints{left:29%;bottom:calc(var(--table-front) + 17%);max-width:48%;flex-wrap:wrap}}
+@media (max-height: 520px), (max-width: 510px) {
+  #tailor-cuts { left:2%;bottom:calc(var(--table-front) + 2%);width:136px;height:58px; }
+  #tailor-cuts:not([hidden]) ~ #tailor-instruction,
+  #tailor-order:not([hidden]) + #tailor-cuts:not([hidden]) { top: 80px; }
+  #tailor-order:not([hidden]) + #tailor-cuts:not([hidden]) ~ #tailor-instruction { top: 114px; }
+}
+
+#tailor-shop[data-show-fitting=true] #fitting-popa {
+  display:block; position:absolute; z-index:6; right:6%; bottom:7%; left:auto;
+}
+@media (orientation:portrait) {
+  #tailor-shop[data-show-fitting=true] #fitting-popa { right:16%; bottom:16%; }
+}
+#tailor-shop[data-skirt=true] #tailor-notions { display:none; }

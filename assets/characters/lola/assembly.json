@@ -1,0 +1,464 @@
+{
+  "coordinates": "Pixels, origin top left. centerX/Y are image centers; pivotX/Y are independent world coordinates used for animation rotation.",
+  "canvas": {
+    "width": 900,
+    "height": 900
+  },
+  "transparentPadding": 0,
+  "layersBackToFront": [
+    {
+      "file": "Limbs/leg_left.png",
+      "centerX": 433,
+      "centerY": 665,
+      "pivotX": 431,
+      "pivotY": 641,
+      "clockwiseDegrees": 0,
+      "scaleX": 0.45,
+      "scaleY": 0.45,
+      "visible": true,
+      "locked": false,
+      "zIndex": 0
+    },
+    {
+      "file": "Limbs/leg_right.png",
+      "centerX": 518,
+      "centerY": 664,
+      "pivotX": 520,
+      "pivotY": 645,
+      "clockwiseDegrees": 0,
+      "scaleX": 0.45,
+      "scaleY": 0.45,
+      "visible": true,
+      "locked": false,
+      "zIndex": 1
+    },
+    {
+      "file": "Body/tail.png",
+      "centerX": 585,
+      "centerY": 625,
+      "pivotX": 576,
+      "pivotY": 615,
+      "clockwiseDegrees": -17,
+      "scaleX": 0.45,
+      "scaleY": 0.45,
+      "visible": true,
+      "locked": false,
+      "zIndex": 2
+    },
+    {
+      "file": "Body/torso.png",
+      "centerX": 479,
+      "centerY": 577,
+      "pivotX": 482,
+      "pivotY": 584,
+      "clockwiseDegrees": 0,
+      "scaleX": 0.55,
+      "scaleY": 0.55,
+      "visible": true,
+      "locked": false,
+      "zIndex": 3
+    },
+    {
+      "file": "Outfit/dress.png",
+      "centerX": 474,
+      "centerY": 567,
+      "pivotX": 474,
+      "pivotY": 567,
+      "clockwiseDegrees": 0,
+      "scaleX": 0.62,
+      "scaleY": 0.62,
+      "visible": true,
+      "locked": false,
+      "zIndex": 4
+    },
+    {
+      "file": "Accessories/bag.png",
+      "centerX": 578,
+      "centerY": 586,
+      "pivotX": 531,
+      "pivotY": 537,
+      "clockwiseDegrees": 0,
+      "scaleX": 0.45,
+      "scaleY": 0.45,
+      "visible": true,
+      "locked": false,
+      "zIndex": 5
+    },
+    {
+      "file": "Limbs/arm_right.png",
+      "centerX": 575,
+      "centerY": 549,
+      "pivotX": 546,
+      "pivotY": 538,
+      "clockwiseDegrees": -25,
+      "scaleX": 0.45,
+      "scaleY": 0.45,
+      "visible": true,
+      "locked": false,
+      "zIndex": 6
+    },
+    {
+      "file": "Limbs/arm_left.png",
+      "centerX": 375,
+      "centerY": 549,
+      "pivotX": 401,
+      "pivotY": 535,
+      "clockwiseDegrees": 20,
+      "scaleX": 0.45,
+      "scaleY": 0.45,
+      "visible": true,
+      "locked": false,
+      "zIndex": 7
+    },
+    {
+      "file": "Head/head.png",
+      "centerX": 480,
+      "centerY": 435,
+      "clockwiseDegrees": 0,
+      "zIndex": 8,
+      "pivotX": 480,
+      "pivotY": 526,
+      "scaleX": 1.07,
+      "scaleY": 1.07,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "file": "Head/ear_left.png",
+      "centerX": 298,
+      "centerY": 406,
+      "clockwiseDegrees": 13,
+      "zIndex": 9,
+      "pivotX": 340,
+      "pivotY": 381,
+      "scaleX": 1.12,
+      "scaleY": 1.12,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "file": "Head/ear_right.png",
+      "centerX": 656,
+      "centerY": 409,
+      "clockwiseDegrees": -2,
+      "zIndex": 10,
+      "pivotX": 608,
+      "pivotY": 370,
+      "scaleX": 1.12,
+      "scaleY": 1.12,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "file": "Head/wool_cap.png",
+      "centerX": 477,
+      "centerY": 321,
+      "clockwiseDegrees": 0,
+      "zIndex": 11,
+      "pivotX": 482,
+      "pivotY": 354,
+      "scaleX": 1.24,
+      "scaleY": 1.24,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "file": "Accessories/bow.png",
+      "centerX": 573,
+      "centerY": 290.5,
+      "clockwiseDegrees": 8,
+      "zIndex": 12,
+      "pivotX": 573,
+      "pivotY": 290.5,
+      "scaleX": 1,
+      "scaleY": 1,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "file": "Accessories/flower.png",
+      "centerX": 472,
+      "centerY": 561,
+      "clockwiseDegrees": -8,
+      "zIndex": 13,
+      "pivotX": 473,
+      "pivotY": 561,
+      "scaleX": 0.55,
+      "scaleY": 0.55,
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "sprites": [
+    {
+      "file": "Limbs/leg_left.png",
+      "artworkSize": [
+        85,
+        110
+      ],
+      "displaySize": [
+        85,
+        110
+      ]
+    },
+    {
+      "file": "Limbs/leg_right.png",
+      "artworkSize": [
+        69,
+        110
+      ],
+      "displaySize": [
+        69,
+        110
+      ]
+    },
+    {
+      "file": "Body/tail.png",
+      "artworkSize": [
+        98,
+        97
+      ],
+      "displaySize": [
+        98,
+        97
+      ]
+    },
+    {
+      "file": "Outfit/dress.png",
+      "artworkSize": [
+        245,
+        166
+      ],
+      "displaySize": [
+        245,
+        166
+      ]
+    },
+    {
+      "file": "Limbs/arm_left.png",
+      "artworkSize": [
+        85,
+        83
+      ],
+      "displaySize": [
+        85,
+        83
+      ]
+    },
+    {
+      "file": "Limbs/arm_right.png",
+      "artworkSize": [
+        74,
+        80
+      ],
+      "displaySize": [
+        74,
+        80
+      ]
+    },
+    {
+      "file": "Head/ear_left.png",
+      "artworkSize": [
+        135,
+        115
+      ],
+      "displaySize": [
+        135,
+        115
+      ]
+    },
+    {
+      "file": "Head/ear_right.png",
+      "artworkSize": [
+        145,
+        118
+      ],
+      "displaySize": [
+        145,
+        118
+      ]
+    },
+    {
+      "file": "Head/head.png",
+      "artworkSize": [
+        305,
+        212
+      ],
+      "displaySize": [
+        305,
+        212
+      ]
+    },
+    {
+      "file": "Head/wool_cap.png",
+      "artworkSize": [
+        281,
+        145
+      ],
+      "displaySize": [
+        281,
+        145
+      ]
+    },
+    {
+      "file": "Accessories/bow.png",
+      "artworkSize": [
+        147,
+        111
+      ],
+      "displaySize": [
+        147,
+        111
+      ]
+    },
+    {
+      "file": "Face/blush_left.png",
+      "artworkSize": [
+        67,
+        45
+      ],
+      "displaySize": [
+        67,
+        45
+      ]
+    },
+    {
+      "file": "Face/blush_right.png",
+      "artworkSize": [
+        55,
+        55
+      ],
+      "displaySize": [
+        55,
+        55
+      ]
+    },
+    {
+      "file": "Face/eye_open_left.png",
+      "artworkSize": [
+        56,
+        61
+      ],
+      "displaySize": [
+        56,
+        61
+      ]
+    },
+    {
+      "file": "Face/eye_happy_right.png",
+      "artworkSize": [
+        51,
+        45
+      ],
+      "displaySize": [
+        51,
+        45
+      ]
+    },
+    {
+      "file": "Face/nose.png",
+      "artworkSize": [
+        52,
+        40
+      ],
+      "displaySize": [
+        52,
+        40
+      ]
+    },
+    {
+      "file": "Face/mouth_happy.png",
+      "artworkSize": [
+        49,
+        65
+      ],
+      "displaySize": [
+        49,
+        65
+      ]
+    },
+    {
+      "file": "Accessories/flower.png",
+      "artworkSize": [
+        123,
+        109
+      ],
+      "displaySize": [
+        123,
+        109
+      ]
+    },
+    {
+      "file": "Face/eye_open_right.png",
+      "artworkSize": [
+        47,
+        53
+      ],
+      "displaySize": [
+        47,
+        53
+      ]
+    },
+    {
+      "file": "Face/eye_happy_left.png",
+      "artworkSize": [
+        52,
+        32
+      ],
+      "displaySize": [
+        52,
+        32
+      ]
+    },
+    {
+      "file": "Face/mouth_surprised.png",
+      "artworkSize": [
+        50,
+        65
+      ],
+      "displaySize": [
+        50,
+        65
+      ]
+    },
+    {
+      "file": "Face/mouth_closed.png",
+      "artworkSize": [
+        60,
+        55
+      ],
+      "displaySize": [
+        60,
+        55
+      ]
+    },
+    {
+      "file": "Face/brow_left.png",
+      "artworkSize": [
+        56,
+        29
+      ],
+      "displaySize": [
+        56,
+        29
+      ]
+    },
+    {
+      "file": "Face/brow_right.png",
+      "artworkSize": [
+        56,
+        25
+      ],
+      "displaySize": [
+        56,
+        25
+      ]
+    }
+  ],
+  "rigNotes": {
+    "parts": "Exactly two arms and two legs. Torso is separate from yellow dress. Arms are separate sprites; legs are exactly two independent sprites.",
+    "warning": "Generated replacement sprites are cleaner standalone components but final visual alignment should be tuned in editor.",
+    "torsoAsset": "Body/torso.png is the updated legless fluffy torso. All other parts are preserved from the supplied pack."
+  },
+  "exportedAt": "2026-12-28T12:08:05.040Z"
+}

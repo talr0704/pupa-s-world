@@ -1,0 +1,363 @@
+{
+  "canvas": [
+    800,
+    560
+  ],
+  "headPivot": [
+    400,
+    305
+  ],
+  "station": [
+    {
+      "selector": ".chair",
+      "file": "assets/scenes/salon/furniture/chair.png",
+      "position": [
+        240,
+        240
+      ],
+      "size": [
+        320,
+        326
+      ],
+      "layer": 1
+    },
+    {
+      "selector": ".cape",
+      "file": "assets/scenes/salon/character/cape.png",
+      "position": [
+        240,
+        285
+      ],
+      "size": [
+        320,
+        224
+      ],
+      "layer": 4
+    },
+    {
+      "selector": ".head",
+      "file": "assets/scenes/salon/character/head.png",
+      "position": [
+        245,
+        63
+      ],
+      "size": [
+        310,
+        260
+      ],
+      "layer": 5
+    },
+    {
+      "selector": ".mirror",
+      "file": "assets/scenes/salon/furniture/mirror.png",
+      "position": [
+        28,
+        154
+      ],
+      "size": [
+        170,
+        200
+      ],
+      "layer": 0
+    },
+    {
+      "selector": ".counter",
+      "file": "assets/scenes/salon/furniture/counter.png",
+      "position": [
+        602,
+        315
+      ],
+      "size": [
+        180,
+        179
+      ],
+      "layer": 0
+    },
+    {
+      "selector": ".neck",
+      "file": "assets/characters/popa/parts/torso.png",
+      "position": [
+        352,
+        270
+      ],
+      "size": [
+        96,
+        104
+      ],
+      "layer": 3
+    }
+  ],
+  "hair": {
+    "sourceCanvas": [
+      400,
+      400
+    ],
+    "displaySize": [
+      300,
+      300
+    ],
+    "anchor": [
+      200,
+      24
+    ],
+    "parts": [
+      {
+        "id": "bangs",
+        "joint": [
+          400,
+          82
+        ],
+        "layer": 7
+      },
+      {
+        "id": "side_left",
+        "joint": [
+          280,
+          125
+        ],
+        "layer": 6
+      },
+      {
+        "id": "side_right",
+        "joint": [
+          520,
+          125
+        ],
+        "layer": 6
+      },
+      {
+        "id": "back_left",
+        "joint": [
+          300,
+          105
+        ],
+        "layer": 2
+      },
+      {
+        "id": "back_right",
+        "joint": [
+          500,
+          105
+        ],
+        "layer": 2
+      }
+    ]
+  },
+  "scissors": {
+    "assembly": "assets/scenes/salon/props/scissors/assembly.json",
+    "animation": "assets/scenes/salon/props/scissors/animations/cut.json"
+  },
+  "workspaces": {
+    "wide": {
+      "canvas": [
+        800,
+        560
+      ],
+      "actor": [
+        0,
+        0
+      ],
+      "mirror": [
+        20,
+        80,
+        170,
+        200
+      ],
+      "counter": [
+        602,
+        350,
+        180,
+        179
+      ],
+      "shelf": [
+        608,
+        243,
+        176,
+        18
+      ],
+      "tray": [
+        627,
+        272,
+        145,
+        54
+      ],
+      "album": [
+        55,
+        408,
+        112,
+        94
+      ],
+      "tools": {
+        "water": [
+          609,
+          167,
+          48,
+          76
+        ],
+        "shampoo": [
+          669,
+          177,
+          49,
+          66
+        ],
+        "dryer": [
+          726,
+          178,
+          65,
+          67
+        ],
+        "scissors": [
+          598,
+          320,
+          78,
+          126
+        ],
+        "comb": [
+          679,
+          387,
+          48,
+          35
+        ],
+        "brush": [
+          735,
+          347,
+          43,
+          77
+        ],
+        "flower": [
+          652,
+          279,
+          50,
+          34
+        ],
+        "bow": [
+          718,
+          282,
+          52,
+          30
+        ]
+      },
+      "magazine": [
+        22,
+        304,
+        175,
+        88
+      ]
+    },
+    "portrait": {
+      "canvas": [
+        560,
+        740
+      ],
+      "actor": [
+        -120,
+        70
+      ],
+      "mirror": [
+        0,
+        86,
+        116,
+        136
+      ],
+      "counter": [
+        0,
+        306,
+        560,
+        555
+      ],
+      "shelf": [
+        0,
+        525,
+        560,
+        58
+      ],
+      "tray": [
+        249,
+        640,
+        270,
+        90
+      ],
+      "album": [
+        20,
+        310,
+        90,
+        75
+      ],
+      "tools": {
+        "water": [
+          26,
+          477,
+          65,
+          84
+        ],
+        "shampoo": [
+          153,
+          484,
+          62,
+          80
+        ],
+        "dryer": [
+          281,
+          485,
+          80,
+          80
+        ],
+        "scissors": [
+          421,
+          464,
+          90,
+          145
+        ],
+        "comb": [
+          28,
+          647,
+          78,
+          52
+        ],
+        "brush": [
+          163,
+          638,
+          53,
+          75
+        ],
+        "flower": [
+          279,
+          667,
+          80,
+          48
+        ],
+        "bow": [
+          416,
+          667,
+          80,
+          45
+        ]
+      },
+      "magazine": [
+        4,
+        233,
+        112,
+        56
+      ]
+    }
+  },
+  "outfit": {
+    "source": "assets/characters/popa/assembly.json",
+    "scale": 0.8,
+    "offset": [
+      217.7599853515625,
+      68
+    ],
+    "parts": [
+      "torso",
+      "shirt",
+      "pinafore",
+      "foot_left",
+      "foot_right"
+    ]
+  },
+  "shampoo": {
+    "assembly": "assets/scenes/salon/props/shampoo/assembly.json",
+    "animation": "assets/scenes/salon/props/shampoo/animations/pump.json"
+  }
+}

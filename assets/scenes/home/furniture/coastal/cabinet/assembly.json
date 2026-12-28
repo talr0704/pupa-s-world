@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "id": "home.coastal-cabinet",
+  "canvas": [
+    405,
+    350
+  ],
+  "parts": [
+    {
+      "id": "frame",
+      "label": "מסגרת",
+      "image": "assets/scenes/home/furniture/coastal/cabinet/images/frame.png",
+      "sourceSize": [
+        405,
+        350
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "position": [
+        0,
+        0
+      ],
+      "scale": 1,
+      "rotation": 0,
+      "layer": 1,
+      "parent": null
+    },
+    {
+      "id": "door-left",
+      "label": "דלת שמאל",
+      "image": "assets/scenes/home/furniture/coastal/cabinet/images/door-left.png",
+      "sourceSize": [
+        255,
+        290
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "position": [
+        30.429286644436516,
+        105.87609511889862
+      ],
+      "scale": 0.7,
+      "rotation": 0,
+      "layer": 2,
+      "parent": null,
+      "scaleY": 0.6,
+      "images": {
+        "closed": "assets/scenes/home/furniture/coastal/cabinet/images/door-left.png",
+        "half-open": "assets/scenes/home/furniture/coastal/cabinet/images/door-left-half-open.png",
+        "open": "assets/scenes/home/furniture/coastal/cabinet/images/door-left-open.png"
+      }
+    },
+    {
+      "id": "door-right",
+      "label": "דלת ימין",
+      "image": "assets/scenes/home/furniture/coastal/cabinet/images/door-right.png",
+      "sourceSize": [
+        260,
+        290
+      ],
+      "anchor": [
+        260,
+        0
+      ],
+      "position": [
+        376.62828535669587,
+        105.43804755944932
+      ],
+      "scale": 0.7,
+      "rotation": 0,
+      "layer": 3,
+      "parent": null,
+      "scaleY": 0.6,
+      "images": {
+        "closed": "assets/scenes/home/furniture/coastal/cabinet/images/door-right.png",
+        "half-open": "assets/scenes/home/furniture/coastal/cabinet/images/door-right-half-open.png",
+        "open": "assets/scenes/home/furniture/coastal/cabinet/images/door-right-open.png"
+      }
+    }
+  ]
+}

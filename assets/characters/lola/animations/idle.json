@@ -1,0 +1,621 @@
+{
+  "idle": {
+    "name": "נשימה עדינה",
+    "duration": 2.4,
+    "loop": true,
+    "keyframes": [
+      {
+        "id": "0-head",
+        "time": 0,
+        "part": "head",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 205
+        }
+      },
+      {
+        "id": "0-wool_cap",
+        "time": 0,
+        "part": "wool_cap",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 112
+        }
+      },
+      {
+        "id": "0-ear_left",
+        "time": 0,
+        "part": "ear_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 112,
+          "transformOriginY": 180
+        }
+      },
+      {
+        "id": "0-ear_right",
+        "time": 0,
+        "part": "ear_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 328,
+          "transformOriginY": 180
+        }
+      },
+      {
+        "id": "0-tail",
+        "time": 0,
+        "part": "tail",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 345,
+          "transformOriginY": 360
+        }
+      },
+      {
+        "id": "0-dress",
+        "time": 0,
+        "part": "dress",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 355
+        }
+      },
+      {
+        "id": "0-arm_left",
+        "time": 0,
+        "part": "arm_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 137,
+          "transformOriginY": 342
+        }
+      },
+      {
+        "id": "0-arm_right",
+        "time": 0,
+        "part": "arm_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 306,
+          "transformOriginY": 342
+        }
+      },
+      {
+        "id": "0-leg_left",
+        "time": 0,
+        "part": "leg_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 177,
+          "transformOriginY": 420
+        }
+      },
+      {
+        "id": "0-leg_right",
+        "time": 0,
+        "part": "leg_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 263,
+          "transformOriginY": 420
+        }
+      },
+      {
+        "id": "0-bow",
+        "time": 0,
+        "part": "bow",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 292,
+          "transformOriginY": 118
+        }
+      },
+      {
+        "id": "0-flower",
+        "time": 0,
+        "part": "flower",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 112,
+          "transformOriginY": 322
+        }
+      },
+      {
+        "id": "1.2-head",
+        "time": 1.2,
+        "part": "head",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": -2,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 205
+        }
+      },
+      {
+        "id": "1.2-wool_cap",
+        "time": 1.2,
+        "part": "wool_cap",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": -2,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 112
+        }
+      },
+      {
+        "id": "1.2-ear_left",
+        "time": 1.2,
+        "part": "ear_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 112,
+          "transformOriginY": 180
+        }
+      },
+      {
+        "id": "1.2-ear_right",
+        "time": 1.2,
+        "part": "ear_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 328,
+          "transformOriginY": 180
+        }
+      },
+      {
+        "id": "1.2-tail",
+        "time": 1.2,
+        "part": "tail",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 4,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 345,
+          "transformOriginY": 360
+        }
+      },
+      {
+        "id": "1.2-dress",
+        "time": 1.2,
+        "part": "dress",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1.015,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 355
+        }
+      },
+      {
+        "id": "1.2-arm_left",
+        "time": 1.2,
+        "part": "arm_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 137,
+          "transformOriginY": 342
+        }
+      },
+      {
+        "id": "1.2-arm_right",
+        "time": 1.2,
+        "part": "arm_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 306,
+          "transformOriginY": 342
+        }
+      },
+      {
+        "id": "1.2-leg_left",
+        "time": 1.2,
+        "part": "leg_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 177,
+          "transformOriginY": 420
+        }
+      },
+      {
+        "id": "1.2-leg_right",
+        "time": 1.2,
+        "part": "leg_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 263,
+          "transformOriginY": 420
+        }
+      },
+      {
+        "id": "1.2-bow",
+        "time": 1.2,
+        "part": "bow",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": -3,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 292,
+          "transformOriginY": 118
+        }
+      },
+      {
+        "id": "1.2-flower",
+        "time": 1.2,
+        "part": "flower",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 112,
+          "transformOriginY": 322
+        }
+      },
+      {
+        "id": "2.4-head",
+        "time": 2.4,
+        "part": "head",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 205
+        }
+      },
+      {
+        "id": "2.4-wool_cap",
+        "time": 2.4,
+        "part": "wool_cap",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 112
+        }
+      },
+      {
+        "id": "2.4-ear_left",
+        "time": 2.4,
+        "part": "ear_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 112,
+          "transformOriginY": 180
+        }
+      },
+      {
+        "id": "2.4-ear_right",
+        "time": 2.4,
+        "part": "ear_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 328,
+          "transformOriginY": 180
+        }
+      },
+      {
+        "id": "2.4-tail",
+        "time": 2.4,
+        "part": "tail",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 345,
+          "transformOriginY": 360
+        }
+      },
+      {
+        "id": "2.4-dress",
+        "time": 2.4,
+        "part": "dress",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 220,
+          "transformOriginY": 355
+        }
+      },
+      {
+        "id": "2.4-arm_left",
+        "time": 2.4,
+        "part": "arm_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 137,
+          "transformOriginY": 342
+        }
+      },
+      {
+        "id": "2.4-arm_right",
+        "time": 2.4,
+        "part": "arm_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 306,
+          "transformOriginY": 342
+        }
+      },
+      {
+        "id": "2.4-leg_left",
+        "time": 2.4,
+        "part": "leg_left",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 177,
+          "transformOriginY": 420
+        }
+      },
+      {
+        "id": "2.4-leg_right",
+        "time": 2.4,
+        "part": "leg_right",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 263,
+          "transformOriginY": 420
+        }
+      },
+      {
+        "id": "2.4-bow",
+        "time": 2.4,
+        "part": "bow",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 292,
+          "transformOriginY": 118
+        }
+      },
+      {
+        "id": "2.4-flower",
+        "time": 2.4,
+        "part": "flower",
+        "ease": "sine.inOut",
+        "values": {
+          "x": 0,
+          "y": 0,
+          "rotate": 0,
+          "scale": 1,
+          "scaleX": 1,
+          "scaleY": 1,
+          "opacity": 1,
+          "transformOriginX": 112,
+          "transformOriginY": 322
+        }
+      }
+    ]
+  }
+}

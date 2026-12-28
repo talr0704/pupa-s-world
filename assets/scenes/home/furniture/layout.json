@@ -1,0 +1,255 @@
+{
+  "version": 3,
+  "items": [
+    {
+      "id": "sofa",
+      "assembly": "assets/scenes/home/furniture/coastal/sofa/assembly.json",
+      "label": "ספת פופה",
+      "action": "rest",
+      "message": "פופה נחה על הספה שלה",
+      "layer": 1,
+      "interaction": "assets/scenes/home/furniture/coastal/sofa/interactions/sit.json"
+    },
+    {
+      "id": "wardrobe",
+      "assembly": "assets/scenes/home/furniture/coastal/cabinet/assembly.json",
+      "label": "ארונית צדפים",
+      "action": "wave",
+      "message": "מה נמצא היום בארונית?",
+      "layer": 1
+    },
+    {
+      "id": "floor-lamp",
+      "assembly": "assets/scenes/home/furniture/coastal/lamp/assembly.json",
+      "label": "מנורת צדף",
+      "action": "interact",
+      "message": "אור קטן ונעים ליד הארונית",
+      "layer": 3
+    },
+    {
+      "id": "window",
+      "label": "מסגרת החלון",
+      "action": "curious",
+      "message": "איזה יום יפה ליד הים",
+      "layer": 0,
+      "image": "assets/scenes/home/furniture/coastal/window/images/frame.png"
+    },
+    {
+      "id": "side-table",
+      "image": "assets/scenes/home/furniture/coastal/table/images/table.png",
+      "label": "שולחן הקריאה",
+      "action": "interact",
+      "message": "פופה מתיישבת ליד השולחן",
+      "layer": 2
+    },
+    {
+      "id": "wall-shelf",
+      "image": "assets/scenes/home/furniture/coastal/shelf/images/shelf.png",
+      "label": "מדף עץ",
+      "action": "curious",
+      "message": "פינה קטנה לדברים שפופה אוהבת",
+      "layer": 0
+    },
+    {
+      "id": "decor-shell",
+      "image": "assets/scenes/home/furniture/coastal/decor/images/shell.png",
+      "label": "צדף ורוד",
+      "action": "happy",
+      "message": "פופה מצאה צדף יפה!",
+      "layer": 2
+    },
+    {
+      "id": "window-curtain-left",
+      "image": "assets/scenes/home/furniture/coastal/window/images/curtain-left.png",
+      "label": "וילון שמאל",
+      "action": "curious",
+      "message": "פופה אוהבת את החלון שלה",
+      "layer": 0
+    },
+    {
+      "id": "window-curtain-right",
+      "image": "assets/scenes/home/furniture/coastal/window/images/curtain-right.png",
+      "label": "וילון ימין",
+      "action": "curious",
+      "message": "פופה אוהבת את החלון שלה",
+      "layer": 0
+    }
+  ],
+  "rugImage": "assets/scenes/home/furniture/coastal/rug/images/rug.png",
+  "wide": {
+    "canvas": [
+      1280,
+      820
+    ],
+    "items": {
+      "window": [
+        472,
+        192,
+        400,
+        302.9045643153527
+      ],
+      "sofa": [
+        66,
+        391,
+        350,
+        265.1515151515152
+      ],
+      "wardrobe": [
+        552,
+        440,
+        250,
+        222.82608695652172
+      ],
+      "floor-lamp": [
+        336,
+        504,
+        90,
+        120
+      ],
+      "side-table": [
+        300,
+        575,
+        150,
+        112.5
+      ],
+      "wall-shelf": [
+        213,
+        283,
+        230,
+        90
+      ],
+      "decor-shell": [
+        283,
+        239,
+        80,
+        80
+      ],
+      "window-curtain-left": [
+        494,
+        215,
+        153,
+        236.671875
+      ],
+      "window-curtain-right": [
+        701,
+        217,
+        160,
+        236.41791044776127
+      ],
+      "home-exit": [
+        1011,
+        240,
+        210,
+        359.2783505154639
+      ]
+    },
+    "rug": [
+      166,
+      620,
+      300,
+      98
+    ],
+    "layers": {
+      "sofa": 1,
+      "wardrobe": 1,
+      "floor-lamp": 3,
+      "window": 0,
+      "side-table": 2,
+      "wall-shelf": 0,
+      "decor-shell": 2,
+      "window-curtain-left": 1,
+      "window-curtain-right": 2,
+      "home-exit": 3,
+      "rug": 0
+    }
+  },
+  "portrait": {
+    "canvas": [
+      390,
+      792
+    ],
+    "items": {
+      "window": [
+        143.75,
+        157.5,
+        162.5,
+        123.05497925311202
+      ],
+      "sofa": [
+        10,
+        470,
+        200,
+        155
+      ],
+      "wardrobe": [
+        268,
+        455,
+        115,
+        105
+      ],
+      "floor-lamp": [
+        277,
+        424,
+        55,
+        70
+      ],
+      "side-table": [
+        226,
+        619,
+        150,
+        110
+      ],
+      "wall-shelf": [
+        10,
+        260,
+        130,
+        55
+      ],
+      "decor-shell": [
+        45,
+        228,
+        45,
+        50
+      ],
+      "window-curtain-left": [
+        104.6875,
+        149.6875,
+        65.625,
+        101.513671875
+      ],
+      "window-curtain-right": [
+        279.6875,
+        149.6875,
+        65.625,
+        96.96828358208955
+      ],
+      "home-exit": [
+        220.13,
+        384.12,
+        157.39,
+        269.28
+      ]
+    },
+    "rug": [
+      30,
+      700,
+      345,
+      65
+    ],
+    "layers": {
+      "sofa": 1,
+      "wardrobe": 1,
+      "floor-lamp": 3,
+      "window": 0,
+      "side-table": 2,
+      "wall-shelf": 0,
+      "decor-shell": 2,
+      "window-curtain-left": 0,
+      "window-curtain-right": 0,
+      "home-exit": 3,
+      "rug": 0
+    }
+  },
+  "background": "assets/scenes/home/background/coastal-room.png",
+  "revision": 2
+}

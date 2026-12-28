@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "salon.shampoo",
+  "canvas": [
+    110,
+    140
+  ],
+  "parts": [
+    {
+      "id": "pump",
+      "label": "ראש המשאבה",
+      "image": "assets/scenes/salon/props/shampoo/images/pump-head.png",
+      "sourceSize": [
+        340,
+        225
+      ],
+      "position": [
+        33,
+        -21
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "scale": 0.2,
+      "rotation": 0,
+      "layer": 5,
+      "parent": null
+    },
+    {
+      "id": "bottle",
+      "label": "בקבוק הסבון",
+      "image": "assets/scenes/salon/props/shampoo/images/shampoo-body.png",
+      "sourceSize": [
+        440,
+        455
+      ],
+      "position": [
+        0,
+        25
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "scale": 0.25,
+      "rotation": 0,
+      "layer": 2,
+      "parent": null
+    },
+    {
+      "id": "pump-base",
+      "label": "בסיס המשאבה",
+      "image": "assets/scenes/salon/props/shampoo/images/pump-base.png",
+      "sourceSize": [
+        285,
+        235
+      ],
+      "position": [
+        28,
+        13
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "scale": 0.2,
+      "rotation": 0,
+      "layer": 3,
+      "parent": null
+    }
+  ]
+}

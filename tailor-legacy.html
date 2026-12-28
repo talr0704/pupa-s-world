@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>חנות התפירה של פופה</title>
+  <link rel="stylesheet" href="popa-browser.css">
+  <link rel="stylesheet" href="game/tailor/tailor.css?v=tailor-skirt-spread-1">
+  <script type="module" src="shared/scene-motion.js?v=tailor1"></script>
+</head>
+<body>
+  <header class="shop-header">
+    <a href="world.html?scene=shops">לרחוב</a>
+    <h1>חנות התפירה</h1>
+    <div data-scene-editor-toggle-slot></div>
+  </header>
+  <p id="tailor-order" hidden></p>
+  <div id="tailor-cuts" role="group" aria-label="גזרת הבגד" hidden>
+    <button type="button" data-cut="bow" aria-pressed="false">פפיון</button>
+    <button type="button" data-cut="peach" aria-pressed="false">שמלה</button>
+    <button type="button" data-cut="lotus" aria-pressed="false">חולצה</button>
+    <button type="button" data-cut="sakura" aria-pressed="true">חצאית</button>
+  </div>
+  <p id="tailor-instruction" role="status" aria-live="polite">טוענים את חנות התפירה…</p>
+  <main id="tailor-shop" aria-label="חנות התפירה">
+    <div id="tailor-room">
+    <div id="fitting-popa" aria-label="פופה"></div>
+    <div class="swatches" role="group" aria-label="בחירת בד">
+      <button type="button" data-fabric="coral" aria-label="בד משובץ ורוד"><img src="assets/scenes/tailor/props/12-tailor-studio/images/part-16.png" alt=""></button>
+      <button type="button" data-fabric="mint" aria-label="בד ירוק מנוקד"><img src="assets/scenes/tailor/props/12-tailor-studio/images/part-17.png" alt=""></button>
+      <button type="button" data-fabric="lilac" aria-label="בד לילך"><img src="assets/scenes/tailor/props/12-tailor-studio/images/part-18.png" alt=""></button>
+    </div>
+    <section id="tailor-cutting-stage" aria-label="גזירת בד" hidden>
+      <div id="raw-fabric" aria-label="בד לילך גולמי">
+        <svg id="cut-path" viewBox="0 0 300 180" aria-hidden="true">
+          <path id="cut-outline" d="M60 52 H240 V132 H60 Z"/>
+          <path id="cut-mark" d="M60 52 H240 V132 H60 Z" pathLength="1"/>
+          <circle id="cut-point" cx="60" cy="52" r="4"/>
+        </svg>
+        <span id="fabric-hole" aria-hidden="true" hidden></span>
+        <button id="cut-piece" type="button" aria-label="חתיכת בד גזורה" hidden></button>
+      </div>
+      <svg id="cutting-scissors" data-scene-motion="cutting-scissors" viewBox="-48 -24 80 48" role="img" aria-label="מספריים">
+        <g id="scissor-upper" class="scissor-blade" data-motion-part="upper-blade">
+          <path d="M-20 -5L29 -4Q22 2 0 3L-20 1Z" fill="#ded7e3" stroke="#67556f" stroke-width="1.6"/>
+          <ellipse cx="-29" cy="-2" rx="10" ry="7" fill="none" stroke="#904a90" stroke-width="4"/>
+        </g>
+        <g id="scissor-lower" class="scissor-blade" data-motion-part="lower-blade">
+          <path d="M-20 5L29 4Q22 -2 0 -3L-20 -1Z" fill="#f6edf4" stroke="#67556f" stroke-width="1.6"/>
+          <ellipse cx="-29" cy="2" rx="10" ry="7" fill="none" stroke="#aa62a7" stroke-width="4"/>
+        </g>
+        <circle r="3" fill="#8e768f" stroke="#5f4967"/>
+      </svg>
+    </section>
+    <div id="tailor-pieces" data-scene-motion="skirt-panels" role="group" aria-label="חלקי הגזרה" hidden></div>
+    <div id="tailor-assembly" aria-label="תבנית להרכבת החצאית" hidden></div>
+    <div id="tailor-prints" role="group" aria-label="הדפס לבגד" hidden>
+      <span>הדפס:</span>
+      <button type="button" data-print="dots" aria-pressed="true">נקודות</button>
+      <button type="button" data-print="stripes" aria-pressed="false">פסים</button>
+      <button type="button" data-print="hearts" aria-pressed="false">לבבות</button>
+    </div>
+    <img id="tailor-notions" src="assets/scenes/tailor/props/12-tailor-studio/images/part-12.png" alt="">
+    <button id="sewing-machine" data-scene-motion="sewing-machine" type="button" aria-label="להפעיל את מכונת התפירה" disabled>
+      <img id="machine-needle" src="assets/scenes/tailor/props/12-tailor-studio/images/part-03.png" alt="">
+      <img id="machine-fabric" src="assets/scenes/tailor/props/12-tailor-studio/images/part-18.png" alt="" hidden>
+      <span id="machine-seam" data-motion-part="seam" data-scene-motion-secondary aria-hidden="true" hidden></span>
+      <img id="machine-body" src="assets/scenes/tailor/props/12-tailor-studio/images/part-01.png" alt="">
+      <img id="machine-wheel" src="assets/scenes/tailor/props/12-tailor-studio/images/part-02.png" alt="">
+      <img id="machine-spool" src="assets/scenes/tailor/props/12-tailor-studio/images/part-04.png" alt="">
+    </button>
+    <button id="try-bow" type="button" aria-label="למדוד את הסרט על פופה" hidden>
+      <img id="finished-bow" src="assets/scenes/tailor/props/12-tailor-studio/images/part-21.png" alt="">
+    </button>
+    </div>
+  </main>
+  <footer class="shop-footer">
+    <button id="restart-tailor" type="button" hidden>לעצב פריט נוסף</button>
+  </footer>
+  <script src="vendor/gsap.min.js"></script>
+  <script type="module" src="game/tailor/tailor.js?v=tailor-skirt-spread-1"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "prop": "salon.scissors",
+  "id": "cut",
+  "duration": 1,
+  "easing": "ease-in-out",
+  "tracks": [
+    {
+      "part": "blade-left",
+      "keys": [
+        {
+          "time": 0,
+          "x": 0,
+          "y": 0,
+          "rotation": -1
+        },
+        {
+          "time": 0.499,
+          "x": 0,
+          "y": 0,
+          "rotation": 32
+        },
+        {
+          "time": 1,
+          "x": 0,
+          "y": 0,
+          "rotation": -3
+        }
+      ]
+    },
+    {
+      "part": "blade-right",
+      "keys": [
+        {
+          "time": 0,
+          "x": 0.0003551088777271616,
+          "y": 0.00038693467335804144,
+          "rotation": -9
+        },
+        {
+          "time": 0.499,
+          "x": 0.6803551088777269,
+          "y": 0.5103869346733632,
+          "rotation": -35
+        },
+        {
+          "time": 1,
+          "x": 1.3633551088777338,
+          "y": 1.0223869346733636,
+          "rotation": -8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "approved",
+  "gameEnabled": true,
+  "clips": "studio-drafts.json",
+  "headFollowers": [
+    "hat",
+    "tie",
+    "eye_open_left",
+    "eye_open_right",
+    "brow_left",
+    "brow_right",
+    "beak_closed"
+  ],
+  "approvedClips": [
+    "idle",
+    "wave",
+    "happy",
+    "curious",
+    "walk",
+    "talk",
+    "rest"
+  ],
+  "source": "source-art/characters/momo/animations/user-corrected.json",
+  "expressionTracks": true,
+  "gameClips": "approved.json"
+}

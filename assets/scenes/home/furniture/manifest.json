@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "layout": "assets/scenes/home/furniture/layout.json",
+  "items": [
+    {
+      "id": "sofa",
+      "assembly": "assets/scenes/home/furniture/coastal/sofa/assembly.json",
+      "label": "ספת פופה",
+      "action": "rest",
+      "message": "פופה נחה על הספה שלה"
+    },
+    {
+      "id": "wardrobe",
+      "assembly": "assets/scenes/home/furniture/coastal/cabinet/assembly.json",
+      "label": "ארונית צדפים",
+      "action": "wave",
+      "message": "מה נמצא היום בארונית?"
+    },
+    {
+      "id": "floor-lamp",
+      "assembly": "assets/scenes/home/furniture/coastal/lamp/assembly.json",
+      "label": "מנורת צדף",
+      "action": "interact",
+      "message": "אור קטן ונעים ליד הארונית"
+    },
+    {
+      "id": "window",
+      "assembly": "assets/scenes/home/furniture/coastal/window/assembly.json",
+      "label": "חלון לים",
+      "action": "curious",
+      "message": "איזה יום יפה ליד הים"
+    },
+    {
+      "id": "side-table",
+      "image": "assets/scenes/home/furniture/coastal/table/images/table.png",
+      "label": "שולחן הקריאה",
+      "action": "interact",
+      "message": "פופה מתיישבת ליד השולחן"
+    },
+    {
+      "id": "wall-shelf",
+      "image": "assets/scenes/home/furniture/coastal/shelf/images/shelf.png",
+      "label": "מדף עץ",
+      "action": "curious",
+      "message": "פינה קטנה לדברים שפופה אוהבת"
+    },
+    {
+      "id": "decor-shell",
+      "image": "assets/scenes/home/furniture/coastal/decor/images/shell.png",
+      "label": "צדף ורוד",
+      "action": "happy",
+      "message": "פופה מצאה צדף יפה!"
+    }
+  ],
+  "rug": "assets/scenes/home/furniture/coastal/rug/images/rug.png",
+  "sources": [
+    "source-art/home/coastal/furniture-sheet.png",
+    "source-art/home/coastal/windows-sheet.png"
+  ]
+}

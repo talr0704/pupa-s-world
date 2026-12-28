@@ -1,0 +1,185 @@
+:root{color:#583e30;background:#fff8ed;font-family:system-ui,sans-serif}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;height:100svh;display:flex;flex-direction:column;overflow:hidden}button,a,select,input{font:inherit;color:inherit}button,a{touch-action:manipulation}button,a,select{border:2px solid #c09a75;border-radius:12px;background:#fff8eb;padding:9px 14px;text-decoration:none;cursor:pointer;min-height:44px}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ab799c;outline-offset:2px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px}nav{display:flex;gap:8px;padding:6px 12px;overflow-x:auto;flex:none}nav button{white-space:nowrap}nav button[aria-current=true]{background:#ddecdb;border-color:#77956f}main{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#f7eddc}#objects{position:absolute;inset:0}#objects button{position:absolute;padding:0;min-height:0;border:0;border-radius:0;background:none;transform-origin:center;touch-action:none}#objects img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}#objects button[aria-pressed=true]{outline:2px dashed #b574a0;outline-offset:4px}#popa{position:absolute;left:3%;bottom:3%;pointer-events:none;z-index:900}.shelf{flex:none;background:#fff7e8;border-top:2px solid #d7bfa2;padding:8px 12px}.shelf-heading{display:flex;align-items:center;gap:8px;overflow:auto}.shelf-heading label{white-space:nowrap}#groups{max-width:250px}#items{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 3px;min-height:115px}#items button{flex:0 0 100px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:6px;font-size:12px}#items img{width:85px;height:72px;object-fit:contain;pointer-events:none}#status{margin:0;padding:6px 14px;min-height:32px;font-size:13px;background:#f0e4d4}#inspector{position:absolute;z-index:1000;top:8px;left:8px;width:190px;max-height:75%;overflow:auto;padding:10px;background:#fff7e9f2;border:2px solid #c09a75;border-radius:12px}#inspector label{display:block}#inspector input{width:100%}#inspector button{display:block;width:100%;margin-top:6px;font-size:13px}.shop-label{position:absolute;top:3%;right:4%;font-size:18px;font-weight:700;background:#fff8ede8;border-radius:12px;padding:10px}
+@media(max-width:700px){header{padding:6px 8px;font-size:14px}button,a,select{padding:7px 9px;font-size:13px}nav{padding:4px 8px}#items button{flex-basis:85px}#items img{width:70px;height:60px}#items{min-height:100px}.shelf{padding:6px}#groups{max-width:150px}#inspector{width:155px}.shop-label{font-size:14px;max-width:70%}}
+@media(max-height:520px){header{padding:3px 8px}header button,header a,nav button{min-height:36px;padding:5px 9px}nav{padding:3px 8px}.shelf{position:absolute;bottom:0;right:0;left:0;background:#fff7e8ee}#items{min-height:72px}#items img{height:36px}#items button{flex-basis:85px;font-size:10px}#stage{margin-bottom:128px}#status{font-size:11px;min-height:24px}#popa{left:1%}}
+
+#stage[data-scene=garden]{background:#b8d56d url('../../assets/scenes/garden/background/sunny-garden.png') center/contain no-repeat}
+#stage[data-scene=bakery] {
+  background: #e8b47d url('../../assets/scenes/bakery/מטבח צבעוני עם משטח עץ מואר.png') center / contain no-repeat;
+}
+[data-scene-editor-toggle-slot] .scene-motion-toggle {
+  position: static;
+  min-height: 44px;
+  box-shadow: none;
+}
+
+@media (max-width: 700px), (max-height: 520px) {
+  [data-scene-editor-toggle-slot] .scene-motion-toggle {
+    min-height: 36px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
+
+.world-tools { display: flex; align-items: center; gap: 6px; }
+#street-backdrop { display: none; }
+body[data-motion-world=shops] > header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  pointer-events: none;
+}
+body[data-motion-world=shops] > header :is(a,button) { pointer-events: auto; }
+body[data-motion-world=shops] #title {
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: #fff8e9e8;
+}
+#stage[data-scene=shops] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: clip;
+  --street-image: url('../../assets/scenes/shops/background/neighborhood-panorama.webp');
+  background: linear-gradient(#6fc6ee, #82cfef 33%, #92d6f1);
+  direction: ltr;
+  isolation: isolate;
+}
+#stage[data-scene=shops] :is(#street-backdrop,#objects) {
+  width: var(--street-width, 100%);
+  transform: translateX(var(--street-x, 0));
+}
+#stage[data-scene=shops] #street-backdrop {
+  display: block;
+  position: absolute;
+  top: var(--street-top, 0);
+  height: var(--street-height, 100%);
+  background: var(--street-image) center / 100% 100% no-repeat;
+}
+#stage[data-scene=shops] #popa { bottom: auto; transform: translate(-50%, -96%); }
+#stage[data-scene=shops] #popa[data-facing=left] .popa-browser { transform: scaleX(-1); }
+#stage[data-scene=shops] .cat-floor-shadow { background: #79523641; }
+#career-board{position:absolute;left:clamp(8px,2vw,22px);bottom:52px;z-index:910;width:min(265px,55vw);direction:rtl;text-align:center;filter:drop-shadow(0 6px 2px #65422960)}
+#career-board::after{content:"";position:absolute;width:12px;height:55px;bottom:-49px;left:calc(50% - 6px);z-index:-1;background:linear-gradient(90deg,#855a39,#cda275,#855a39);border:2px solid #65422d;border-radius:5px}
+#career-board-toggle,#career-board-body{width:100%;border:4px solid #845735;border-radius:13px;background:#435a4d;color:#fff6d9;box-shadow:inset 0 0 0 3px #b88a5d}
+#career-board-toggle{font-weight:800;font-size:17px;min-height:50px;text-shadow:1px 2px #253e35}
+#career-board-body{margin-top:4px;padding:12px 9px;font-size:13px;line-height:1.4}#career-board-body strong{font-size:17px}#career-board-body p{margin:9px 0}
+#career-board-body button,#career-board-body a{display:block;width:100%;min-height:38px;margin-top:6px;padding:6px;border:2px solid #764d34;border-radius:11px;background:#f6ddb3;color:#573826;text-decoration:none;font-weight:700}
+#career-board-body button:disabled{opacity:.65;background:#e3d5b9}#career-choices{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}#career-choices button{font-size:12px;margin:0}
+@media(max-width:700px){#career-board{bottom:52px;width:min(210px,52vw)}#career-board-toggle{font-size:13px;min-height:38px}#career-board-body{font-size:12px;padding:7px}}
+#stage[data-scene=shops] #objects button { touch-action: manipulation; }
+body[data-street-arranging=true] #stage[data-scene=shops] #objects button { touch-action: none; }
+body[data-motion-world=shops] > #locations {
+  position: absolute;
+  inset: 57px 0 auto;
+  z-index: 11;
+}
+body[data-motion-world=shops] .shelf {
+  position: absolute;
+  z-index: 12;
+  inset: auto 0 0;
+}
+body[data-motion-world=shops] #inspector { top: 105px; }
+body[data-motion-world=shops] #status {
+  position: absolute;
+  inset: auto auto 16px 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  width: max-content;
+  max-width: calc(100% - 145px);
+  border: 1px solid #bb9163;
+  border-radius: 14px;
+  background: #fff8ecee;
+  pointer-events: none;
+}
+body[data-street-arranging=true] #status { bottom: 178px; }
+#street-controls {
+  position: absolute;
+  z-index: 9;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+}
+body[data-street-arranging=true] #street-controls { bottom: 178px; }
+#street-controls button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 14px;
+  font-size: 24px;
+  touch-action: none;
+  background: #fff8eaf2;
+  user-select: none;
+}
+#objects .shop-door,
+#objects .shop-window-display {
+  position: absolute;
+  pointer-events: none;
+}
+#objects .shop-door {
+  left: 65.9%;
+  top: 43%;
+  width: 17.7%;
+  height: 51%;
+  object-fit: fill;
+  clip-path: polygon(0 24%, 5% 15%, 16% 8%, 29% 3%, 43% 0, 58% 0, 73% 4%, 86% 10%, 96% 19%, 100% 25%, 100% 100%, 0 100%);
+}
+#objects .shop-door-open { opacity: 0; }
+#objects [data-door-open=true] .shop-door-open { opacity: 1; }
+#objects .shop-window-display {
+  left: 26%;
+  top: 57%;
+  width: 19%;
+  height: 22%;
+  object-position: center bottom;
+  filter: drop-shadow(0 2px 3px #35201870);
+}
+#objects [data-store=tailor-front] .shop-window-display { left: 28%; top: 53%; height: 26%; }
+
+@media(max-width: 700px) {
+  body[data-motion-world=shops] > header { gap: 4px; }
+  body[data-motion-world=shops] > header :is(a,button) { font-size: 11px; padding-inline: 6px; min-height: 34px; }
+  body[data-motion-world=shops] #title { font-size: 12px; padding-inline: 5px; }
+  body[data-motion-world=shops] #status { font-size: 11px; inset: auto auto 10px 8px; transform: none; }
+  #street-controls { right: 8px; bottom: 8px; }
+}
+#stage[data-scene=shops] #popa[data-facing=left] .lola-browser{transform:scaleX(-1)}
+
+.world-tools,#title,.scene-motion-toggle{display:none!important}.street-wallet{display:flex;align-items:center;gap:7px;background:#fff7e5;border:2px solid #c99b62;border-radius:30px;padding:4px 12px}.street-wallet img{width:32px;height:32px;object-fit:contain}#objects .simple-door{background:linear-gradient(90deg,#49372c,#86634b);border:3px solid #b38b64;border-radius:45% 45% 0 0}#objects [data-store=garden-gate] .simple-door,#objects [data-store=home-door] .simple-door{inset:10%;width:80%;height:90%}#career-board-toggle,#career-board-body{background:linear-gradient(110deg,#b67b49,#e4b77e 45%,#b77c48);color:#563821;border-color:#815233;box-shadow:inset 0 0 0 3px #f0cc94;text-shadow:none}#career-board-body{background:#fff0d2}
+
+#street-npcs{position:absolute;inset:0;width:var(--street-width);transform:translateX(var(--street-x));pointer-events:none;z-index:850}.street-npc{position:absolute;transform:translate(-50%,-95%);background:none;border:0;padding:0;pointer-events:auto}.npc-speech{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:170px;background:#fff6df;border:2px solid #b88a5d;border-radius:15px;padding:9px;direction:rtl}.story-npc{background:none;border:0}.story-overlay{position:absolute;inset:0;z-index:3000;display:grid;place-items:center;background:#fff4dfbb}.story-conversation{background:#fff7e7;border:2px solid #b88a5d;border-radius:20px;padding:20px;max-width:440px;direction:rtl}
+
+.street-wallet{background:none;border:0;border-radius:0;padding:0;box-shadow:none;color:#654323;text-shadow:0 1px 2px #fff}.street-wallet img{width:36px;height:36px}.street-npc{min-height:0;border:0;background:none;box-shadow:none}.street-npc:hover{background:none}.street-npc .npc-speech{white-space:normal}#stage[data-scene=shops] #street-backdrop{background-size:auto 100%;background-repeat:repeat-x}#stage[data-scene=shops] #milli-npc{background:none;border:0;padding:0;box-shadow:none}#stage[data-scene=shops] #status{display:none}
+
+#objects .custom-world-door{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}#objects [data-store=garden-gate] .custom-world-door{height:125%;top:-25%}
+
+/* One 4:1 illustration fills the 3600 × 900 street without tiling. */
+#stage[data-scene=shops] #street-backdrop{background-size:100% 100%;background-position:left bottom;background-repeat:no-repeat}
+#stage[data-scene=shops] #street-npcs{left:0;right:auto}
+#stage[data-scene=shops] #milli-npc{min-height:0;right:auto;bottom:auto}
+#stage[data-scene=shops] #popa{left:0;right:auto}
+
+/* Full panorama repeats horizontally as the longer street is explored; the image keeps its native 4:1 ratio. */
+#stage[data-scene=shops] #street-backdrop{background-size:auto 100%;background-repeat:repeat-x;background-position:left bottom}
+#stage[data-scene=shops] #objects [data-store=salon-front] .shop-door,#stage[data-scene=shops] #objects [data-store=manicure-front] .shop-door{left:65.9%;top:38%;width:17.7%;height:55%}
+#home-return{position:absolute;z-index:1000;left:14px;top:14px;min-height:35px;padding:7px 12px;border:2px solid #815333;border-radius:13px;background:#fff1d0;color:#66452d;font:700 14px Rubik,system-ui,sans-serif;box-shadow:0 3px 0 #7953384a;text-decoration:none;direction:rtl}
+#career-board{left:clamp(8px,2vw,22px);bottom:7px;width:min(265px,33vw);filter:drop-shadow(0 3px 4px #5b3b3555)}
+#career-board::after{display:none}
+#career-board-toggle{display:block;width:100%;height:clamp(118px,13vw,166px);min-height:0;padding:0;border:0;border-radius:0;background:transparent url('../../assets/world/new/neighborhood-orders.webp') center/contain no-repeat;box-shadow:none;color:transparent;font-size:0;text-shadow:none}
+#career-board-toggle:hover,#career-board-toggle:focus-visible{filter:brightness(1.06)}
+#career-board-body{position:absolute;bottom:100%;left:0;width:min(320px,72vw);margin-bottom:3px;max-height:min(55svh,360px);overflow:auto;background:#fff4de;border:3px solid #ad795e;border-radius:18px;box-shadow:0 5px 12px #4b352c55}
+@media(max-width:700px){#home-return{left:8px;top:8px;font-size:12px;padding:6px 10px}#career-board{width:min(210px,48vw);bottom:4px}#career-board-toggle{height:118px}}
+#stage:not([data-scene=shops]) #home-return{display:none}
+
+#stage[data-scene=shops] #street-backdrop{background-size:100% 100%;background-repeat:no-repeat;background-position:center bottom}
+.street-wallet img{width:54px;height:54px}
+#career-board{width:min(225px,29vw)}#career-board-toggle{height:clamp(90px,11vw,140px)}
+@media(max-width:700px){#career-board{width:min(175px,40vw)}#career-board-toggle{height:98px}.street-wallet img{width:46px;height:46px}}
+
+/* Preserve the panorama aspect ratio and extend it along the camera-driven street. */
+#stage[data-scene=shops] #street-backdrop{background-image:url(../../assets/scenes/shops/background/neighborhood-loop.webp);background-size:auto 100%;background-repeat:repeat-x;background-position:left bottom;pointer-events:none}
+#stage[data-scene=shops] #street-backdrop{background-image:url(../../assets/scenes/shops/background/neighborhood-small-loop.webp);background-size:auto 100%;background-repeat:repeat-x;background-position:left bottom}
+
+/* Keep illustrated street objects free of rectangular selection frames. */
+#objects button:is(:focus,:focus-visible,[aria-pressed=true]){outline:none;outline-offset:0}
+#objects button:focus-visible > img:first-child{filter:drop-shadow(0 0 5px #fff1ad)}

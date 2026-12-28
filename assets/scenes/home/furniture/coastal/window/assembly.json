@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "home.coastal-window",
+  "canvas": [
+    800,
+    600
+  ],
+  "parts": [
+    {
+      "id": "frame",
+      "label": "מסגרת",
+      "image": "assets/scenes/home/furniture/coastal/window/images/frame.png",
+      "sourceSize": [
+        482,
+        365
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "position": [
+        140,
+        80
+      ],
+      "scale": 1.0788381742738589,
+      "rotation": 0,
+      "layer": 1,
+      "parent": null
+    },
+    {
+      "id": "curtain-left",
+      "label": "וילון שמאל",
+      "image": "assets/scenes/home/furniture/coastal/window/images/curtain-left.png",
+      "sourceSize": [
+        320,
+        495
+      ],
+      "anchor": [
+        160.0,
+        0
+      ],
+      "position": [
+        120.0,
+        55.0
+      ],
+      "scale": 0.65625,
+      "rotation": 0,
+      "layer": 3,
+      "parent": null
+    },
+    {
+      "id": "curtain-right",
+      "label": "וילון ימין",
+      "image": "assets/scenes/home/furniture/coastal/window/images/curtain-right.png",
+      "sourceSize": [
+        335,
+        495
+      ],
+      "anchor": [
+        167.5,
+        0
+      ],
+      "position": [
+        680.0,
+        55.0
+      ],
+      "scale": 0.6268656716417911,
+      "rotation": 0,
+      "layer": 4,
+      "parent": null
+    }
+  ]
+}
