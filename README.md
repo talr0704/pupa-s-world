@@ -1,5 +1,5 @@
 ## Game entry (V5)
-Open the server root or index.html to play. game.html is the direct game entry. popa-studio.html is the original animation studio; lola-editor.html is the Lola editor. Existing saves are retained.
+The server root and index.html start a fresh session on each visit. Use game.html?resumePlayer=1 for the persistent save. popa-studio.html is the original animation studio; lola-editor.html is the Lola editor. Existing saves are retained.
 
 # Animated SVG Robot Character
 

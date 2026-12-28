@@ -9,19 +9,24 @@ with sync_playwright() as playwright:
         page = browser.new_page(viewport={'width': width, 'height': height})
         errors = []
         page.on('pageerror', lambda error: errors.append(error.stack))
-        page.goto(url, wait_until='networkidle')
-        panel = page.locator('#arrival-panel')
-        for step in ('intro', 'character', 'house', 'career'):
-            page.locator(f'#arrival-panel[data-step="{step}"] button:visible').first.click()
-        panel.wait_for(state='hidden')
-        for visit in range(2):
-            if visit:
-                page.goto(url, wait_until='networkidle')
-                page.locator('#loading').wait_for(state='hidden')
-                assert panel.is_hidden(), 'Returning player was sent back to setup'
+        resume = url + '?resumePlayer=1'
+        for entry in (resume, url):
+            page.goto(entry, wait_until='networkidle')
+            for step in ('intro', 'character', 'house', 'career'):
+                page.locator(f'#arrival-panel[data-step="{step}"] button:visible').first.click()
+            page.locator('#arrival-panel').wait_for(state='hidden')
             page.locator('#edit-room').click()
             page.locator('#room-edit-done').click()
-            assert not errors, errors
+            if entry == resume:
+                saved = page.evaluate("localStorage.getItem('popaProgressV1')")
+                assert saved
+        page.goto(url, wait_until='networkidle')
+        page.locator('#arrival-panel[data-step="intro"] video').wait_for()
+        assert page.evaluate("localStorage.getItem('popaProgressV1')") == saved
+        page.goto(resume, wait_until='networkidle')
+        page.locator('#loading').wait_for(state='hidden')
+        assert page.locator('#arrival-panel').is_hidden()
+        assert not errors, errors
         page.close()
-        print('PASS first arrival and return', width)
+        print('PASS fresh entry with existing save and explicit resume', width)
     browser.close()
