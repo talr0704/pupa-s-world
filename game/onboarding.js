@@ -4,7 +4,7 @@ import {progressStore,actionId} from './progress/store.js?v=4';
 import {createLola} from './lola.js';
 
 const $=id=>document.getElementById(id);
-const careers={designer:['מעצבת אופנה','assets/scenes/shops/props/17-storefronts/images/tailor-front.png','תופרים ומעצבים בגדים'],chef:['שפית','assets/scenes/shops/props/17-storefronts/images/bakery-front.png','אופים ומגישים הזמנות'],beautician:['קוסמטיקאית','assets/scenes/manicure/props/nail-polish/colors/pink/brush.png','מעצבים ציפורניים'],hairdresser:['ספרית','assets/scenes/salon/props/hairdryer/images/hairdryer.png','מעצבים תסרוקות'],farmer:['חקלאית','assets/scenes/garden/basket.svg','מגדלים וקוטפים תוצרת']};
+const careers={designer:['מעצבת אופנה','תופרים ומעצבים בגדים'],chef:['שפית','אופים ומגישים הזמנות'],beautician:['קוסמטיקאית','מעצבים ציפורניים'],hairdresser:['ספרית','מעצבים תסרוקות'],farmer:['חקלאית','מגדלים וקוטפים תוצרת']};
 const houses={coastal:['בית החוף','בית נעים להתחלה'],garden:['בית הגינה','פינה פורחת ליד הגינה'],storybook:['בית האגדות','בית צבעוני ברחוב הקטן']};
 
 export function mountArrival({onComplete}){
@@ -54,8 +54,8 @@ export function mountArrival({onComplete}){
    const title=document.createElement('h1');title.textContent='מה תרצי לעשות בעיר?';
    const copy=document.createElement('p');copy.textContent='בחרי קריירה להתחלה. בהמשך אפשר לעבור למסלול אחר.';
    const cards=document.createElement('div');cards.className='arrival-options career-options';
-   for(const [id,[label,img,description]] of Object.entries(careers)){
-    const b=document.createElement('button');b.className='arrival-choice';b.type='button';b.innerHTML=`<span class="career-art ${id}" aria-hidden="true"><i></i><b></b><em></em></span><strong>${label}</strong><small>${description}</small>`;
+   for(const [id,[label,description]] of Object.entries(careers)){
+    const b=document.createElement('button');b.className='arrival-choice';b.type='button';b.innerHTML=`<span class="career-art ${id}" aria-hidden="true"></span><strong>${label}</strong><small>${description}</small>`;
     b.onclick=()=>{commit('career',id);reveal()};cards.append(b);
    }
    content.append(title,copy,cards);

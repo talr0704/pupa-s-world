@@ -1,10 +1,9 @@
 #arrival-panel{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;overflow:auto;padding:clamp(12px,3vw,32px);background:#7dadd4 url('../assets/scenes/shops/background/neighborhood-wide.png') center/cover no-repeat;direction:rtl}
-#arrival-panel[data-step=career]{background:#e4c5aa url('../assets/scenes/home/background/coastal-room.png') center/cover no-repeat}
 #arrival-panel[hidden]{display:none}
 .arrival-dialog{width:min(860px,100%);max-height:min(94svh,800px);overflow:auto;padding:clamp(18px,3vw,32px);text-align:center;background:linear-gradient(#fffaf0ee,#f7e9d8f5);border:5px solid #745039;border-radius:38px;box-shadow:0 12px 0 #563c32,0 22px 42px #39242066;color:#593d2f;font-family:Rubik,system-ui,sans-serif}
 .arrival-dialog h1{font-size:clamp(24px,3vw,38px);margin:8px 0 16px}.arrival-dialog p{font-size:clamp(15px,1.7vw,20px);line-height:1.5}.arrival-city{height:clamp(160px,33svh,290px);border:5px solid #73513c;border-radius:25px;background:#a6d4e8 url('../assets/scenes/shops/background/neighborhood-wide.png') center/cover;box-shadow:inset 0 0 0 5px #fff8e0,0 8px 0 #bd8e66}
 .arrival-action,.arrival-choice{cursor:pointer;color:#593d2f;font:inherit}.arrival-action{margin:8px;padding:12px 23px;border:3px solid #73513c;border-radius:19px;background:linear-gradient(#f8df9c,#e7ad6b);box-shadow:0 5px 0 #8e5b41;font-weight:800}.arrival-action+ .arrival-action{background:#fff4dd}
-.arrival-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}.character-options{grid-template-columns:repeat(2,minmax(0,240px));justify-content:center}.career-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.arrival-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}.character-options{grid-template-columns:repeat(2,minmax(0,240px));justify-content:center}
 .arrival-choice{min-height:185px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:4px solid #76513b;border-radius:22px;background:linear-gradient(#fff9e9,#efd9b5);box-shadow:0 6px 0 #a67a59;transition:transform .16s}.arrival-choice:hover,.arrival-choice:focus-visible{transform:translateY(-4px);outline:3px solid #b96795}.arrival-choice:disabled{opacity:.58;cursor:default;filter:grayscale(.3)}.arrival-choice img{width:min(90%,115px);height:104px;object-fit:contain;filter:drop-shadow(0 3px 2px #79503555)}.arrival-choice strong{font-size:20px}.arrival-choice small{font-size:13px;line-height:1.35}
 .character-pending{width:98px;height:104px;display:grid;place-items:center;color:#94739a;font-size:65px;font-weight:800;text-shadow:0 3px #f7dfc2}
 .arrival-realtor{display:flex;gap:18px;align-items:center;justify-content:center;max-width:550px;margin:auto;padding:9px 18px;border:3px solid #a8785c;border-radius:28px;background:#fff5e3}.arrival-realtor p{margin:0;text-align:right}.realtor-face{width:58px;height:58px;display:grid;place-items:center;flex:none;border:4px solid #7b5541;border-radius:46% 46% 48% 48%;background:#f1b782;color:#794d40;font-size:34px;box-shadow:inset -6px -6px #d9876a}
@@ -33,7 +32,6 @@
 #arrival-panel[data-step=house] .arrival-dialog{width:min(1400px,98vw);max-height:96svh;padding:12px 18px}.arrival-house-scene{grid-template-columns: minmax(125px,18%) 1fr;align-items:center;min-height:0}.arrival-house-map{aspect-ratio:16/9;min-height:0;background:url('../assets/world/new/map.webp') center/100% 100% no-repeat;border:0;box-shadow:none}.arrival-house-map:before,.arrival-house-map:after{display:none}.arrival-map-house{width:19%;height:30%;min-height:0;display:flex;align-items:flex-end;justify-content:center;filter:none}.arrival-map-house[data-house=coastal]{left:5%;top:24%;bottom:auto;right:auto}.arrival-map-house[data-house=garden]{left:25%;top:11%;bottom:auto;right:auto}.arrival-map-house[data-house=storybook]{left:52%;top:31%;bottom:auto;right:auto}.arrival-map-house strong{font-size:clamp(10px,1.3vw,17px);background:#fff7dfed}.arrival-map-house:hover{background:#fff4b42b;outline:2px solid #fff0a0;transform:none}.career-options{grid-template-columns:repeat(5,minmax(0,1fr))}#arrival-panel[data-step=intro] .arrival-dialog{width:min(1100px,96vw)}@media(max-width:650px){.arrival-house-scene{grid-template-columns:1fr}.arrival-realtor-actor{height:125px}.career-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 #arrival-panel[data-step=intro]{overflow:hidden;padding:8px}#arrival-panel[data-step=intro] .arrival-dialog{position:relative;width:min(94vw,calc(94svh * 1.49),1100px);aspect-ratio:1.49;max-height:94svh;padding:0;border:0;background:none;box-shadow:none;overflow:hidden;border-radius:0}#arrival-panel[data-step=intro] #arrival-content{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto auto auto;gap:4px;padding:11% 9%;align-items:center;isolation:isolate} .intro-wood{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:-1;pointer-events:none}#arrival-content video{grid-column:1/-1;height:100%;max-height:100%;background:#f9e7c7}#arrival-panel[data-step=intro] h1,#arrival-panel[data-step=intro] p{grid-column:1/-1;margin:0;font-size:clamp(12px,2vw,26px);line-height:1.15}#arrival-panel[data-step=intro] p{font-size:clamp(9px,1.2vw,15px)}#arrival-panel[data-step=intro] .arrival-action{margin:0;padding:4px 8px;font-size:clamp(10px,1.3vw,16px);border-width:2px;justify-self:center}
-#arrival-panel[data-step=career] .arrival-dialog{background:transparent;border:0;box-shadow:none;width:min(1040px,96vw);overflow:auto}.career-options .arrival-choice{border:0;border-radius:48% 48% 20px 20px;background:linear-gradient(#fff8e6,#f0d7ae);box-shadow:0 4px 0 #b68b65,inset 0 0 0 2px #b68b65;padding:12px 5px;min-height:170px}.career-options .arrival-choice strong{font-size:clamp(13px,1.6vw,20px)}.career-art{position:relative;display:block;width:85px;height:82px;filter:drop-shadow(0 3px 0 #956d4840)}.career-art i,.career-art b,.career-art em{position:absolute;display:block;border:3px solid #80543d}.career-art.chef i{inset:33px 18px 8px;background:#fff1d6;border-radius:5px}.career-art.chef b{inset:12px 7px 29px;background:#fff5df;border-radius:45%;box-shadow:inset 0 -6px #ead2ad}.career-art.designer i{inset:12px 23px 9px;background:repeating-linear-gradient(0deg,#b99bd1 0 5px,#a786c2 5px 7px);border-radius:12px}.career-art.designer b{width:54px;height:13px;left:15px;top:7px;border-radius:50%;background:#e9c18e;box-shadow:0 57px #e9c18e}.career-art.designer em{width:5px;height:64px;right:9px;top:3px;background:#ddd9c7;transform:rotate(24deg);border-width:1px}.career-art.beautician i{inset:31px 20px 5px;border-radius:12px;background:#e8a1a9;box-shadow:inset 5px 0 #f8c7c9}.career-art.beautician b{inset:4px 29px 47px;border-radius:5px;background:#bd827d}.career-art.hairdresser i{inset:13px 8px 35px;background:#a6d1bf;border-radius:25px 12px 12px 25px}.career-art.hairdresser b{width:22px;height:40px;left:35px;top:37px;background:#a6d1bf;transform:rotate(14deg);border-radius:7px}.career-art.hairdresser em{width:12px;height:32px;right:4px;top:16px;background:#f2d6ac;border-radius:4px}.career-art.farmer i{inset:35px 6px 6px;background:repeating-linear-gradient(0deg,#c68f53 0 7px,#e8bd7d 7px 12px);border-radius:8px 8px 23px 23px}.career-art.farmer b{inset:8px 24px 38px;border:7px solid #a87848;border-bottom:0;border-radius:35px 35px 0 0}.career-art.farmer em{width:35px;height:23px;left:25px;top:24px;background:#8eb777;border-radius:50%}
 /* The newcomer sees the entire intro video inside the illustrated frame. */
 #arrival-panel[data-step=intro] #arrival-content{display:block;padding:0}
 #arrival-panel[data-step=intro] .arrival-video{position:absolute;inset:9% 7% 15%;width:86%;height:76%;max-height:none;min-height:0;object-fit:contain;background:#2b211a;border-radius:clamp(8px,1.3vw,18px)}
@@ -43,3 +41,68 @@
 #arrival-panel[data-step=intro] .arrival-dialog{width:min(94vw,calc(94svh * 1.6156976744),1100px);aspect-ratio:1.6156976744}
 #arrival-panel[data-step=intro] .arrival-video{inset:10.3% 7%;width:86%;height:79.4%;object-fit:contain;background:transparent;display:block}
 .character-portrait{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:155px;overflow:hidden}.character-portrait img{width:auto;height:auto;max-width:none;object-fit:fill}.character-options .arrival-choice{min-width:0;padding:10px 4px}.character-portrait .popa-browser,.character-portrait .lola-browser{flex:none}@media(max-width:650px){.character-portrait{height:112px}.character-portrait>.popa-browser,.character-portrait>.lola-browser{transform:scale(.70);transform-origin:center}.character-options{gap:6px}.character-options .arrival-choice small{font-size:10px}}
+
+#arrival-panel[data-step=career] {
+  padding:0;
+  background:
+    url('../assets/scenes/arrival/garland.svg') top center / 100% auto no-repeat,
+    url('../assets/scenes/home/background/coastal-room.png') bottom center/100% 114% no-repeat #ffebcf;
+}
+#arrival-panel[data-step=career] .arrival-dialog {
+  background:none;border:none;box-shadow:none;padding:0;overflow:visible;max-height:none;
+  width:min(89vw,139svh,1500px);container-type:inline-size;color:#522b19;
+}
+.career-options {display:grid;position:relative;grid-template-columns:repeat(5,1fr);gap:2%;margin:4cqw 0 5cqw}
+.arrival-dialog:has(.career-options) h1 {
+  font-size:5cqw;line-height:1.2;margin:0;color:#fff6df;font-weight:900;
+  -webkit-text-stroke:.65cqw #592e19;paint-order:stroke fill;text-shadow:0 .42cqw #592e19;
+}
+.arrival-dialog:has(.career-options) p {font-size:1.85cqw;margin:1.4cqw 0 0}
+.career-options .arrival-choice {
+  min-height:0;padding:2.2cqw 0 1.5cqw;gap:.35cqw;color:inherit;
+  border:.42cqw solid #cc9563;border-radius:10cqw 10cqw 2cqw 2cqw;
+  background:linear-gradient(110deg,#fff9ec,#fbeddb);
+  box-shadow:inset 0 .4cqw white,0 .55cqw .2cqw #90502b52;
+}
+.career-options button:nth-child(1){border-color:#d38aa6}
+.career-options button:nth-child(2){border-color:#bc6992}
+.career-options button:last-child{border-color:#dc7976}
+.career-options button:is(:hover,:focus-visible){outline:.32cqw solid #a75280;outline-offset:.2cqw}
+.career-options strong{font-size:2.05cqw;line-height:1.2}
+.career-options small{font-size:1.43cqw}
+.career-art,.arrival-dialog:has(.career-options)::before,.arrival-dialog:has(.career-options)::after {
+  width:16.5cqw;aspect-ratio:1;background:url('../assets/scenes/arrival/careers.webp') 100% 100% /300% 200%;
+}
+.career-art.designer{background-position:50% 100%}
+.career-art.chef{background-position:0 100%}
+.career-art.beautician{background-position:100% 0}
+.career-art.hairdresser{background-position:50% 0}
+.career-art.farmer{background-position:0 0}
+.arrival-dialog:has(.career-options)::before,.arrival-dialog:has(.career-options)::after {
+  content:"";position:fixed;bottom:8%;left:-2%;width:12vw;pointer-events:none;
+}
+.arrival-dialog:has(.career-options)::after{left:auto;right:-2%;transform:scaleX(-1)}
+.career-options::before,.career-options::after {
+  content:"";position:absolute;z-index:-1;bottom:-3cqw;inset-inline:2%;height:4cqw;
+  border:.25cqw solid #91542d;border-radius:.55cqw;
+  background:linear-gradient(#edb577,#ffce90 56%,#95552f 57% 62%,#dc995e 64%,#f1bc83);
+  box-shadow:0 1cqw #78442122;
+}
+.career-options::after {
+  inset-inline:6%;bottom:-6cqw;height:3cqw;border:none;border-radius:0;
+  background:linear-gradient(70deg,transparent 1%,#945734 1.1%,#d59057 1.5% 3.5%,transparent 3.6%),
+             linear-gradient(-70deg,transparent 1%,#945734 1.1%,#d59057 1.5% 3.5%,transparent 3.6%);
+  box-shadow:none;
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:580px) {
+  #arrival-panel[data-step=career] .arrival-dialog{width:min(92vw,490px);margin:15vw auto 10vw}
+  .arrival-dialog:has(.career-options) h1{font-size:8cqw;-webkit-text-stroke:1cqw #592e19}
+  .arrival-dialog:has(.career-options) p{font-size:4cqw}
+  .career-options{grid-template-columns:repeat(2,1fr);gap:4cqw}
+  .career-options .arrival-choice{border-width:1cqw;border-radius:24cqw 24cqw 4cqw 4cqw;padding:3cqw 0}
+  .career-options button:last-child{grid-column:1/-1;width:48%;justify-self:center}
+  .career-art{width:32cqw}
+  .career-options strong{font-size:5cqw}
+  .career-options small{font-size:3.6cqw}
+  .arrival-dialog:has(.career-options)::before,.arrival-dialog:has(.career-options)::after{width:24vw;bottom:1%}
+}
