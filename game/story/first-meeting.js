@@ -1,3 +1,4 @@
+import {createStoryDialog} from './dialog.js';
 import {mountLayeredCharacter} from '../../shared/layered-character.js?v=momo-motion1';
 import {createMomoPlayer} from '../../shared/momo-motion.js?v=timeline2';
 import {mountMomoExpressions} from '../../shared/momo-expressions.js?v=larger-eyes2';
@@ -20,7 +21,7 @@ export function acceptInvitation(store = progressStore) {
  });
 }
 
-export async function mountFirstMeeting({world, onApproach, onStart, onClose, onProgress}) {
+export async function mountFirstMeeting({world, onApproach, onStart, onClose, onProgress, dialog = createStoryDialog(world)}) {
  const response = await fetch(new URL('../../assets/story/first-cake.json?v=bake-momo2', import.meta.url), {cache: 'no-cache'});
  if (!response.ok) throw Error('לא ניתן לטעון את השיחה עם מומו');
  const data = await response.json();
@@ -44,12 +45,8 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
  } else if (data.npc.portrait) { const image = new Image(); image.src = new URL('../../' + data.npc.portrait, import.meta.url).href; image.alt = ''; npc.append(image); }
  npc.append(title); world.append(npc);
  const questButton = document.createElement('button'); questButton.type = 'button'; questButton.id = 'first-quest'; questButton.className = 'first-quest'; world.append(questButton);
- const panel = document.createElement('div'); panel.id = 'story-dialog'; panel.className = 'overlay story-overlay'; panel.hidden = true;
- panel.innerHTML = '<section class="story-conversation" role="dialog" aria-modal="true" aria-labelledby="story-speaker"><header><h2 id="story-speaker"></h2><button id="story-close" type="button" aria-label="סגירת השיחה">סגירה ×</button></header><div id="story-avatar" class="story-live-avatar" hidden></div><p id="story-text" aria-live="polite"></p><div id="story-choices"></div><p id="story-save" role="status"></p></section>';
- world.append(panel);
- const $ = id => panel.querySelector('#story-' + id);
- $('speaker').textContent = data.npc.name;
- let returnFocus = npc, inertNodes = [];
+ const {panel, close, status} = dialog;
+ let returnFocus = npc;
  function refresh() {
   const state = progressStore.read(), quest = state.story.firstCake;
   questButton.replaceChildren();
@@ -60,57 +57,43 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
   questButton.append(heading, step);
   questButton.setAttribute('aria-label', `${heading.textContent} · ${step.textContent} · לדבר עם מומו`);
  }
- function close() {
-  if (panel.hidden) return;
-  if(avatar){npc.prepend(avatar);$('avatar').hidden=true;}
-  player?.play('idle');scheduleRest();
-  panel.hidden = true; npc.setAttribute('aria-pressed', 'false'); inertNodes.forEach(([node, wasInert]) => { node.inert = wasInert; }); inertNodes = [];
-  onClose(); if (returnFocus?.isConnected && !returnFocus.hidden) returnFocus.focus({preventScroll: true});
- }
  function render(id, initial=false) {
   const node = data.nodes[id]; if (!node) throw Error('שיחה לא מוכרת');
   clearTimeout(restTimer);
   player?.play(initial?'wave':id==='accepted'||id==='completed'?'happy':id==='plan'||id==='reminder'?'curious':'talk',{next:'talk'});
-  panel.dataset.node = id; $('text').textContent = progressStore.read().onboarding.character==='lola'?node.text.replaceAll('פופה','לולה'):node.text; $('choices').replaceChildren();
-  for (const choice of node.choices) {
-   const button = document.createElement('button'); button.type = 'button'; button.textContent = choice.label;
-   button.onclick = () => {
-    if (choice.close) { close(); return; }
+  let text = progressStore.read().onboarding.character==='lola'?node.text.replaceAll('פופה','לולה'):node.text;
+  const choices = [...node.choices];
+  if (world.id==='stage' && ['accepted','growing'].includes(id)) {
+   if (id==='accepted') {
+    text='איזה כיף! נשתול שלושה שתילי תות, נשקה אותם ונקטוף את התותים לעוגה כשיבשילו. נצא עכשיו?';
+    choices[0]={label:'אשאר בינתיים במדרחוב', close:true};
+   }
+   choices.unshift({label:'בוא נלך לגינה', action:'garden'});
+  }
+  dialog.show(id, text, choices, choice => {
+    if (choice.action === 'garden') { close();location.assign('game.html?garden=1');return; }
     if (choice.action === 'bakery') { close();location.assign('bakery.html');return; }
     if (choice.action === 'accept') {
-     try { const result = acceptInvitation(); refresh(); onProgress(); $('save').textContent = result.applied === false ? 'המשימה כבר התחילה' : result.persisted === false ? 'המשימה התחילה, אך השמירה אינה זמינה. ההתקדמות כרגע זמנית.' : 'המשימה נשמרה'; render('accepted'); }
-     catch { $('save').textContent = 'לא הצלחנו להתחיל את המשימה. אפשר לנסות שוב.'; }
+     try { const result = acceptInvitation(); refresh(); onProgress(); status.textContent = result.applied === false ? 'המשימה כבר התחילה' : result.persisted === false ? 'המשימה התחילה, אך השמירה אינה זמינה. ההתקדמות כרגע זמנית.' : 'המשימה נשמרה'; render('accepted'); }
+     catch { status.textContent = 'לא הצלחנו להתחיל את המשימה. אפשר לנסות שוב.'; }
     } else render(choice.next);
-   };
-   $('choices').append(button);
-  }
-  $('choices').querySelector('button')?.focus({preventScroll: true});
+  });
  }
  function beginConversation() {
   if (!panel.hidden) return;
   const entry = conversationEntry(progressStore.read());
+  dialog.open(data.npc.name, returnFocus, avatar, () => {
+   player?.play('idle');scheduleRest();
+   npc.setAttribute('aria-pressed','false');
+   onClose();
+  });
   onStart();
   const met = progressStore.commit('npc:milli:met', {npc: {id: 'milli'}});
-  $('save').textContent = met.persisted === false ? 'השמירה אינה זמינה כרגע — הביקור הזה זמני.' : '';
-  panel.hidden = false;
-  if(avatar){$('avatar').append(avatar);$('avatar').hidden=false;}
-  inertNodes = [];
-  for (let current = panel; current.parentElement && current !== document.body; current = current.parentElement) {
-   for (const sibling of current.parentElement.children) if (sibling !== current) inertNodes.push([sibling, sibling.inert]);
-  }
-  inertNodes.forEach(([node]) => { node.inert = true; });
+  status.textContent = met.persisted === false ? 'השמירה אינה זמינה כרגע — הביקור הזה זמני.' : '';
   render(entry,true); refresh();
  }
  function approach() { returnFocus = document.activeElement; onApproach({id: 'milli', label: 'מומו', npc: 'milli'}, npc); }
- npc.onclick = approach; questButton.onclick = approach; $('close').onclick = close;
- panel.addEventListener('keydown', event => {
-  if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
-  if (event.key === 'Tab') {
-   const buttons = [...panel.querySelectorAll('button:not(:disabled)')], first = buttons[0], last = buttons.at(-1);
-   if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  }
- });
+ npc.onclick = approach; questButton.onclick = approach;
  const unsubscribe = progressStore.subscribe(refresh); refresh();scheduleRest();
  return {
   beginConversation, get isOpen() { return !panel.hidden; },

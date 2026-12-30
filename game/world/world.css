@@ -147,9 +147,9 @@ body[data-street-arranging=true] #street-controls { bottom: 178px; }
 
 .world-tools,#title,.scene-motion-toggle{display:none!important}.street-wallet{display:flex;align-items:center;gap:7px;background:#fff7e5;border:2px solid #c99b62;border-radius:30px;padding:4px 12px}.street-wallet img{width:32px;height:32px;object-fit:contain}#objects .simple-door{background:linear-gradient(90deg,#49372c,#86634b);border:3px solid #b38b64;border-radius:45% 45% 0 0}#objects [data-store=garden-gate] .simple-door,#objects [data-store=home-door] .simple-door{inset:10%;width:80%;height:90%}#career-board-toggle,#career-board-body{background:linear-gradient(110deg,#b67b49,#e4b77e 45%,#b77c48);color:#563821;border-color:#815233;box-shadow:inset 0 0 0 3px #f0cc94;text-shadow:none}#career-board-body{background:#fff0d2}
 
-#street-npcs{position:absolute;inset:0;width:var(--street-width);transform:translateX(var(--street-x));pointer-events:none;z-index:850}.street-npc{position:absolute;transform:translate(-50%,-95%);background:none;border:0;padding:0;pointer-events:auto}.npc-speech{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:170px;background:#fff6df;border:2px solid #b88a5d;border-radius:15px;padding:9px;direction:rtl}.story-npc{background:none;border:0}.story-overlay{position:absolute;inset:0;z-index:3000;display:grid;place-items:center;background:#fff4dfbb}.story-conversation{background:#fff7e7;border:2px solid #b88a5d;border-radius:20px;padding:20px;max-width:440px;direction:rtl}
+#street-npcs{position:absolute;inset:0;width:var(--street-width);transform:translateX(var(--street-x));pointer-events:none;z-index:850}.street-npc{position:absolute;transform:translate(-50%,-95%);background:none;border:0;padding:0;pointer-events:auto}.story-npc{background:none;border:0}.story-overlay{position:absolute;inset:0;z-index:3000;display:grid;place-items:center;background:#fff4dfbb}.story-conversation{background:#fff7e7;border:2px solid #b88a5d;border-radius:20px;padding:20px;max-width:440px;direction:rtl}
 
-.street-wallet{background:none;border:0;border-radius:0;padding:0;box-shadow:none;color:#654323;text-shadow:0 1px 2px #fff}.street-wallet img{width:36px;height:36px}.street-npc{min-height:0;border:0;background:none;box-shadow:none}.street-npc:hover{background:none}.street-npc .npc-speech{white-space:normal}#stage[data-scene=shops] #street-backdrop{background-size:auto 100%;background-repeat:repeat-x}#stage[data-scene=shops] #milli-npc{background:none;border:0;padding:0;box-shadow:none}#stage[data-scene=shops] #status{display:none}
+.street-wallet{background:none;border:0;border-radius:0;padding:0;box-shadow:none;color:#654323;text-shadow:0 1px 2px #fff}.street-wallet img{width:36px;height:36px}.street-npc{min-height:0;border:0;background:none;box-shadow:none}.street-npc:hover{background:none}#stage[data-scene=shops] #street-backdrop{background-size:auto 100%;background-repeat:repeat-x}#stage[data-scene=shops] #milli-npc{background:none;border:0;padding:0;box-shadow:none}#stage[data-scene=shops] #status{display:none}
 
 #objects .custom-world-door{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:transparent}#objects [data-store=garden-gate] .custom-world-door{height:125%;top:-25%}
 
@@ -183,3 +183,10 @@ body[data-street-arranging=true] #street-controls { bottom: 178px; }
 /* Keep illustrated street objects free of rectangular selection frames. */
 #objects button:is(:focus,:focus-visible,[aria-pressed=true]){outline:none;outline-offset:0}
 #objects button:focus-visible > img:first-child{filter:drop-shadow(0 0 5px #fff1ad)}
+
+#stage .story-overlay {position:fixed;inset:0;background:#49332666;z-index:5000}
+#stage .story-conversation {max-height:92svh;overscroll-behavior:contain}
+#stage .story-conversation header {background:none;border:none;box-shadow:none;padding:0}
+#stage .story-live-avatar {display:grid;place-items:center}
+#stage .story-live-avatar > :is(.lola-browser,.popa-browser) {overflow:visible}
+#stage #story-choices button:is(:hover,:focus-visible) {border-color:#ad577c;background:#ffe4e6}

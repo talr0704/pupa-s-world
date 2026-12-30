@@ -1,6 +1,6 @@
 import {createMomo,createMomoWardrobe} from './momo.js';
 import {mountStrawberryGarden} from './farming/garden.js?v=illustrated17';
-import {mountFirstMeeting} from './story/first-meeting.js?v=timeline2';
+import {mountFirstMeeting} from './story/first-meeting.js?v=chat1';
 import {progressStore, readProfile, actionId} from './progress/store.js?v=4';
 import {roomBaseScale} from './room-scale.js';
 import {loadPropAppearance} from '../shared/prop-appearance.js?v=2';

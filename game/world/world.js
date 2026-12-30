@@ -1,7 +1,9 @@
+import {createStoryDialog} from '../story/dialog.js';
+import {chatWithNeighbor} from './street-chat.js';
 import {createMomo,createMomoWardrobe} from '../momo.js';
 import {progressStore,readProfile,actionId} from '../progress/store.js?v=4';
 import {createPopa} from '../../popa-browser.js?v=scene1';
-import {mountFirstMeeting} from '../story/first-meeting.js';
+import {mountFirstMeeting} from '../story/first-meeting.js?v=chat1';
 import {createLola,createLolaWardrobe} from '../lola.js';
 import {createWardrobe} from '../wardrobe.js?v=sewnfix1';
 import {createStreet,STREET_WIDTH,STREET_HEIGHT,CHARACTER_SCALE,WALK_Y,MOMO_X} from './street.js?v=13';
@@ -210,8 +212,12 @@ async function mountStreetNPCs(){
  const actor=document.createElement('button');actor.type='button';actor.className='street-npc';actor.setAttribute('aria-label','שיחה עם '+(readProfile().character==='lola'?'פופה':'לולה'));layer.append(actor);
  const isLola=readProfile().character!=='lola';const npc=await (isLola?createLola:createPopa)(actor,{scale:.25,autoplay:'walk'});
  let x=STREET_WIDTH*.36,dir=1,last=0;const label=isLola?'לולה':'פופה';
- actor.onclick=()=>{street.walkTo(x-110,WALK_Y,()=>{npc.play('wave');const bubble=document.createElement('div');bubble.className='npc-speech';bubble.textContent=label+': איזה כיף לפגוש אותך בעיר!';actor.append(bubble);setTimeout(()=>bubble.remove(),3500);});};
- function frame(t){if(!layer.isConnected)return;layer.hidden=scene!=='shops';const dt=Math.min(50,t-(last||t));last=t;x+=dir*dt*.035;if(x>STREET_WIDTH*.43||x<STREET_WIDTH*.30){dir*=-1;}const scale=parseFloat($('stage').style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const top=parseFloat($('stage').style.getPropertyValue('--street-top'))||0;actor.style.left=x*scale+'px';actor.style.top=top+WALK_Y*scale+'px';npc.setScale(scale*CHARACTER_SCALE);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+ const dialog=createStoryDialog($('stage'));
+ actor.onclick=()=>{
+  cancelArrival();
+  street.walkTo(x-110,WALK_Y,()=>chatWithNeighbor(dialog,actor,npc,label,careerInfo,renderCareerBoard));
+ };
+ function frame(t){if(!layer.isConnected)return;layer.hidden=scene!=='shops';const dt=Math.min(50,t-(last||t));last=t;if(!dialog.panel.hidden){requestAnimationFrame(frame);return;}x+=dir*dt*.035;if(x>STREET_WIDTH*.43||x<STREET_WIDTH*.30){dir*=-1;}const scale=parseFloat($('stage').style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const top=parseFloat($('stage').style.getPropertyValue('--street-top'))||0;actor.style.left=x*scale+'px';actor.style.top=top+WALK_Y*scale+'px';npc.setScale(scale*CHARACTER_SCALE);requestAnimationFrame(frame)}requestAnimationFrame(frame);
  if(readProfile().character==='momo')return;
- const quest=await mountFirstMeeting({world:$('stage'),onApproach:()=>street.walkTo(MOMO_X-110,WALK_Y,()=>quest.beginConversation()),onStart(){},onClose(){},onProgress:renderCareerBoard});quest.setVisible(true);const momo=$('milli-npc');momo.style.cssText='position:absolute;right:auto;bottom:auto;transform:translate(-50%,-96%);z-index:905'; const updateMomo=()=>{if(!momo.isConnected)return;const stage=$('stage');const scale=parseFloat(stage.style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const camera=parseFloat(stage.style.getPropertyValue('--street-x'))||0;const top=parseFloat(stage.style.getPropertyValue('--street-top'))||0;momo.hidden=scene!=='shops';momo.style.left=(MOMO_X*scale+camera)+'px';momo.style.top=(top+WALK_Y*scale)+'px';momo.style.width=(440*CHARACTER_SCALE*.86*scale)+'px';momo.style.height=(475*CHARACTER_SCALE*.86*scale)+'px';requestAnimationFrame(updateMomo)};updateMomo();$('first-quest').hidden=true;
+ const quest=await mountFirstMeeting({dialog,world:$('stage'),onApproach:()=>{cancelArrival();street.walkTo(MOMO_X-110,WALK_Y,()=>quest.beginConversation())},onStart(){},onClose(){},onProgress:renderCareerBoard});quest.setVisible(true);const momo=$('milli-npc');momo.style.cssText='position:absolute;right:auto;bottom:auto;transform:translate(-50%,-96%);z-index:905'; const updateMomo=()=>{if(!momo.isConnected)return;const stage=$('stage');const scale=parseFloat(stage.style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const camera=parseFloat(stage.style.getPropertyValue('--street-x'))||0;const top=parseFloat(stage.style.getPropertyValue('--street-top'))||0;momo.hidden=scene!=='shops';momo.style.left=(MOMO_X*scale+camera)+'px';momo.style.top=(top+WALK_Y*scale)+'px';momo.style.width=(440*CHARACTER_SCALE*.86*scale)+'px';momo.style.height=(475*CHARACTER_SCALE*.86*scale)+'px';requestAnimationFrame(updateMomo)};updateMomo();$('first-quest').hidden=true;
 }
