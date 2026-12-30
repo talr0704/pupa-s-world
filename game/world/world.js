@@ -1,9 +1,10 @@
+import {mountOrders,renderOrders} from './orders.js';
 import {createStoryDialog} from '../story/dialog.js';
-import {chatWithNeighbor} from './street-chat.js';
+import {chatWithNeighbor} from './street-chat.js?v=life1';
 import {createMomo,createMomoWardrobe} from '../momo.js';
-import {progressStore,readProfile,actionId} from '../progress/store.js?v=4';
+import {progressStore,readProfile,actionId} from '../progress/store.js?v=life1';
 import {createPopa} from '../../popa-browser.js?v=scene1';
-import {mountFirstMeeting} from '../story/first-meeting.js?v=chat1';
+import {mountFirstMeeting} from '../story/first-meeting.js?v=life1';
 import {createLola,createLolaWardrobe} from '../lola.js';
 import {createWardrobe} from '../wardrobe.js?v=sewnfix1';
 import {createStreet,STREET_WIDTH,STREET_HEIGHT,CHARACTER_SCALE,WALK_Y,MOMO_X} from './street.js?v=13';
@@ -18,22 +19,12 @@ const storefronts={'salon-front':{destination:'salon',color:'salon'},'manicure-f
 const careerInfo={designer:{name:'מעצבת אופנה',item:'sewn-garment',quantity:1,reward:25,order:'עיצוב בגד חדש',visit:'tailor.html',visitLabel:'למתפרה'},chef:{name:'שפית',item:'strawberry-cake',quantity:1,reward:25,order:'עוגת תות לשכנה',visit:'bakery.html',visitLabel:'למאפייה'},farmer:{name:'חקלאית',item:'strawberry',quantity:3,reward:18,order:'סל של שלושה תותים',visit:'game.html?garden=1',visitLabel:'לגינה'},hairdresser:{name:'ספרית',order:'עיצוב שיער ללקוחה',visit:'salon.html',visitLabel:'למספרה'},beautician:{name:'קוסמטיקאית',order:'טיפול ציפורניים ללקוחה',visit:'manicure.html',visitLabel:'לפינת הטיפוח'}};
 function renderCareerBoard(){
  const board=$('career-board');board.hidden=scene!=='shops'||editing;if(board.hidden)return;
- const state=progressStore.read();$('street-coins').textContent=state.wallet.coins;const career=state.onboarding.career,info=careerInfo[career];
- $('career-name').textContent=info?`${info.name} · רמה ${1+Math.floor(state.career.sales[career]/3)}`:'הקריירה שלך בעיר';
- const reserved=career==='chef'&&state.story.firstCake.status==='active'&&state.story.firstCake.step==='deliver-cake';
- $('career-order').textContent=reserved?'העוגה הראשונה מיועדת למומו. אחרי שתמסרי אותה, תוכלי למכור עוגות נוספות כאן.':info?.item?`${info.order} · במלאי ${state.inventory[info.item]??0}/${info.quantity} · ${info.reward} מטבעות`:info?'סיימי טיפול ללקוחה ותקבלי מטבעות בסוף השירות.':'בחרי קריירה כדי לקבל הזמנה ראשונה.';
- const sell=$('career-sell');sell.hidden=!info?.item;sell.disabled=reserved||!info?.item||(state.inventory[info.item]??0)<info.quantity;sell.textContent=info?.item?`מסירה ללקוחה · ${info.reward} ✦`:'';
- const visit=$('career-visit');visit.href=info?.visit??'game.html?onboarding=1';visit.textContent=info?.visitLabel??'לבחירת קריירה';
- $('career-switch').hidden=!info;
+ renderOrders();
 }
 function mountCareerBoard(){
- $('career-board-toggle').onclick=()=>{const body=$('career-board-body');body.hidden=!body.hidden;$('career-board-toggle').setAttribute('aria-expanded',String(!body.hidden));renderCareerBoard();};
- $('career-sell').onclick=()=>{const snapshot=progressStore.read(),career=snapshot.onboarding.career,info=careerInfo[career];if(!info?.item||$('career-sell').disabled)return;
-  try{const result=progressStore.commit(actionId('npc-order'),{consume:{[info.item]:info.quantity},coins:info.reward,careerSale:career});message(result.applied?`ההזמנה נמסרה! קיבלת ${info.reward} מטבעות.`:'ההזמנה כבר נמסרה.');renderCareerBoard();}
-  catch{message('חסרים תוצרים להזמנה. הכיני אותם בקריירה שלך.');renderCareerBoard();}
- };
+ mountOrders(careerInfo,renderCareerBoard);
  $('career-switch').onclick=()=>{const choices=$('career-choices');choices.hidden=!choices.hidden;if(choices.childElementCount)return;
-  for(const [id,info]of Object.entries(careerInfo)){const button=document.createElement('button');button.type='button';button.textContent=info.name;button.onclick=()=>{try{progressStore.commit(actionId('career'),{setup:{action:'switch-career',value:id}});choices.hidden=true;renderCareerBoard();message(`בחרת במסלול ${info.name}.`)}catch{message('אפשר להחליף קריירה אחרי בחירת בית וקריירה ראשונה.')}};choices.append(button)}
+  for(const [id,info]of Object.entries(careerInfo)){const button=document.createElement('button');button.type='button';button.textContent=info.name;button.onclick=()=>{try{progressStore.commit(actionId('career'),{setup:{action:'switch-career',value:id}});choices.hidden=true;renderCareerBoard();$('career-feedback').textContent='המקצוע הראשי שלך הוא '+info.name}catch{message('אפשר להחליף קריירה אחרי בחירת בית וקריירה ראשונה.')}};choices.append(button)}
  };
  window.addEventListener('storage',renderCareerBoard);
 }
@@ -90,7 +81,7 @@ function openStore(button){
   if(!button.isConnected||editing)return;
   const finish=()=>location.assign(store.url??store.destination+'.html');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
-  if(['salon-front','manicure-front'].includes(button.dataset.store)){finish();return;}
+
   const motion=animateDoor(button);
   arrival=setTimeout(finish,Number(motion.effect.getTiming().duration)+100);
  });
@@ -101,14 +92,23 @@ function fillStorefront(button,part,item){
  button.dataset.store=part.id;
  button.dataset.doorX=String(item.x/100*STREET_WIDTH+item.width*(part.id==='garden-gate'||part.id==='home-door'?0:.247));
  button.dataset.doorY=String(item.y/100*STREET_HEIGHT+item.width*part.size[1]/part.size[0]*.46);
- if(part.id==='garden-gate'||part.id==='home-door'){
+ if(part.id==='garden-gate'){
+  button.querySelector('img').src='assets/world/new/gate.svg';
+  const gate=document.createElement('iframe');
+  gate.className='custom-world-door';gate.title='שער העץ לגינה';gate.tabIndex=-1;
+  gate.src='assets/world/new/garden-gate.html';
+  gate.onload=()=>button.querySelector('img').style.visibility='hidden';
+  button.append(gate);
+  return;
+ }
+ if(part.id==='home-door'){
   button.classList.add('world-sign');
   const sign=button.querySelector('img');
   sign.src='assets/world/new/'+(part.id==='garden-gate'?'garden-sign':'home-sign')+'.webp';
   sign.style.objectFit='contain';
   return;
  }
- if(['salon-front','manicure-front'].includes(part.id))return;
+
  if(store.simple){const door=document.createElement('span');door.className='shop-door shop-door-open simple-door';button.append(door);return;}
  for(const [side,state] of [['left','closed'],['right','open']]){
   const image=new Image();
@@ -219,5 +219,15 @@ async function mountStreetNPCs(){
  };
  function frame(t){if(!layer.isConnected)return;layer.hidden=scene!=='shops';const dt=Math.min(50,t-(last||t));last=t;if(!dialog.panel.hidden){requestAnimationFrame(frame);return;}x+=dir*dt*.035;if(x>STREET_WIDTH*.43||x<STREET_WIDTH*.30){dir*=-1;}const scale=parseFloat($('stage').style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const top=parseFloat($('stage').style.getPropertyValue('--street-top'))||0;actor.style.left=x*scale+'px';actor.style.top=top+WALK_Y*scale+'px';npc.setScale(scale*CHARACTER_SCALE);requestAnimationFrame(frame)}requestAnimationFrame(frame);
  if(readProfile().character==='momo')return;
- const quest=await mountFirstMeeting({dialog,world:$('stage'),onApproach:()=>{cancelArrival();street.walkTo(MOMO_X-110,WALK_Y,()=>quest.beginConversation())},onStart(){},onClose(){},onProgress:renderCareerBoard});quest.setVisible(true);const momo=$('milli-npc');momo.style.cssText='position:absolute;right:auto;bottom:auto;transform:translate(-50%,-96%);z-index:905'; const updateMomo=()=>{if(!momo.isConnected)return;const stage=$('stage');const scale=parseFloat(stage.style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const camera=parseFloat(stage.style.getPropertyValue('--street-x'))||0;const top=parseFloat(stage.style.getPropertyValue('--street-top'))||0;momo.hidden=scene!=='shops';momo.style.left=(MOMO_X*scale+camera)+'px';momo.style.top=(top+WALK_Y*scale)+'px';momo.style.width=(440*CHARACTER_SCALE*.86*scale)+'px';momo.style.height=(475*CHARACTER_SCALE*.86*scale)+'px';requestAnimationFrame(updateMomo)};updateMomo();$('first-quest').hidden=true;
+ let momoX=MOMO_X, direction=1, previous=0;
+ const quest=await mountFirstMeeting({dialog,world:$('stage'),onApproach:()=>{cancelArrival();street.walkTo(momoX-110,WALK_Y,()=>quest.beginConversation())},onStart(){},onClose(){quest.walk()},onProgress:renderCareerBoard});quest.setVisible(true);quest.walk();const momo=$('milli-npc');momo.style.cssText='position:absolute;right:auto;bottom:auto;transform:translate(-50%,-96%);z-index:905'; const updateMomo=(now=performance.now())=>{
+  if(!momo.isConnected)return;
+  if(scene==='shops'&&dialog.panel.hidden&&!window.popaSceneAnimations?.active){
+   momoX+=direction*Math.min(50,now-previous)*.037;
+   if(Math.abs(momoX-MOMO_X)>240)direction=momoX>MOMO_X?-1:1;
+   const avatar=momo.querySelector('.story-npc-avatar');
+   if(avatar)avatar.style.scale=direction+' 1';
+  }
+  previous=now;
+  const stage=$('stage');const scale=parseFloat(stage.style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const camera=parseFloat(stage.style.getPropertyValue('--street-x'))||0;const top=parseFloat(stage.style.getPropertyValue('--street-top'))||0;momo.hidden=scene!=='shops';momo.style.left=(momoX*scale+camera)+'px';momo.style.top=(top+WALK_Y*scale)+'px';momo.style.width=(440*CHARACTER_SCALE*.86*scale)+'px';momo.style.height=(475*CHARACTER_SCALE*.86*scale)+'px';requestAnimationFrame(updateMomo)};updateMomo();$('first-quest').hidden=true;
 }

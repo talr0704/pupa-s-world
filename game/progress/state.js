@@ -13,9 +13,117 @@ function quantities(value) {
  require(record(value), 'Invalid inventory');
  for (const [id, amount] of Object.entries(value)) require(identifier(id) && count(amount), 'Invalid item quantity');
 }
+// Progress is part of the existing V1 snapshot and uses the same receipt ledger.
+export const market={
+ chef:{item:'strawberry-cake',quantity:1,price:25},
+ designer:{item:'sewn-garment',quantity:1,price:25},
+ farmer:{item:'strawberry',quantity:3,price:18}
+};
+const counters=()=>Object.fromEntries(CAREERS.map(id=>[id,0]));
+function newLife(sales){
+ return {upgrades:{},xp:Object.fromEntries(CAREERS.map(id=>[id,sales[id]*10])),reputation:0,
+  work:counters(),friends:{lola:0,momo:0},active:null,completed:[],festival:[]};
+}
+function validateLife(state){
+ const life=state.life??=newLife(state.career.sales);
+ life.upgrades??={};
+ require(record(life.upgrades)&&Object.entries(life.upgrades).every(([id,n])=>CAREERS.includes(id)&&count(n)&&n<=4),'Invalid upgrades');
+ require(record(life)&&count(life.reputation)&&record(life.friends)&&count(life.friends.lola)&&count(life.friends.momo),'Invalid neighborhood');
+ for(const values of [life.xp,life.work])require(record(values)&&CAREERS.every(id=>count(values[id])),'Invalid profession');
+ require(Array.isArray(life.festival)&&new Set(life.festival).size===life.festival.length&&life.festival.every(id=>CAREERS.includes(id)),'Invalid festival');
+ require(Array.isArray(life.completed),'Invalid history');
+ const ids=new Set();
+ for(const order of [...life.completed,...(life.active===null?[]:[life.active])]){
+  require(record(order)&&identifier(order.id)&&!ids.has(order.id)&&CAREERS.includes(order.career)&&['lola','momo'].includes(order.customer)&&count(order.reward)&&count(order.quantity)&&order.quantity>0&&count(order.start)&&count(order.level)&&order.level>=1&&order.level<=5&&typeof order.festival==='boolean'&&(order.item===null||identifier(order.item)),'Invalid order');
+  ids.add(order.id);
+ }
+}
+export const levelOf=(state,id)=>Math.min(5,1+Math.floor(state.life.xp[id]/20));
+export const friendship=(state,id)=>['היכרות','קשר ראשון','אמון','חברות','חברות קרובה'][Math.min(4,Math.floor(state.life.friends[id]/2))];
+export function chapter(state){
+ const l=state.life;
+ return l.reputation>=5?7:l.completed.length>=4?6:l.completed.length>=3?5:l.completed.length?4:l.active?3:state.onboarding.stage==='complete'?2:1;
+}
+export function offer(state,career){
+ require(CAREERS.includes(career),'Unknown profession');
+ const life=state.life,level=levelOf(state,career),festival=life.reputation>=5&&!life.festival.includes(career);
+ const sequence=life.completed.filter(o=>o.career===career).length;
+ const item={chef:['strawberry-cake','cookies','pancakes','pizza','icecream'][sequence%level],designer:'sewn-garment',farmer:'strawberry'}[career]??null;
+ const quantity=(career==='farmer'?3:1)+(level>=3?1:0)+(level>=5?1:0);
+ const customer=(sequence+CAREERS.indexOf(career))%2?'momo':'lola';
+ const reward=3*(life.upgrades[career]??0)+(item?(career==='farmer'?18:25):8)*quantity/(career==='farmer'?3:1)+5*(level-1)+(festival?12:0)+Math.min(5,life.friends[customer]);
+ return {id:'order:'+career+':'+life.completed.length,career,level,item,customer,quantity,reward,festival,start:life.work[career]};
+}
+export function available(state,item){
+ const q=state.story.firstCake;
+ let reserved=0;
+ if(q.status==='active'){
+  if(item==='strawberry-cake'&&q.step==='deliver-cake')reserved=1;
+  if(item==='strawberry'&&['grow-strawberries','bake-with-bonnie'].includes(q.step))reserved=3-(state.baking?.strawberries??0);
+ }
+ return Math.max(0,(state.inventory[item]??0)-reserved);
+}
+export function orderCount(state,order){
+ return order.item?available(state,order.item):state.life.work[order.career]-order.start;
+}
+export function surplus(state,career){
+ const sale=market[career];
+ if(!sale)return 0;
+ const order=state.life.active;
+ return Math.max(0,available(state,sale.item)-(order?.item===sale.item?order.quantity:0));
+}
+function handleOrder(state,request){
+ const life=state.life,order=life.active;
+ if(request.action==='upgrade'){
+  const id=request.career,tier=life.upgrades[id]??0;
+  require(CAREERS.includes(id)&&tier<levelOf(state,id)-1&&state.wallet.coins>=10,'Upgrade unavailable');
+  state.wallet.coins-=10;life.upgrades[id]=tier+1;
+  return;
+ }
+ if(request.action==='sell'){
+  const id=request.career,sale=market[id];
+  require(CAREERS.includes(id)&&sale&&surplus(state,id)>=sale.quantity,'Reserved goods');
+  exchange(state,{[sale.item]:sale.quantity});
+  state.wallet.coins+=sale.price;
+  state.career.sales[id]++;
+  state.life.xp[id]+=3;
+  return;
+ }
+ if(request.action==='accept'){
+  require(!order,'Finish the current order');
+  life.active=offer(state,request.career);
+  return;
+ }
+ require(request.action==='deliver'&&order&&order.id===request.id&&orderCount(state,order)>=order.quantity,'Order not ready');
+ if(order.item){
+  exchange(state,{[order.item]:order.quantity});
+  state.career.sales[order.career]++;
+ }
+ state.wallet.coins+=order.reward;
+ life.xp[order.career]+=15;
+ life.friends[order.customer]+=2;
+ life.reputation++;
+ life.completed.push(order);
+ life.active=null;
+ if(order.festival){
+  life.festival.push(order.career);
+  if(life.festival.length===CAREERS.length){
+   state.wallet.coins+=100;
+   life.reputation+=5;
+   life.friends.lola+=2;life.friends.momo+=2;
+  }
+ }
+}
+function work(state,id,xp){
+ require(CAREERS.includes(id),'Unknown activity');
+ state.life.work[id]++;
+ state.life.xp[id]+=xp;
+}
+
 export function initialState() {
  return {
   version: 1, revision: 0, updatedAt: 0,
+  life:newLife(counters()),
   wallet: {coins: 0}, inventory: {},
   home: {rug: false, house: null}, appearance: {outfit: 'default',outfits:{popa:'default',lola:'default'}},
   onboarding: {stage: 'intro', character: 'popa', career: null},
@@ -44,6 +152,7 @@ export function validateState(state) {
  require(typeof state.home?.rug === 'boolean' && (state.home.house===null||HOUSES.includes(state.home.house)) && identifier(state.appearance?.outfit)&&identifier(state.appearance.outfits.popa)&&identifier(state.appearance.outfits.lola), 'Invalid home or outfit');
  require(['intro','character','house','career','complete'].includes(state.onboarding?.stage)&&['popa','lola','mao','momo'].includes(state.onboarding?.character)&&(state.onboarding.career===null||CAREERS.includes(state.onboarding.career)), 'Invalid onboarding');
  require(record(state.career?.sales)&&CAREERS.every(id=>count(state.career.sales[id])), 'Invalid career progress');
+ validateLife(state);
  const garden = state.activities?.garden, manicure = state.activities?.manicure;
  require(count(garden?.best) && count(garden?.rounds), 'Invalid garden progress');
  require(manicure && (manicure.lastRewardId === null || identifier(manicure.lastRewardId)), 'Invalid manicure progress');
@@ -57,6 +166,7 @@ export function validateState(state) {
  }
  require(record(state.farming?.plots), 'Invalid farming progress');
  for (const [id, plot] of Object.entries(state.farming.plots)) {
+  require(count(plot.cycle??0),'Invalid growing cycle');
   require(identifier(id) && record(plot) && (plot.crop === null || identifier(plot.crop)), 'Invalid crop');
   require(['empty', 'planted', 'growing', 'ready', 'harvested'].includes(plot.stage), 'Invalid crop stage');
   for (const key of ['plantedAt', 'wateredAt', 'readyAt', 'harvestedAt']) require(plot[key] === null || timestamp(plot[key]), 'Invalid crop timestamp');
@@ -109,9 +219,33 @@ function exchange(state, consume = {}, grant = {}) {
 }
 export function applyCommand(state, command) {
  require(record(command), 'Invalid progress command');
- const keys = ['baking', 'consume', 'grant', 'coins', 'npc', 'plot', 'quest', 'recipe', 'manicureReward', 'setup', 'careerSale'];
+ const keys = ['baking', 'consume', 'grant', 'coins', 'npc', 'plot', 'quest', 'recipe', 'manicureReward', 'setup', 'careerSale','order','service','visit','handoff'];
  require(Object.keys(command).every(key => keys.includes(key)), 'Unknown progress command');
+ if(command.order)handleOrder(state,command.order);
+ if(command.visit){
+  require(['momo','lola'].includes(command.visit),'Unknown resident');
+  state.life.friends[command.visit]++;
+ }
+ if(command.handoff){
+  require(state.story.firstCake.status==='active'&&state.story.firstCake.step==='deliver-cake','No cake due');
+  exchange(state,{'strawberry-cake':1});
+  state.story.firstCake={status:'completed',step:'completed'};
+  state.wallet.coins+=25;state.life.xp.chef+=15;state.life.reputation++;state.life.friends.momo+=2;
+ }
+ if(command.careerSale){
+  for(const [item,n] of Object.entries(command.consume??{})){
+   const reserved=state.life.active?.item===item?state.life.active.quantity:0;
+   require(available(state,item)>=n+reserved,'Reserved for delivery');
+  }
+ }
  exchange(state, command.consume, command.grant);
+ if(command.service){
+  require(['hairdresser','beautician'].includes(command.service),'Invalid service');
+  work(state,command.service,5);state.career.sales[command.service]++;
+ }
+ if(command.recipe)work(state,'chef',5);
+ if(command.grant?.['sewn-garment'])work(state,'designer',5);
+ if(command.plot?.stage==='harvested'&&command.grant?.strawberry)work(state,'farmer',2);
  if (command.coins !== undefined) { require(Number.isSafeInteger(command.coins), 'Invalid coin change'); state.wallet.coins += command.coins; }
  if (command.npc) {
   const {id, dialogue} = command.npc;
@@ -136,6 +270,7 @@ export function applyCommand(state, command) {
   if (command.quest.action === 'accept-invitation') {
    require((quest.status === 'not-started' || (quest.status === 'active' && quest.step === 'meet-milli')) && state.story.npcs.milli.met && state.story.npcs.milli.dialogues.includes('first-meeting'), 'First meeting is not complete');
    quest.status = 'active'; quest.step = 'grow-strawberries';
+   if((state.inventory.strawberry??0)>=3)quest.step='bake-with-bonnie';
   } else if (command.quest.action === 'start') {
    require(quest.status === 'not-started', 'Quest already started'); quest.status = 'active';
   } else {
@@ -207,6 +342,7 @@ export function createProgressStore({storage, now = Date.now} = {}) {
   updateProfile(id, update) {
    return commit(id, state => {
     const profile = profileOf(state); update(profile);
+    if(profile.rounds>state.activities.garden.rounds)state.life.xp.farmer+=2;
     state.wallet.coins = profile.coins; state.activities.garden = {best: profile.best, rounds: profile.rounds};
     state.home.rug = profile.rug; state.appearance.outfit = profile.outfit;state.appearance.outfits[state.onboarding.character]=profile.outfit;
    });

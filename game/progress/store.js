@@ -1,4 +1,4 @@
-import {createProgressStore, profileOf} from './state.js?v=3';
+import {createProgressStore, profileOf} from './state.js?v=life1';
 // Preview a genuinely fresh arrival without touching the player's saved game.
 const query = new URLSearchParams(location.search);
 if(query.get('newPlayer')==='1'){sessionStorage.setItem('popa.preview.active','1');sessionStorage.removeItem('popa.preview.progress.v1');}

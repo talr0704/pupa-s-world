@@ -2,7 +2,7 @@ import {createStoryDialog} from './dialog.js';
 import {mountLayeredCharacter} from '../../shared/layered-character.js?v=momo-motion1';
 import {createMomoPlayer} from '../../shared/momo-motion.js?v=timeline2';
 import {mountMomoExpressions} from '../../shared/momo-expressions.js?v=larger-eyes2';
-import {progressStore} from '../progress/store.js?v=4';
+import {progressStore} from '../progress/store.js?v=life1';
 
 export function conversationEntry(state) {
  const quest = state.story.firstCake;
@@ -63,6 +63,13 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
   player?.play(initial?'wave':id==='accepted'||id==='completed'?'happy':id==='plan'||id==='reminder'?'curious':'talk',{next:'talk'});
   let text = progressStore.read().onboarding.character==='lola'?node.text.replaceAll('פופה','לולה'):node.text;
   const choices = [...node.choices];
+  const state=progressStore.read();
+  if(id==='later'&&state.story.firstCake.step==='deliver-cake'){
+   text='איזה ריח מתוק! הבאת את העוגה שאפינו יחד?';
+   choices.splice(0,1,{label:'כן, העוגה בשבילך!',action:'deliver'});
+  }
+  if(id==='completed'&&state.life.friends.momo>=4)text='חברה שלי, זוכרת את העוגה הראשונה שלנו? אשמח להיפגש שוב לפיקניק!';
+  if(state.life.active?.customer==='momo'||id==='completed')choices.push({label:'נבדוק את לוח ההזמנות',action:'board'});
   if (world.id==='stage' && ['accepted','growing'].includes(id)) {
    if (id==='accepted') {
     text='איזה כיף! נשתול שלושה שתילי תות, נשקה אותם ונקטוף את התותים לעוגה כשיבשילו. נצא עכשיו?';
@@ -71,10 +78,19 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
    choices.unshift({label:'בוא נלך לגינה', action:'garden'});
   }
   dialog.show(id, text, choices, choice => {
+    if(choice.action==='board'){close();document.getElementById('career-board-toggle')?.click();return;}
+    if(choice.action==='deliver'){
+     try{
+      const result=progressStore.commit('street:first-cake:deliver',{handoff:true});
+      render('completed');onProgress();
+      status.textContent=result.applied?'תודה! קיבלת 25 מטבעות ו־15 ניסיון באפייה.':'כבר מסרת לי את העוגה.';
+     }catch{status.textContent='העוגה עדיין לא בסל.';}
+     return;
+    }
     if (choice.action === 'garden') { close();location.assign('game.html?garden=1');return; }
     if (choice.action === 'bakery') { close();location.assign('bakery.html');return; }
     if (choice.action === 'accept') {
-     try { const result = acceptInvitation(); refresh(); onProgress(); status.textContent = result.applied === false ? 'המשימה כבר התחילה' : result.persisted === false ? 'המשימה התחילה, אך השמירה אינה זמינה. ההתקדמות כרגע זמנית.' : 'המשימה נשמרה'; render('accepted'); }
+     try { const result = acceptInvitation(); refresh(); onProgress(); status.textContent = result.applied === false ? 'המשימה כבר התחילה' : result.persisted === false ? 'המשימה התחילה, אך השמירה אינה זמינה. ההתקדמות כרגע זמנית.' : 'המשימה נשמרה'; render(result.state.story.firstCake.step==='bake-with-bonnie'?'baking':'accepted'); }
      catch { status.textContent = 'לא הצלחנו להתחיל את המשימה. אפשר לנסות שוב.'; }
     } else render(choice.next);
   });
@@ -88,6 +104,7 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
    onClose();
   });
   onStart();
+  progressStore.commit('visit:momo:'+new Date().toISOString().slice(0,10),{visit:'momo'});
   const met = progressStore.commit('npc:milli:met', {npc: {id: 'milli'}});
   status.textContent = met.persisted === false ? 'השמירה אינה זמינה כרגע — הביקור הזה זמני.' : '';
   render(entry,true); refresh();
@@ -96,7 +113,7 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
  npc.onclick = approach; questButton.onclick = approach;
  const unsubscribe = progressStore.subscribe(refresh); refresh();scheduleRest();
  return {
-  beginConversation, get isOpen() { return !panel.hidden; },
+  walk(){player?.play('walk');}, beginConversation, get isOpen() { return !panel.hidden; },
   setVisible(visible) { if (!visible) close(); npc.hidden = questButton.hidden = !visible; player?.setVisible(visible); clearTimeout(restTimer); if(visible){player?.play('idle');scheduleRest();} },
   destroy() { close(); clearTimeout(restTimer); unsubscribe(); player?.destroy(); characterView?.destroy(); npc.remove(); questButton.remove(); panel.remove(); },
  };

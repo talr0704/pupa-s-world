@@ -1,4 +1,4 @@
-import {progressStore, readProfile, actionId} from './progress/store.js?v=4';
+import {progressStore, readProfile, actionId} from './progress/store.js?v=life1';
 progressStore.initialize();
 let salonRewardId=actionId('salon');
 import {loadPropAppearance} from '../shared/prop-appearance.js?v=2';
@@ -197,7 +197,7 @@ $('finish-cut').onclick=()=>{if(round.finishCut()){refresh();message('העיצו
 $('finish').onclick=async()=>{
  const reward=round.claim();if(!reward)return;
  let stored=true;
- try{stored=progressStore.commit(salonRewardId,{coins:reward,...(readProfile().career==='hairdresser'?{careerSale:'hairdresser'}:{})}).persisted;}catch{stored=false;}
+ try{stored=progressStore.commit(salonRewardId,{coins:reward,service:'hairdresser'}).persisted;}catch{stored=false;}
  const visit=recordVisit(album,round,reward);album=visit.album;stored&&=visit.saved;
  refresh();renderAlbum();$('tool').hidden=true;
  message(stored?'המראה נוסף לאלבום והמטבעות לארנק.':'השמירה אינה זמינה כרגע. אפשר לראות את התוצאה בביקור הזה.');

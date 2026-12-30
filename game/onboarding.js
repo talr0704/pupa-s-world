@@ -1,6 +1,6 @@
 import {createPopa} from '../popa-browser.js';
 import {createMomo} from './momo.js';
-import {progressStore,actionId} from './progress/store.js?v=4';
+import {progressStore,actionId} from './progress/store.js?v=life1';
 import {createLola} from './lola.js';
 
 const $=id=>document.getElementById(id);
@@ -52,7 +52,7 @@ export function mountArrival({onComplete}){
   }else if(step==='house'){
    const realtor=document.createElement('div');realtor.className='arrival-realtor';
    const actor=document.createElement('div');actor.className='arrival-realtor-actor';actor.id='arrival-lola';actor.setAttribute('aria-label','לולה סוכנת הנדל״ן');
-   const speech=document.createElement('p');speech.textContent='שלום, אני לולה! בחרי בית במפת העיר ואראה לך איפה מתחיל הסיפור שלך.';
+   const speech=document.createElement('p');speech.textContent='ברוכה הבאה לשכונה, אני לולה! איזה בית תרצי? מהדלת תצאי למדרחוב. אפשר לאפות, לתפור, לעצב שיער וציפורניים או לגדל תותים בגינה.';
    realtor.append(actor,speech);
    const title=document.createElement('h1');title.textContent='איזה בית מתאים לך?';
    const cards=document.createElement('div');cards.className='arrival-house-map';cards.setAttribute('role','group');cards.setAttribute('aria-label','מפת בתים לבחירה');
@@ -69,7 +69,22 @@ export function mountArrival({onComplete}){
    const cards=document.createElement('div');cards.className='arrival-options career-options';
    for(const [id,[label,description]] of Object.entries(careers)){
     const b=document.createElement('button');b.className='arrival-choice';b.type='button';b.innerHTML=`<span class="career-art ${id}" aria-hidden="true"></span><strong>${label}</strong><small>${description}</small>`;
-    b.onclick=()=>{commit('career',id);reveal()};cards.append(b);
+    b.onclick=()=>{
+     commit('career',id);
+     const tasks={
+      chef:'במאפייה נכין את עוגת הבית ונקשט אותה.',
+      designer:'במתפרה נבחר בד ונתפור בגד ראשון.',
+      farmer:'בגינה נשתול, נשקה ונקטוף שלושה תותים.',
+      hairdresser:'במספרה נפתח את הבקשה של הלקוחה ונעצב לה תסרוקת.',
+      beautician:'בפינת הטיפוח נצבע ונקשט ציפורניים ללקוחה.'
+     };
+     panel.dataset.step='welcome';
+     title.textContent='התחלה חדשה בתור '+label;
+     copy.textContent=tasks[id]+' צאי מהבית דרך הדלת וקחי הזמנה מהלוח במדרחוב. כל החנויות פתוחות לך גם בהמשך.';
+     const enter=button('הביתה',reveal);
+     content.replaceChildren(title,copy,enter);
+     enter.focus();
+    };cards.append(b);
    }
    content.append(title,copy,cards);
   }

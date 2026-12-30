@@ -1,9 +1,10 @@
+import {objectiveLabel} from '../progress/objective.js';
 import {mountHarvesting} from './harvesting.js?v=scene4';
 import {mountGardenSignEditor} from './sign-editor.js?v=4';
 import {mountGardenDoor} from './door.js?v=placement3';
-import {mountWatering} from './watering.js?v=water-art4';
+import {mountWatering} from './watering.js?v=life1';
 import {gardenGeometry} from './layout.js?v=scene2';
-import {createStrawberryGarden,GROWTH_MS} from './strawberries.js';
+import {createStrawberryGarden,GROWTH_MS} from './strawberries.js?v=life1';
 const imageUrl=id=>new URL(`../../assets/scenes/garden/props/10-strawberry-garden/images/${id}.png`,import.meta.url).href;
 const labels={empty:'שתילה באדמה',planted:'השקיה במשפך',growing:'גדל',ready:'קטיף התות',harvested:'כבר נקטף'};
 export function mountStrawberryGarden({container,store,onAction,onHome,onFruitGame}){
@@ -30,7 +31,7 @@ export function mountStrawberryGarden({container,store,onAction,onHome,onFruitGa
   const width=container.clientWidth,height=container.clientHeight,{scale,left,top,portrait,canPan}=gardenGeometry(width,height,focus);
   container.querySelector('.scene-backdrop').style.objectPosition=canPan?`${(width-1672*scale)?left/(width-1672*scale)*100:50}% center`:'center';
   for(const {button,index,artwork}of buttons.values()){button.hidden=portrait&&index!==focus;Object.assign(button.style,{left:(left+([310,832,1350][index]-200)*scale)+'px',top:(top+380*scale)+'px',width:400*scale+'px',height:280*scale+'px'});artwork.style.height=170*scale+'px';}
-  for(const [id,rect,enabled]of [['home',[1484,155,173,278],true],['kitchen',[60,200,250,230],garden.snapshot().complete],['fruit-game',[0,0,255,180],true]]){
+  for(const [id,rect,enabled]of [['home',[1484,155,173,278],true],['kitchen',[60,200,250,230],true],['fruit-game',[0,0,255,180],true]]){
    const node=$(id),[x,y,w,h]=rect,px=left+x*scale,py=top+y*scale;node.hidden=!enabled||px+w*scale<15||px>width-15||py+h*scale<0||py>height;
    Object.assign(node.style,{left:px+'px',top:py+'px',width:w*scale+'px',height:h*scale+'px'});
    if(id==='home'){const sign=node.querySelector('.garden-door-sign');if(sign)sign.style.setProperty('--sign-shift',`${Math.min(0,width-8-px-w*scale*.82)}px`);}
@@ -41,8 +42,9 @@ export function mountStrawberryGarden({container,store,onAction,onHome,onFruitGa
  function render(){
   const state=wateringGarden.snapshot();scene.dataset.practice=String(practice);scene.dataset.complete=String(state.complete&&!practice);scene.dataset.harvestPractice=String(harvestPractice);harvestToggle.textContent=harvestPractice?'סיום תרגול קטיף':'תרגול קטיף';harvestToggle.setAttribute('aria-pressed',String(harvestPractice));
   const current=state.plots[focus];
-  const instruction=harvestPractice?'תרגול קטיף: גררי תות לסל. אפשר לחזור על זה בלי לשנות את ההתקדמות.':practice?(practiceWatered?'השתיל שתה מספיק. קחי שוב את המשפך לתרגול נוסף.':'גררי את המשפך והשקי סביב השתיל, גם בצדדים.'):state.complete?'התותים נקטפו! השער מוביל למטבח, והדלת מחזירה הביתה.':current.stage==='empty'?'לחצי על האדמה כדי לשתול תות.':current.stage==='planted'?(focus===0?'גררי את המשפך והשקי סביב השתיל, גם בצדדים.':'לחצי על השתיל כדי להשקות אותו.'):current.stage==='growing'?`התות גדל. עוד ${current.seconds} שניות יהיה מוכן לקטיף.`:current.stage==='ready'?(focus===0?'גררי את התות הבשל לסל.':'התות בשל! לחצי עליו כדי להוסיף אותו לסל.'):'התות נאסף! אפשר לטפל בערוגה הבאה.';
-  $('instruction').textContent=instruction;const hintKey=[practice,practiceWatered,state.complete,state.plots[0].stage].join(':');if(hintKey!==lastHint){lastHint=hintKey;notify(instruction);}
+  const instruction=harvestPractice?'תרגול קטיף: גררי תות לסל. אפשר לחזור על זה בלי לשנות את ההתקדמות.':practice?(practiceWatered?'השתיל שתה מספיק. קחי שוב את המשפך לתרגול נוסף.':'גררי את המשפך והשקי סביב השתיל, גם בצדדים.'):state.complete?'שלושה תותים שמורים לעוגה. אפשר לעבור למטבח או להמשיך לשתול.':current.stage==='empty'?'לחצי על האדמה כדי לשתול תות.':current.stage==='planted'?(focus===0?'גררי את המשפך והשקי סביב השתיל, גם בצדדים.':'לחצי על השתיל כדי להשקות אותו.'):current.stage==='growing'?`התות גדל. עוד ${current.seconds} שניות יהיה מוכן לקטיף.`:current.stage==='ready'?(focus===0?'גררי את התות הבשל לסל.':'התות בשל! לחצי עליו כדי להוסיף אותו לסל.'):'התות נאסף! אפשר לטפל בערוגה הבאה.';
+  const task=practice||harvestPractice?'':objectiveLabel(store.read(),'farmer');
+  $('instruction').textContent=task?task+' · '+instruction:instruction;const hintKey=[practice,practiceWatered,state.complete,state.plots[0].stage].join(':');if(hintKey!==lastHint){lastHint=hintKey;notify(instruction);}
   $('inventory').textContent=String(state.strawberries);scene.querySelector('.farm-collection').setAttribute('aria-label',`בסל ${state.strawberries} תותים; נקטפו ${state.harvested} מתוך 3`);
   for(const plot of state.plots){const {button,plant,fruit,index}=buttons.get(plot.id),src=imageUrl(['empty','planted'].includes(plot.stage)?'sprout':plot.stage==='growing'?'plant-flowering':'plant-grown');
    if(plant.src!==src){plant.src=src;if(visible&&!matchMedia('(prefers-reduced-motion:reduce)').matches)plant.animate([{opacity:0,scale:'.97'},{opacity:1,scale:'1'}],{duration:450,easing:'ease-out'});}plant.hidden=plot.stage==='empty';fruit.hidden=plot.stage!=='ready';button.dataset.stage=plot.stage;

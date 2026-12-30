@@ -1,7 +1,6 @@
 import {createMomo,createMomoWardrobe} from './momo.js';
-import {mountStrawberryGarden} from './farming/garden.js?v=illustrated17';
-import {mountFirstMeeting} from './story/first-meeting.js?v=chat1';
-import {progressStore, readProfile, actionId} from './progress/store.js?v=4';
+import {mountStrawberryGarden} from './farming/garden.js?v=life1';
+import {progressStore, readProfile, actionId} from './progress/store.js?v=life1';
 import {roomBaseScale} from './room-scale.js';
 import {loadPropAppearance} from '../shared/prop-appearance.js?v=2';
 import { startFurnitureSession } from './furniture-session.js?v=timeline2';
@@ -14,7 +13,7 @@ import { createPopa } from '../popa-browser.js?v=scene1';
 import {createLola,createLolaWardrobe} from './lola.js';
 import { POPA_CLIPS } from '../popa-clips.js';
 import { GardenRound } from './garden-round.js';
-import {mountArrival} from './onboarding.js?v=16';
+import {mountArrival} from './onboarding.js?v=life1';
 const $ = id => document.getElementById(id);
 const initialProgress=progressStore.initialize();if(!initialProgress.persisted)$('save-status').textContent='שמירה אינה זמינה — ההתקדמות בביקור הזה זמנית';
 let profile = readProfile();
@@ -23,24 +22,22 @@ let pendingItem=null,interactionTimer=null,activeItem=null;
 const fruitImages = new Map();let editorFruit=null,editorFruitOverlay;const fruitMotionFrames=[{time:0,x:0,y:-75.28,rotation:0,scaleX:1,scaleY:1,opacity:1},{time:5.36,x:0,y:1035.1,rotation:0,scaleX:1,scaleY:1,opacity:1}];
 function fruitPose(object,time){return window.popaSceneAnimations?.drive(canvas,{name:'fruit.'+object.type,duration:5.36,frames:fruitMotionFrames,time,preview:t=>{editorFruit={...object,y:0,age:t,baseX:object.baseX??object.x};draw();}});}
 
-let roomFurniture, roomEditor, wardrobe, story, farm, arrival;
+let roomFurniture, roomEditor, wardrobe, farm, arrival;
 let roomEditing=false, roomRoute=[], furnitureSession=null, sofaAction, sofaRig;
 function placeRoomFurniture(){if(!roomFurniture)return;const layout=roomFurniture[window.innerWidth<=700?'portrait':'wide'];constrainFloorFurniture(layout);const [w,h]=layout.canvas;const place=(el,r)=>Object.assign(el.style,{left:r[0]/w*100+'%',top:r[1]/h*100+'%',width:r[2]/w*100+'%',height:r[3]/h*100+'%'});for(const [id,rect]of Object.entries(layout.items)){const button=document.querySelector(`[data-furniture="${id}"]`);if(!button)continue;place(button,rect);const rig=button.querySelector('.item-rig');if(rig){const [rw,rh]=JSON.parse(rig.dataset.canvas),scale=Math.min(button.clientWidth/rw,button.clientHeight/rh);Object.assign(rig.style,{width:rw+'px',height:rh+'px',left:(button.clientWidth-rw*scale)/2+'px',top:(button.clientHeight-rh*scale)+'px',transform:`scale(${scale})`});}}place($('buy-rug'),layout.rug);}
 function cancelInteraction(){if(furnitureSession){const old=furnitureSession;furnitureSession=null;old.dispose();}roomRoute=[];clearTimeout(interactionTimer);pendingItem=null;activeItem=null;$('player').removeAttribute('data-interaction');popa?.clearItem();for(const b of document.querySelectorAll('.room-item'))b.setAttribute('aria-pressed','false');}
 async function approachItem(item,element){
  if(furnitureSession){const same=item.id==='sofa';await leaveFurniture();if(same)return;}
- if(!popa||view!=='room'||roomEditing||story?.isOpen)return;cancelInteraction();keys.clear();
+ if(!popa||view!=='room'||roomEditing)return;cancelInteraction();keys.clear();
  const geometry=roomGeometry(),box=roomBox(element);
  const footprint=geometry.obstacles.find(r=>r.id===item.id);
  let destination={x:box.left+box.width/2,y:footprint?footprint.bottom+9:Math.max(geometry.bounds.top,box.bottom+12)};
- if(item.npc==='milli'&&element.classList.contains('story-npc-assembled'))destination.x=box.left-Math.min(110,box.width*.55);
  if(item.id==='sofa'&&sofaAction){const rig=element.querySelector('.item-rig'),r=rig.getBoundingClientRect(),world=document.querySelector('.world').getBoundingClientRect();destination={x:r.left-world.left+sofaAction.approach[0]*r.width/420,y:r.top-world.top+sofaAction.approach[1]*r.height/320};}
  pendingItem=item;element.setAttribute('aria-pressed','true');
  if(!queueRoomPath(destination,geometry)){cancelInteraction();toast('הדרך לפריט חסומה. אפשר לפנות מקום בסידור החדר.');return;}
  toast(`${profile.character==='momo'?'מומו':profile.character==='lola'?'לולה':'פופה'} בדרך אל ${item.label}`);
 }
 function arrive(){const item=pendingItem;if(!item)return;pendingItem=null;activeItem=item.id;$('player').dataset.interaction=item.id;
- if(item.npc==='milli'){cancelInteraction();faceRoom(1);cue('wave');story.beginConversation();return;}
  if(item.id==='sofa'&&sofaAction){sitOnSofa();return;}
  if(item.id==='rug'){
   profile=readProfile();if(!profile.rug){if(profile.coins<12){toast('השטיח החדש עולה 12 מטבעות');cancelInteraction();cue('idle');return;}
@@ -141,15 +138,8 @@ function positionPlayer(x) {
   $('basket').style.left=`${x*100}%`;
   $('basket').style.top=`${height*.84-21}px`;
 }
-function placeMomo(){
- if(!roomFurniture)return;const world=document.querySelector('.world');
- world.style.setProperty('--momo-width',Math.max(76,440*roomBase()*.90)+'px');
- world.style.setProperty('--momo-bottom',Math.max(80,height*.18)+'px');
-}
 function home() {
   profile=readProfile();$('room').dataset.house=profile.house??'coastal';
-  placeMomo();
-  story?.setVisible(false);
   if (view==='garden' && phase==='playing') { pause(); return; }
   if(view!=='room')window.startSceneLoading?.();
   farm?.setVisible(false);document.querySelector('.world').dataset.farming='false';
@@ -160,7 +150,7 @@ function home() {
   $('activity-title').textContent='מה צומח בגינה?';$('activity-text').textContent='45 שניות של פירות, כוכבי זהב ורצפים. כמה תוכלי לתפוס?';$('activity-button').textContent='לגינה ←';
   popa.setScale(roomScale());repairRoomPosition();cue('idle');positionPlayer(roomX);
 }
-function garden(fruitGame=false) {story?.setVisible(false);if(furnitureSession){leaveFurniture().then(()=>garden(fruitGame));return;}closeWardrobe();roomEditor?.close();
+function garden(fruitGame=false) {if(furnitureSession){leaveFurniture().then(()=>garden(fruitGame));return;}closeWardrobe();roomEditor?.close();
   if(!window.popaSceneAnimations?.active&&view==='garden'&&phase==='playing')return;
   window.startSceneLoading?.();
   document.querySelector('.world').dataset.view='garden';view='garden';cancelInteraction();phase='intro';round=undefined;keys.clear();particles=[];
@@ -196,7 +186,7 @@ function hud() {
   const lives=round?.lives??3;$('lives').textContent='♥ '.repeat(lives)+'♡ '.repeat(3-lives);$('lives').setAttribute('aria-label',`${lives} לבבות`);
   const combo=round?.combo??0;$('combo').textContent=combo>=5?`${combo} ברצף! ×${Math.min(3,1+Math.floor(combo/5))} נקודות`:'תופסים פירות. בונים רצפים.';
 }
-function resize(){placeRoomFurniture();const world=document.querySelector('.world');width=world.clientWidth;height=world.clientHeight;placeMomo();const ratio=Math.min(devicePixelRatio||1,2);canvas.width=width*ratio;canvas.height=height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(popa&&!furnitureSession){if(view==='room'){popa.setScale(roomScale());roomRoute=[];repairRoomPosition();}if(document.querySelector('.world').dataset.farming!=='true')positionPlayer(view==='room'?roomX:round?.player??.5);}}
+function resize(){placeRoomFurniture();const world=document.querySelector('.world');width=world.clientWidth;height=world.clientHeight;const ratio=Math.min(devicePixelRatio||1,2);canvas.width=width*ratio;canvas.height=height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(popa&&!furnitureSession){if(view==='room'){popa.setScale(roomScale());roomRoute=[];repairRoomPosition();}if(document.querySelector('.world').dataset.farming!=='true')positionPlayer(view==='room'?roomX:round?.player??.5);}}
 function fruit(object){
   const image=fruitImages.get(object.type);if(!image)return;
   ctx.save();ctx.translate(object.x*width,object.y*height);
@@ -205,7 +195,7 @@ function fruit(object){
 }
 function draw(){ctx.clearRect(0,0,width,height);if(view!=='garden')return;if(window.popaSceneAnimations?.active&&editorFruit){const pose=fruitPose(editorFruit,editorFruit.age??0);fruit({...editorFruit,x:(editorFruit.baseX??.5)+(pose?.x??0)/1672,y:(pose?.y??0)/941,visualPose:pose});return;}for(const o of round?.objects??[])fruit(o);for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.hurt?'#a86878':'#587343';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.fillText(p.text,p.x*width,height*.84-p.age*45-30);}ctx.globalAlpha=1;}
 function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.05);last=now;
-  if(popa&&!arrival?.active&&!window.popaSceneAnimations?.active&&!roomEditing&&!furnitureSession&&view==='room'&&$('overlay').hidden&&$('wardrobe-panel').hidden&&!story?.isOpen){
+  if(popa&&!arrival?.active&&!window.popaSceneAnimations?.active&&!roomEditing&&!furnitureSession&&view==='room'&&$('overlay').hidden&&$('wardrobe-panel').hidden){
     const horizontal=Number(keys.has('ArrowRight')||keys.has('d'))-Number(keys.has('ArrowLeft')||keys.has('a'));
     const vertical=Number(keys.has('ArrowUp')||keys.has('w'))-Number(keys.has('ArrowDown')||keys.has('s'));
     const geometry=roomGeometry();repairRoomPosition(geometry);
@@ -236,13 +226,13 @@ for(const b of document.querySelectorAll('[data-page]'))b.onclick=()=>location.h
 $('buy-rug').onclick=()=>approachItem({id:'rug',label:'השטיח',action:'happy',message:'פופה רוקדת על השטיח'},$('buy-rug'));
 let floorClickToken=0;
 
-$('room').addEventListener('pointerdown',async e=>{if(!popa||arrival?.active||roomEditing||story?.isOpen||e.target.closest('button,a'))return;const token=++floorClickToken;if(furnitureSession){await leaveFurniture();if(token!==floorClickToken||view!=='room')return;}cancelInteraction();const r=document.querySelector('.world').getBoundingClientRect(),y=e.clientY-r.top;if(y<height*FLOOR_START){cue('curious');toast('כדי לטייל, בחרי מקום על רצפת העץ');return;}queueRoomPath({x:e.clientX-r.left,y});});
+$('room').addEventListener('pointerdown',async e=>{if(!popa||arrival?.active||roomEditing||e.target.closest('button,a'))return;const token=++floorClickToken;if(furnitureSession){await leaveFurniture();if(token!==floorClickToken||view!=='room')return;}cancelInteraction();const r=document.querySelector('.world').getBoundingClientRect(),y=e.clientY-r.top;if(y<height*FLOOR_START){cue('curious');toast('כדי לטייל, בחרי מקום על רצפת העץ');return;}queueRoomPath({x:e.clientX-r.left,y});});
 $('orchard').addEventListener('pointermove',e=>{if(phase!=='playing'||e.target.closest('.game-hud'))return;if(e.pointerType==='touch'&&!e.buttons)return;const r=canvas.getBoundingClientRect();target=(e.clientX-r.left)/r.width;});
 $('orchard').addEventListener('pointerdown',e=>{if(phase!=='playing'||e.target.closest('button'))return;const r=canvas.getBoundingClientRect();target=(e.clientX-r.left)/r.width;$('orchard').setPointerCapture(e.pointerId);});
 const roomKeys=new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s']);
 function clearMovement(){keys.clear();if(view==='room'&&!furnitureSession){cancelInteraction();target=roomX;targetDepth=roomDepth;}pause();}
 document.addEventListener('keydown',e=>{
- if(arrival?.active||story?.isOpen)return;
+ if(arrival?.active)return;
  if(!$('wardrobe-panel').hidden){if(e.key==='Escape'){e.preventDefault();closeWardrobe();}return;}
  if(furnitureSession&&roomKeys.has(e.key)&&!e.target.closest('input,textarea,select')){e.preventDefault();keys.add(e.key);leaveFurniture();return;}
  if(roomEditing||e.target.closest('input,textarea,select,[contenteditable="true"]'))return;
@@ -315,11 +305,11 @@ try{
   const furnitureResponse=await fetch(new URL('../assets/scenes/home/furniture/layout.json',import.meta.url),{cache:'no-cache'});if(!furnitureResponse.ok)throw Error('Cannot load furniture layout');roomFurniture=await furnitureResponse.json();
   const background=new Image();background.src=new URL('../'+roomFurniture.background,import.meta.url).href;await background.decode();$('room').style.setProperty('--home-background',`url("${background.src}")`);$('room').style.backgroundImage=`url("${background.src}")`;
   await Promise.all(roomFurniture.items.map(async item=>{if(!POPA_CLIPS[item.action])throw Error('Unknown room action');const button=document.createElement('button');button.type='button';button.dataset.furniture=item.id;button.className='room-item';button.style.zIndex=item.layer??1;button.setAttribute('aria-label',item.label);button.setAttribute('aria-pressed','false');if(item.id==='reading-books')button.id='reading-books';if(item.assembly){const response=await fetch(new URL('../'+item.assembly,import.meta.url),{cache:'no-cache'});if(!response.ok)throw Error('Cannot load room prop');const data=loadPropAppearance(await response.json()),rig=document.createElement('div');rig.className='item-rig';rig.dataset.canvas=JSON.stringify(data.canvas);button.append(rig);const mounted=mountProp(rig,data,{assetUrl:path=>new URL('../'+path+'?v=room-art2',import.meta.url).href});await mounted.ready;if(window.popaSceneAnimations){window.popaSceneAnimations.registerAction('furniture:'+item.id,item.label+' — תנועה במשחק',()=>{if(item.id==='wardrobe'){openWardrobe();return;}if(item.id==='sofa'){cancelInteraction();sitOnSofa();return;}button.animate([{transform:'translateY(0)'},{transform:'translateY(-3px)'},{transform:'translateY(0)'}],{duration:400});});}if(item.id==='wardrobe')await applyWardrobeAppearance(data,mounted);}else{const image=new Image();image.src=new URL('../'+item.image,import.meta.url).href;image.alt='';button.append(image);await image.decode();}button.onclick=()=>approachItem(item,button);$('home-furniture').append(button);}));placeRoomFurniture();
-  roomEditor=mountRoomEditor({room:$('room'),layout:roomFurniture,place:placeRoomFurniture,setEditing(value){roomEditing=value;story?.setVisible(false);if(value){$('player').style.zIndex='4';roomEditor?.applyLayers();}else repairRoomPosition();keys.clear();cancelInteraction();target=roomX;targetDepth=roomDepth;popa?.stop({immediate:true});$('room-hint').textContent=value?'בחרי חפץ וגררי אותו למקום הרצוי':'בחרי פריט והדמות תיגש אליו · אפשר גם לטייל עם החיצים';}});
+  roomEditor=mountRoomEditor({room:$('room'),layout:roomFurniture,place:placeRoomFurniture,setEditing(value){roomEditing=value;if(value){$('player').style.zIndex='4';roomEditor?.applyLayers();}else repairRoomPosition();keys.clear();cancelInteraction();target=roomX;targetDepth=roomDepth;popa?.stop({immediate:true});$('room-hint').textContent=value?'בחרי חפץ וגררי אותו למקום הרצוי':'בחרי פריט והדמות תיגש אליו · אפשר גם לטייל עם החיצים';}});
   await Promise.all(['apple','orange','berries','gold','rain'].map(async name=>{const image=new Image();image.src=new URL(`../assets/scenes/garden/${name}.svg`,import.meta.url).href;await image.decode();fruitImages.set(name,image);}));
   if(window.popaSceneAnimations)for(const type of ['apple','orange','berries','gold','rain'])window.popaSceneAnimations.registerAction('fruit:'+type,'משחק פירות — '+type,()=>{editorFruitOverlay??=$('overlay').hidden;$('overlay').hidden=true;editorFruit={type,x:.5,baseX:.5,y:0,age:0,spin:0};draw();});
   async function mountSelectedCharacter(){popa?.destroy();popa=null;wardrobe?.destroy();profile=readProfile();popa=profile.character==='momo'?await createMomo($('player'),{scale:.46,autoplay:'idle'}):profile.character==='lola'?await createLola($('player'),{scale:.46,autoplay:'idle'}):await createPopa($('player'),{scale:.46,autoplay:'idle'});wardrobe=profile.character==='momo'?await createMomoWardrobe():profile.character==='lola'?await createLolaWardrobe(popa):await createWardrobe(popa);if(profile.outfit!=='default'&&!wardrobe.looks.includes(profile.outfit))profile.outfit='default';await wardrobe.wear(profile.outfit);renderWardrobe();}
-  await mountSelectedCharacter();window.popaSceneAnimations?.registerAction('home:wardrobe','בית — פתיחת הארונית',()=>openWardrobe());window.popaSceneAnimations?.registerAction('home:sit','בית — ישיבה על הספה',()=>{cancelInteraction();sitOnSofa();});story=await mountFirstMeeting({world:document.querySelector('.world'),onApproach:approachItem,onStart(){keys.clear();cancelInteraction();cue('wave');},onClose(){keys.clear();cue('idle');},onProgress(){profile=readProfile();refreshProfile();}});farm=mountStrawberryGarden({container:$('orchard'),store:progressStore,onHome:home,onFruitGame:()=>garden(true)});$('loading').hidden=true;home();arrival=mountArrival({onComplete:async()=>{if(sessionStorage.getItem('popa.preview.active')!=='1')localStorage.setItem('popa.arrival.v6.seen','1');await mountSelectedCharacter();refreshProfile();home();}});$('arrival-revisit').onclick=()=>arrival.open(true);if(!new URLSearchParams(location.search).has('garden')&&!new URLSearchParams(location.search).has('gardenEditor')&&!new URLSearchParams(location.search).has('fruitEditor'))arrival.open(new URLSearchParams(location.search).get('newPlayer')==='1'||new URLSearchParams(location.search).get('onboarding')==='1');if(new URLSearchParams(location.search).get('gardenEditor')==='1'||new URLSearchParams(location.search).get('garden')==='1')garden();if(new URLSearchParams(location.search).get('fruitEditor')==='1')garden(true);window.popaLoading?.ready();requestAnimationFrame(tick);if(new URLSearchParams(location.search).get('interactionPreview')==='sofa')approachItem(roomFurniture.items.find(i=>i.id==='sofa'),document.querySelector('[data-furniture="sofa"]'));}catch(error){window.popaLoading?.fail();$('loading').textContent='לא הצלחנו לטעון את הדמות. נסי לרענן את העמוד.';console.error(error);}
-window.addEventListener('pagehide',event=>{if(event.persisted){pause();return;}cancelInteraction();story?.destroy();farm?.destroy();wardrobe?.destroy();popa?.destroy();});
+  await mountSelectedCharacter();window.popaSceneAnimations?.registerAction('home:wardrobe','בית — פתיחת הארונית',()=>openWardrobe());window.popaSceneAnimations?.registerAction('home:sit','בית — ישיבה על הספה',()=>{cancelInteraction();sitOnSofa();});farm=mountStrawberryGarden({container:$('orchard'),store:progressStore,onHome:home,onFruitGame:()=>garden(true)});$('loading').hidden=true;home();arrival=mountArrival({onComplete:async()=>{if(sessionStorage.getItem('popa.preview.active')!=='1')localStorage.setItem('popa.arrival.v6.seen','1');await mountSelectedCharacter();refreshProfile();home();}});$('arrival-revisit').onclick=()=>arrival.open(true);if(!new URLSearchParams(location.search).has('garden')&&!new URLSearchParams(location.search).has('gardenEditor')&&!new URLSearchParams(location.search).has('fruitEditor'))arrival.open(new URLSearchParams(location.search).get('newPlayer')==='1'||new URLSearchParams(location.search).get('onboarding')==='1');if(new URLSearchParams(location.search).get('gardenEditor')==='1'||new URLSearchParams(location.search).get('garden')==='1')garden();if(new URLSearchParams(location.search).get('fruitEditor')==='1')garden(true);window.popaLoading?.ready();requestAnimationFrame(tick);if(new URLSearchParams(location.search).get('interactionPreview')==='sofa')approachItem(roomFurniture.items.find(i=>i.id==='sofa'),document.querySelector('[data-furniture="sofa"]'));}catch(error){window.popaLoading?.fail();$('loading').textContent='לא הצלחנו לטעון את הדמות. נסי לרענן את העמוד.';console.error(error);}
+window.addEventListener('pagehide',event=>{if(event.persisted){pause();return;}cancelInteraction();farm?.destroy();wardrobe?.destroy();popa?.destroy();});
 
 document.addEventListener('popa:scene-edit',e=>{if(!e.detail.active){editorFruit=null;if(editorFruitOverlay!==undefined){$('overlay').hidden=editorFruitOverlay;editorFruitOverlay=undefined;}if(furnitureSession)cancelInteraction();}if(e.detail.active){roomEditor?.close();keys.clear();cancelInteraction();target=roomX;targetDepth=roomDepth;}});

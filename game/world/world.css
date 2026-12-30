@@ -190,3 +190,26 @@ body[data-street-arranging=true] #street-controls { bottom: 178px; }
 #stage .story-live-avatar {display:grid;place-items:center}
 #stage .story-live-avatar > :is(.lola-browser,.popa-browser) {overflow:visible}
 #stage #story-choices button:is(:hover,:focus-visible) {border-color:#ad577c;background:#ffe4e6}
+
+#career-board-body{width:min(365px,90vw);max-height:calc(100svh - 190px);padding:15px;line-height:1.45;background:linear-gradient(#fff9e8,#fae7c4);border:5px solid #995f3b;box-shadow:inset 0 0 0 3px #ecc18b,0 6px 0 #693b25;overscroll-behavior:contain}
+#career-list{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+#career-list button{flex:1 0 28%;font-size:13px;margin:0;background:#fffbf1}
+#career-list button[aria-pressed=true],#career-board-body #career-sell{background:#c5e9c7;color:#36442b}
+#career-board-body #career-visit{background:#f9c9bc}
+#career-customer,#career-reward{font-weight:bold;color:#873951}
+#career-feedback:not(:empty){padding:9px;background:#e2f1ce;border-radius:10px;margin-bottom:10px}
+#career-hint{padding:9px;border-block:1px dashed #bd8b66}
+#career-stats,#career-festival{font-size:13px}
+#career-target{position:absolute;bottom:100%;left:0;width:100%;background:#fff6ce;font-weight:bold;font-size:13px;padding:4px}
+#career-board:has(#career-board-body:not([hidden])) #career-target{display:none}
+@media(max-height:520px){#career-board-body{max-height:calc(100svh - 120px)}}
+
+#stage[data-scene="shops"].festival::after {
+ content: "";
+ position: absolute;
+ inset: 0 0 auto;
+ height: min(11vw, 16vh);
+ background: url("../../assets/scenes/arrival/garland.svg") center top / contain repeat-x;
+ z-index: 12;
+ pointer-events: none;
+}

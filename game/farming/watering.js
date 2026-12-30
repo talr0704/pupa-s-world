@@ -17,7 +17,9 @@ export function mountWatering({scene,garden,plot,onPick,onRelease,onWatered,onMe
  function place(){tool.style.left=x+'px';tool.style.top=y+'px';}
  function snapshot(){return progress.snapshot();}
  function refresh(){
-  const state=garden.snapshot(),stage=state.plots[0].stage,planted=state.enabled&&stage==='planted';available=active&&planted&&!completed&&!plot.button.hidden&&zoneRect?.left>=0&&zoneRect.left+zoneRect.width<=scene.clientWidth;tool.hidden=!active||plot.button.hidden||!zoneRect||zoneRect.left<0||zoneRect.left+zoneRect.width>scene.clientWidth;tool.title=available?'גררי להשקיה':'קחי את המשפך לתרגול';target.hidden=!active||plot.button.hidden||!['planted','growing'].includes(stage);target.lastElementChild.hidden=!available;target.style.setProperty('--wet',stage==='growing'?1:snapshot().value);tool.disabled=!active;
+  const state=garden.snapshot(),stage=state.plots[0].stage,planted=state.enabled&&stage==='planted';
+  if(completed&&stage==='empty'){completed=false;progress.reset();lastAnnouncement=-1;updateVisual();}
+  available=active&&planted&&!completed&&!plot.button.hidden&&zoneRect?.left>=0&&zoneRect.left+zoneRect.width<=scene.clientWidth;tool.hidden=!active||plot.button.hidden||!zoneRect||zoneRect.left<0||zoneRect.left+zoneRect.width>scene.clientWidth;tool.title=available?'גררי להשקיה':'קחי את המשפך לתרגול';target.hidden=!active||plot.button.hidden||!['planted','growing'].includes(stage);target.lastElementChild.hidden=!available;target.style.setProperty('--wet',stage==='growing'?1:snapshot().value);tool.disabled=!active;
   if(!available&&held)release();
  }
  function layout(){
