@@ -6,14 +6,14 @@ import {loadPropAppearance} from '../shared/prop-appearance.js?v=2';
 import { startFurnitureSession } from './furniture-session.js?v=timeline2';
 import { validateFurnitureInteraction } from '../shared/furniture-interaction.js?v=2';
 import { FLOOR_START, FLOOR_ITEMS, floorBounds, nearestFree, walkable, roomPath, slideStep, constrainFloorFurniture } from './room-navigation.js';
-import { createWardrobe } from './wardrobe.js?v=outfitfix2';
+import { createWardrobe } from './wardrobe.js?v=coins1';
 import { mountRoomEditor } from './room-editor.js?v=published-room3';
 import {mountProp} from '../shared/prop-rig.js?v=timeline2';
 import { createPopa } from '../popa-browser.js?v=scene1';
 import {createLola,createLolaWardrobe} from './lola.js';
 import { POPA_CLIPS } from '../popa-clips.js';
 import { GardenRound } from './garden-round.js';
-import {mountArrival} from './onboarding.js?v=life1';
+import {mountArrival} from './onboarding.js?v=mobile1';
 const $ = id => document.getElementById(id);
 const initialProgress=progressStore.initialize();if(!initialProgress.persisted)$('save-status').textContent='שמירה אינה זמינה — ההתקדמות בביקור הזה זמנית';
 let profile = readProfile();
@@ -253,7 +253,14 @@ function renderWardrobe(){
     if(entry.previewAsset){const image=new Image();image.src=entry.previewAsset;image.className='sewn-preview';image.alt='';image.loading='lazy';clothes.append(image);}
     else for(const part of entry.garments.slice(0,2)){const image=new Image();image.src=part.asset.startsWith('data:')?part.asset:(part.previewAsset||part.asset)+'?artwork=8';image.alt='';image.loading='lazy';clothes.append(image);}
     button.append(clothes);const label=document.createElement('span');label.className='hanging-label';label.textContent=entry.label;button.append(label);
-    if(!entry.fitted){const badge=document.createElement('small');badge.textContent='מדידה ראשונית';button.append(badge);}
+    if(entry.lock){
+      button.disabled=true;
+      button.dataset.locked='true';
+      button.setAttribute('aria-label',entry.label+' · נעולה עד '+entry.lock+' מטבעות');
+      const badge=document.createElement('small');
+      badge.textContent='🔒 '+entry.lock+' מטבעות';
+      button.append(badge);
+    }else if(!entry.fitted){const badge=document.createElement('small');badge.textContent='מדידה ראשונית';button.append(badge);}
     rail.append(button);
   }
 }
@@ -270,8 +277,9 @@ let wardrobeReturnFocus;
 async function openWardrobe(){
   if(!wardrobe||view!=='room')return;await wardrobe.refresh();renderWardrobe();if(view!=='room')return;roomEditor?.close();cancelInteraction();keys.clear();target=roomX;targetDepth=roomDepth;cue('idle');
   wardrobeReturnFocus=document.querySelector('[data-furniture="wardrobe"]');$('wardrobe-panel').hidden=false;
-  document.querySelectorAll('[data-wear]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wear===profile.outfit)));
-  $('wardrobe-status').textContent='';document.querySelector(`[data-wear="${profile.outfit}"]`)?.focus();requestAnimationFrame(updateWardrobeArrows);
+  const worn=wardrobe.selected??profile.outfit;
+  document.querySelectorAll('[data-wear]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wear===worn)));
+  $('wardrobe-status').textContent='';document.querySelector(`[data-wear="${worn}"]`)?.focus();requestAnimationFrame(updateWardrobeArrows);
 }
 function closeWardrobe(){if($('wardrobe-panel').hidden)return;$('wardrobe-panel').hidden=true;wardrobeReturnFocus?.focus();}
 $('wardrobe-close').onclick=closeWardrobe;
@@ -295,7 +303,7 @@ document.querySelector('.wardrobe-choices').addEventListener('click',async event
   const choices=[...document.querySelectorAll('[data-wear]')];choices.forEach(b=>b.disabled=true);$('wardrobe-status').textContent=(profile.character==='momo'?'מומו':profile.character==='lola'?'לולה':'פופה')+' מתלבשת…';
   try{await wardrobe.wear(button.dataset.wear);acceptProgress(progressStore.updateProfile(actionId('outfit'),state=>{state.outfit=button.dataset.wear;}));closeWardrobe();cue('happy');const name=profile.character==='momo'?'מומו':profile.character==='lola'?'לולה':'פופה';toast(profile.outfit==='default'?name+' חזרה לבגד הרגיל':name+' לבשה '+wardrobe.entries.find(entry=>entry.id===profile.outfit).label);}
   catch(error){$('wardrobe-status').textContent='לא הצלחנו לטעון את הבגד. נסי שוב.';console.error(error);}
-  finally{choices.forEach(b=>b.disabled=false);}
+  finally{choices.forEach(b=>b.disabled=!!b.dataset.locked);}
 });
 refreshProfile();new ResizeObserver(resize).observe(document.querySelector('.world'));resize();
 try{
@@ -308,7 +316,7 @@ try{
   roomEditor=mountRoomEditor({room:$('room'),layout:roomFurniture,place:placeRoomFurniture,setEditing(value){roomEditing=value;if(value){$('player').style.zIndex='4';roomEditor?.applyLayers();}else repairRoomPosition();keys.clear();cancelInteraction();target=roomX;targetDepth=roomDepth;popa?.stop({immediate:true});$('room-hint').textContent=value?'בחרי חפץ וגררי אותו למקום הרצוי':'בחרי פריט והדמות תיגש אליו · אפשר גם לטייל עם החיצים';}});
   await Promise.all(['apple','orange','berries','gold','rain'].map(async name=>{const image=new Image();image.src=new URL(`../assets/scenes/garden/${name}.svg`,import.meta.url).href;await image.decode();fruitImages.set(name,image);}));
   if(window.popaSceneAnimations)for(const type of ['apple','orange','berries','gold','rain'])window.popaSceneAnimations.registerAction('fruit:'+type,'משחק פירות — '+type,()=>{editorFruitOverlay??=$('overlay').hidden;$('overlay').hidden=true;editorFruit={type,x:.5,baseX:.5,y:0,age:0,spin:0};draw();});
-  async function mountSelectedCharacter(){popa?.destroy();popa=null;wardrobe?.destroy();profile=readProfile();popa=profile.character==='momo'?await createMomo($('player'),{scale:.46,autoplay:'idle'}):profile.character==='lola'?await createLola($('player'),{scale:.46,autoplay:'idle'}):await createPopa($('player'),{scale:.46,autoplay:'idle'});wardrobe=profile.character==='momo'?await createMomoWardrobe():profile.character==='lola'?await createLolaWardrobe(popa):await createWardrobe(popa);if(profile.outfit!=='default'&&!wardrobe.looks.includes(profile.outfit))profile.outfit='default';await wardrobe.wear(profile.outfit);renderWardrobe();}
+  async function mountSelectedCharacter(){popa?.destroy();popa=null;wardrobe?.destroy();profile=readProfile();popa=profile.character==='momo'?await createMomo($('player'),{scale:.46,autoplay:'idle'}):profile.character==='lola'?await createLola($('player'),{scale:.46,autoplay:'idle'}):await createPopa($('player'),{scale:.46,autoplay:'idle'});wardrobe=profile.character==='momo'?await createMomoWardrobe():profile.character==='lola'?await createLolaWardrobe(popa):await createWardrobe(popa,progressStore);if(profile.outfit!=='default'&&!wardrobe.looks.includes(profile.outfit))profile.outfit='default';await wardrobe.wear(profile.outfit);renderWardrobe();}
   await mountSelectedCharacter();window.popaSceneAnimations?.registerAction('home:wardrobe','בית — פתיחת הארונית',()=>openWardrobe());window.popaSceneAnimations?.registerAction('home:sit','בית — ישיבה על הספה',()=>{cancelInteraction();sitOnSofa();});farm=mountStrawberryGarden({container:$('orchard'),store:progressStore,onHome:home,onFruitGame:()=>garden(true)});$('loading').hidden=true;home();arrival=mountArrival({onComplete:async()=>{if(sessionStorage.getItem('popa.preview.active')!=='1')localStorage.setItem('popa.arrival.v6.seen','1');await mountSelectedCharacter();refreshProfile();home();}});$('arrival-revisit').onclick=()=>arrival.open(true);if(!new URLSearchParams(location.search).has('garden')&&!new URLSearchParams(location.search).has('gardenEditor')&&!new URLSearchParams(location.search).has('fruitEditor'))arrival.open(new URLSearchParams(location.search).get('newPlayer')==='1'||new URLSearchParams(location.search).get('onboarding')==='1');if(new URLSearchParams(location.search).get('gardenEditor')==='1'||new URLSearchParams(location.search).get('garden')==='1')garden();if(new URLSearchParams(location.search).get('fruitEditor')==='1')garden(true);window.popaLoading?.ready();requestAnimationFrame(tick);if(new URLSearchParams(location.search).get('interactionPreview')==='sofa')approachItem(roomFurniture.items.find(i=>i.id==='sofa'),document.querySelector('[data-furniture="sofa"]'));}catch(error){window.popaLoading?.fail();$('loading').textContent='לא הצלחנו לטעון את הדמות. נסי לרענן את העמוד.';console.error(error);}
 window.addEventListener('pagehide',event=>{if(event.persisted){pause();return;}cancelInteraction();farm?.destroy();wardrobe?.destroy();popa?.destroy();});
 

@@ -26,7 +26,7 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
  if (!response.ok) throw Error('לא ניתן לטעון את השיחה עם מומו');
  const data = await response.json();
  const npc = document.createElement('button'); npc.type = 'button'; npc.id = 'milli-npc'; npc.className = 'story-npc'; npc.setAttribute('aria-pressed', 'false');
- const title = document.createElement('span'); title.className='story-npc-label'; title.textContent = 'לדבר עם מומו';
+ npc.setAttribute('aria-label','לדבר עם מומו');
  let characterView, avatar, player, restTimer;
  function scheduleRest() { clearTimeout(restTimer); if(world.id==='stage')return; restTimer=setTimeout(()=>{if(panel.hidden&&!npc.hidden)player?.play('rest');},24000); }
  if(data.npc.assembly){
@@ -43,7 +43,7 @@ export async function mountFirstMeeting({world, onApproach, onStart, onClose, on
   }
   npc.classList.add('story-npc-assembled');npc.append(avatar);
  } else if (data.npc.portrait) { const image = new Image(); image.src = new URL('../../' + data.npc.portrait, import.meta.url).href; image.alt = ''; npc.append(image); }
- npc.append(title); world.append(npc);
+ world.append(npc);
  const questButton = document.createElement('button'); questButton.type = 'button'; questButton.id = 'first-quest'; questButton.className = 'first-quest'; world.append(questButton);
  const {panel, close, status} = dialog;
  let returnFocus = npc;

@@ -15,7 +15,9 @@ with sync_playwright() as p:
    assert page.locator('#items img').count()>0
    assert page.locator('#items img').evaluate_all('(els)=>els.every(e=>e.complete&&e.naturalWidth>0)') or page.wait_for_function('Array.from(document.querySelectorAll("#items img")).every(e=>e.complete&&e.naturalWidth>0)')
   if scene=='wardrobe':
-   page.get_by_role('button',name='למדוד: שפית תות',exact=True).click();page.wait_for_function('document.querySelector("[data-outfit]")?.dataset.outfit==="uploaded-chef"');assert page.evaluate('JSON.parse(localStorage.getItem("popaProgressV1")).appearance.outfit')=='uploaded-chef'
+   for label in ['שפית תות','מעצבת שיער','תופרת','גננית','שליחת דואר','זמרת']:
+    assert page.get_by_role('button',name='🔒 '+label+' ·').is_disabled()
+   page.get_by_role('button',name='למדוד: שפית קלאסית',exact=True).click();page.wait_for_function('document.querySelector("[data-outfit]")?.dataset.outfit==="uploaded-starter-chef"');assert page.evaluate('JSON.parse(localStorage.getItem("popaProgressV1")).appearance.outfit')=='uploaded-starter-chef'
  page.locator('[data-scene="bakery"]').click();count=page.locator('#objects button').count();page.locator('#items button').first.click();assert page.locator('#objects button').count()==count+1
  page.locator('#arrange').click();page.locator('#size').fill('250');page.locator('#size').dispatch_event('input');page.reload(wait_until='networkidle');page.wait_for_selector('#objects button');assert page.locator('#objects button').count()==count+1
  page.screenshot(path='/tmp/popa-uploaded-bakery.png')

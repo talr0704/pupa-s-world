@@ -1,5 +1,15 @@
 import {readSewn} from './sewn-storage.js';
 import { setOutfitBody } from '../shared/outfit-body.js?v=rounded-arms';
+const thresholds = new Map([
+  ['uploaded-chef',25], ['uploaded-salon',50], ['uploaded-tailor',75],
+  ['uploaded-gardener',100], ['uploaded-post',125], ['uploaded-singer',150]
+]);
+
+export function outfitLock(id, wallet) {
+  const goal=thresholds.get(id);
+  return goal && Math.max(wallet.coins,wallet.peak??0)<goal ? goal : 0;
+}
+
 // Fitted clothes use the same design canvas, artwork offsets and attachment transforms as the studio.
 export function sewnHangerPreview(partsArt){
   if(!partsArt?.length)return null;
@@ -32,7 +42,8 @@ export function sewnHangerPreview(partsArt){
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
   }catch(error){svg.remove();console.warn('Sewn wardrobe preview unavailable',error);return null;}
 }
-export async function createWardrobe(popa) {
+export async function createWardrobe(popa,store) {
+  const locked=id=>store && outfitLock(id,store.read().wallet);
   const response=await fetch(new URL('../assets/characters/popa/outfits/catalog.json?v=uploaded-sheets-11',import.meta.url));
   if(!response.ok)throw Error('Cannot load wardrobe catalogue');
   const catalog=await response.json(),looks=new Map();
@@ -66,6 +77,7 @@ export async function createWardrobe(popa) {
     raf=requestAnimationFrame(follow);
   }
   async function wear(id,{fabric,print='none'}={}){
+    if(locked(id))throw Error('Outfit is locked');
     const token=++request;
     if(id==='default'){clear();setOutfitBody(character,false);selected=id;character.dataset.outfit=id;return;}
     const custom=sewn.find(g=>g.customId===id);
@@ -94,5 +106,5 @@ export async function createWardrobe(popa) {
     for(const id of new Set([...(item.fit.hiddenBase??[]),'flower']))if(baseVisibility.has(id))baseGroups.get(id).style.visibility='hidden';
     setOutfitBody(character,true);mounted=prepared;for(const part of mounted)character.append(part.outer);popa.root.style.overflow='visible';selected=id;character.dataset.outfit=id;follow();
   }
-  return {wear,async refresh(){sewn=await readSewn();},get selected(){return selected;},destroy(){request++;clear();setOutfitBody(character,false);},get looks(){return [...looks.keys(),...sewn.map(g=>g.customId)]},get entries(){return [...sewn.map((g,i)=>({id:g.customId,label:"בגד שתפרתי "+(i+1),fitted:true,garments:g.partsArt,previewAsset:sewnHangerPreview(g.partsArt)})),...[...looks].map(([id,{look}])=>({id,label:look.label,fitted:!!look.placements,garments:look.parts.filter(p=>/^(pajama|dress|coat|shirt|sweater|jacket|vest|cape|skirt)_body$/.test(p.id)).map(p=>({...p,asset:p.renderAsset??p.asset}))}))]}};
+  return {wear,async refresh(){sewn=await readSewn();},get selected(){return selected;},destroy(){request++;clear();setOutfitBody(character,false);},get looks(){const wallet=store?.read().wallet;return [...[...looks.keys()].filter(id=>!wallet||!outfitLock(id,wallet)),...sewn.map(g=>g.customId)]},get entries(){const wallet=store?.read().wallet;return [...sewn.map((g,i)=>({id:g.customId,label:"בגד שתפרתי "+(i+1),fitted:true,garments:g.partsArt,previewAsset:sewnHangerPreview(g.partsArt)})),...[...looks].map(([id,{look}])=>({id,lock:wallet?outfitLock(id,wallet):0,label:look.label,fitted:!!look.placements,garments:look.parts.filter(p=>/^(pajama|dress|coat|shirt|sweater|jacket|vest|cape|skirt)_body$/.test(p.id)).map(p=>({...p,asset:p.renderAsset??p.asset}))}))]}};
 }

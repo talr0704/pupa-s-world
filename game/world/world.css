@@ -161,7 +161,6 @@ body[data-street-arranging=true] #street-controls { bottom: 178px; }
 
 /* Full panorama repeats horizontally as the longer street is explored; the image keeps its native 4:1 ratio. */
 #stage[data-scene=shops] #street-backdrop{background-size:auto 100%;background-repeat:repeat-x;background-position:left bottom}
-#stage[data-scene=shops] #objects [data-store=salon-front] .shop-door,#stage[data-scene=shops] #objects [data-store=manicure-front] .shop-door{left:65.9%;top:38%;width:17.7%;height:55%}
 #home-return{position:absolute;z-index:1000;left:14px;top:14px;min-height:35px;padding:7px 12px;border:2px solid #815333;border-radius:13px;background:#fff1d0;color:#66452d;font:700 14px Rubik,system-ui,sans-serif;box-shadow:0 3px 0 #7953384a;text-decoration:none;direction:rtl}
 #career-board{left:clamp(8px,2vw,22px);bottom:7px;width:min(265px,33vw);filter:drop-shadow(0 3px 4px #5b3b3555)}
 #career-board::after{display:none}

@@ -31,10 +31,18 @@ export function mountArrival({onComplete}){
    let advanced=false;
    const advance=()=>{if(advanced)return;advanced=true;forced=false;video.pause();if(progressStore.read().onboarding.stage==='complete'){panel.hidden=true;const done=onComplete?.();window.startSceneLoading?.()?.wait(done);return;}commit('intro');reveal()};
    const frame=document.createElement('iframe');frame.className='intro-wood';frame.src='assets/world/new/wood-frame.html';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
-   const video=document.createElement('video');video.className='arrival-video';video.src='assets/world/new/intro.mp4';video.autoplay=!window.popaLoading;video.muted=true;video.playsInline=true;video.preload='auto';video.controls=false;video.onended=advance;
+   const video=document.createElement('video');video.className='arrival-video';video.src='assets/world/new/intro.mp4';video.autoplay=false;video.muted=true;video.playsInline=true;video.preload='auto';video.controls=false;video.onended=advance;
    video.onerror=()=>{const replay=button('נסי להפעיל את הסרטון',()=>video.play());content.append(replay)};
    content.append(frame,video,button('דלגי על הפתיח',advance));
-   const playIntro=()=>{if(video.isConnected)video.play().catch(()=>{if(!video.isConnected)return;content.append(button('הפעילי את סרטון הפתיחה',()=>video.play()))});};
+   function playIntro(){
+    if(!video.isConnected)return;
+    const rotation=document.getElementById('rotate-phone');
+    if(rotation?.open){rotation.addEventListener('close',playIntro,{once:true});return;}
+    video.play().catch(error=>{
+     if(!video.isConnected||error.name==='AbortError'||rotation?.open)return;
+     video.controls=true;
+    });
+   }
    if(window.popaLoading)window.popaLoading.revealed.then(playIntro);else playIntro();
   }else if(step==='character'){
    const title=document.createElement('h1');title.textContent='עם מי נתחיל את הסיפור?';

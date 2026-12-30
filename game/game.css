@@ -95,3 +95,7 @@ footer a,footer button{font-size:13px;min-height:40px}.world-paths button{min-he
 /* Use the existing artwork glow rather than rectangular focus frames in the home. */
 .room-item:focus-visible,.rug-object:focus-visible,.editing-room .room-edit-selected{outline:none;outline-offset:0}
 .editing-room .room-edit-selected > img,.rug-object:focus-visible > img{filter:drop-shadow(0 0 5px #fff1ad)}
+
+.wardrobe-choices button[data-locked]{opacity:1;cursor:not-allowed}
+.wardrobe-choices [data-locked] .hanging-outfit{filter:saturate(.5);opacity:.72}
+.wardrobe-choices [data-locked] small{background:#fff1c7;color:#5c361f;font-weight:700;white-space:nowrap}

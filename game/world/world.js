@@ -4,15 +4,15 @@ import {chatWithNeighbor} from './street-chat.js?v=life1';
 import {createMomo,createMomoWardrobe} from '../momo.js';
 import {progressStore,readProfile,actionId} from '../progress/store.js?v=life1';
 import {createPopa} from '../../popa-browser.js?v=scene1';
-import {mountFirstMeeting} from '../story/first-meeting.js?v=life1';
+import {mountFirstMeeting} from '../story/first-meeting.js?v=street2';
 import {createLola,createLolaWardrobe} from '../lola.js';
-import {createWardrobe} from '../wardrobe.js?v=sewnfix1';
+import {createWardrobe} from '../wardrobe.js?v=coins1';
 import {createStreet,STREET_WIDTH,STREET_HEIGHT,CHARACTER_SCALE,WALK_Y,MOMO_X} from './street.js?v=13';
 const $=id=>document.getElementById(id),root=new URL('../../',import.meta.url);
 const locations={shops:'הרחוב והחנויות',bakery:'מטבח האפייה',tailor:'סטודיו התפירה',wardrobe:'בגדים חדשים',post:'בית הדואר', 'home-care':'טיפול בבית',party:'מסיבת תותים',achievements:'תגים ומטבעות',garden:'כלי הגינה'};
 const names={'salon-front':'מספרה','manicure-front':'ציפורניים','garden-gate':'לגינה','home-door':'הביתה','bed-frame':'ערוגה','watering-can':'משפך','strawberry':'תות','bowl':'קערה','whisk':'מטרפה','oven':'תנור','flour-bag':'קמח','egg':'ביצה','milk':'חלב','milk-jug':'כד חלב','fridge':'מקרר','door':'דלת','sponge':'בסיס עוגה','icing':'ציפוי','bakery-front':'מאפייה','tailor-front':'חנות תפירה','seed-bag':'זרעי תות','basket':'סל','apple':'תפוח','piping-bag':'שק זילוף','counter-frame':'ארונית מטבח','counter-top':'משטח עבודה','plant-grown':'שתיל תות','leaf':'עלה','flower':'פרח'};
 let catalog,scene='shops',group,page=0,objects=[],selected=null,editing=false,popa,wardrobe,street,arrival;
-const storefronts={'salon-front':{destination:'salon',color:'salon'},'manicure-front':{destination:'manicure',color:'manicure'},'garden-gate':{destination:'game',url:'game.html?garden=1',simple:true},
+const storefronts={'salon-front':{destination:'salon',staticDoor:true},'manicure-front':{destination:'manicure',staticDoor:true},'garden-gate':{destination:'game',url:'game.html?garden=1',simple:true},
  'bakery-front':{color:'coral',display:['07-baking-ingredients','sponge'],destination:'bakery'},
  'tailor-front':{color:'lilac',display:['17-storefronts','dress-form'],destination:'tailor'}
 };
@@ -80,7 +80,7 @@ function openStore(button){
  street.walkTo(worldX,worldY,()=>{
   if(!button.isConnected||editing)return;
   const finish=()=>location.assign(store.url??store.destination+'.html');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  if(store.staticDoor||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
 
   const motion=animateDoor(button);
   arrival=setTimeout(finish,Number(motion.effect.getTiming().duration)+100);
@@ -92,6 +92,7 @@ function fillStorefront(button,part,item){
  button.dataset.store=part.id;
  button.dataset.doorX=String(item.x/100*STREET_WIDTH+item.width*(part.id==='garden-gate'||part.id==='home-door'?0:.247));
  button.dataset.doorY=String(item.y/100*STREET_HEIGHT+item.width*part.size[1]/part.size[0]*.46);
+ if(store.staticDoor)return;
  if(part.id==='garden-gate'){
   button.querySelector('img').src='assets/world/new/gate.svg';
   const gate=document.createElement('iframe');
@@ -157,7 +158,7 @@ function shelf(){
  const parts=options.find(g=>g.id===group).parts,pages=Math.ceil(parts.length/10);page=Math.min(page,pages-1);$('page').textContent=`${page+1} / ${pages}`;$('previous').disabled=page===0;$('next').disabled=page===pages-1;$('items').replaceChildren();
  for(const part of parts.slice(page*10,page*10+10)){const b=document.createElement('button'),img=new Image();b.type='button';img.src=new URL(part.asset,root);img.alt='';b.append(img,document.createTextNode(names[part.id]??`פריט ${parts.indexOf(part)+1}`));b.onclick=()=>{add(part);message('הפריט נוסף לסצנה. אפשר להזיז ולשנות גודל במצב סידור.');};$('items').append(b);}
  $('fitting').hidden=scene!=='wardrobe';
- if(scene==='wardrobe'){for(const look of wardrobe.entries.filter(l=>l.id.startsWith('uploaded-')||l.id.startsWith('sewn-'))){const b=document.createElement('button');b.textContent='למדוד: '+look.label;b.onclick=async()=>{try{await wardrobe.wear(look.id);const result=progressStore.updateProfile(actionId('outfit'),state=>{state.outfit=look.id;});message(result.persisted?'הלבוש נשמר גם במשחק. אפשר להתאים אותו בסטודיו הבגדים.':'הלבוש מוצג כרגע. השמירה אינה זמינה בביקור הזה.');}catch{message('לא הצלחנו להציג את הלבוש.');}};$('items').prepend(b);}}
+ if(scene==='wardrobe'){for(const look of wardrobe.entries.filter(l=>l.id.startsWith('uploaded-')||l.id.startsWith('sewn-'))){const b=document.createElement('button');b.disabled=!!look.lock;b.textContent=look.lock?'🔒 '+look.label+' · '+look.lock+' מטבעות':'למדוד: '+look.label;b.onclick=async()=>{try{await wardrobe.wear(look.id);const result=progressStore.updateProfile(actionId('outfit'),state=>{state.outfit=look.id;});message(result.persisted?'הלבוש נשמר גם במשחק. אפשר להתאים אותו בסטודיו הבגדים.':'הלבוש מוצג כרגע. השמירה אינה זמינה בביקור הזה.');}catch{message('לא הצלחנו להציג את הלבוש.');}};$('items').prepend(b);}}
 }
 function syncStreetUI(){
  $('size').max=String(maxObjectWidth());
@@ -191,7 +192,7 @@ function navigate(id){if(scene!==id)window.startSceneLoading?.();if(!Object.hasO
 $('groups').onchange=()=>{group=$('groups').value;page=0;shelf();};$('previous').onclick=()=>{page--;shelf();};$('next').onclick=()=>{page++;shelf();};$('arrange').onclick=()=>{editing=!editing;$('arrange').setAttribute('aria-pressed',String(editing));clearTimeout(arrival);syncStreetUI();render();};
 for(const [id,field]of [['size','width'],['rotation','rotation']])$(id).oninput=()=>{const item=objects.find(o=>o.id===selected);if(item){item[field]=Number($(id).value);render();save();}};
 $('front').onclick=()=>{const item=objects.find(o=>o.id===selected);if(item){item.layer=Math.max(...objects.map(o=>o.layer))+1;render();save();}};$('remove').onclick=()=>{objects=objects.filter(o=>o.id!==selected);selected=null;render();save();};$('reset').onclick=()=>{initial();render();save();};
-try{const response=await fetch(new URL('assets/world/catalog.json',root));if(!response.ok)throw Error('catalog');catalog=await response.json();const profile=readProfile(),isLola=profile.character==='lola';$('popa').setAttribute('aria-label',isLola?'לולה':'פופה');popa=profile.character==='momo'?await createMomo($('popa'),{scale:innerHeight<520?.17:.32,autoplay:'idle'}):isLola?await createLola($('popa'),{scale:innerHeight<520?.17:.32,autoplay:'idle'}):await createPopa($('popa'),{scale:innerHeight<520?.17:.32,autoplay:'idle'});wardrobe=profile.character==='momo'?await createMomoWardrobe():isLola?await createLolaWardrobe(popa):await createWardrobe(popa);const worn=profile.outfit;if(wardrobe.looks.includes(worn))await wardrobe.wear(worn);mountCareerBoard();
+try{const response=await fetch(new URL('assets/world/catalog.json',root));if(!response.ok)throw Error('catalog');catalog=await response.json();const profile=readProfile(),isLola=profile.character==='lola';$('popa').setAttribute('aria-label',isLola?'לולה':'פופה');popa=profile.character==='momo'?await createMomo($('popa'),{scale:innerHeight<520?.17:.32,autoplay:'idle'}):isLola?await createLola($('popa'),{scale:innerHeight<520?.17:.32,autoplay:'idle'}):await createPopa($('popa'),{scale:innerHeight<520?.17:.32,autoplay:'idle'});wardrobe=profile.character==='momo'?await createMomoWardrobe():isLola?await createLolaWardrobe(popa):await createWardrobe(popa,progressStore);const worn=profile.outfit;if(wardrobe.looks.includes(worn))await wardrobe.wear(worn);mountCareerBoard();
  street=createStreet({stage:$('stage'),actor:$('popa'),popa,controls:$('street-controls'),enterNearest,onManualMove:cancelArrival});
  document.addEventListener('popa:scene-edit',event=>{
   clearTimeout(arrival);
@@ -208,6 +209,8 @@ try{const response=await fetch(new URL('assets/world/catalog.json',root));if(!re
 window.addEventListener('pagehide',event=>{if(event.persisted)return;clearTimeout(arrival);street?.destroy();wardrobe?.destroy();popa?.destroy();});
 
 async function mountStreetNPCs(){
+ // Each drawing has different margins inside its frame. Scale the entire rig.
+ const lolaScale=CHARACTER_SCALE*1.18, momoScale=CHARACTER_SCALE*.91;
  const layer=document.createElement('div');layer.id='street-npcs';$('stage').append(layer);
  const actor=document.createElement('button');actor.type='button';actor.className='street-npc';actor.setAttribute('aria-label','שיחה עם '+(readProfile().character==='lola'?'פופה':'לולה'));layer.append(actor);
  const isLola=readProfile().character!=='lola';const npc=await (isLola?createLola:createPopa)(actor,{scale:.25,autoplay:'walk'});
@@ -217,7 +220,7 @@ async function mountStreetNPCs(){
   cancelArrival();
   street.walkTo(x-110,WALK_Y,()=>chatWithNeighbor(dialog,actor,npc,label,careerInfo,renderCareerBoard));
  };
- function frame(t){if(!layer.isConnected)return;layer.hidden=scene!=='shops';const dt=Math.min(50,t-(last||t));last=t;if(!dialog.panel.hidden){requestAnimationFrame(frame);return;}x+=dir*dt*.035;if(x>STREET_WIDTH*.43||x<STREET_WIDTH*.30){dir*=-1;}const scale=parseFloat($('stage').style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const top=parseFloat($('stage').style.getPropertyValue('--street-top'))||0;actor.style.left=x*scale+'px';actor.style.top=top+WALK_Y*scale+'px';npc.setScale(scale*CHARACTER_SCALE);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+ function frame(t){if(!layer.isConnected)return;layer.hidden=scene!=='shops';const dt=Math.min(50,t-(last||t));last=t;if(!dialog.panel.hidden){requestAnimationFrame(frame);return;}x+=dir*dt*.035;if(x>STREET_WIDTH*.43||x<STREET_WIDTH*.30){dir*=-1;}const scale=parseFloat($('stage').style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const top=parseFloat($('stage').style.getPropertyValue('--street-top'))||0;actor.style.left=x*scale+'px';actor.style.top=top+(WALK_Y+(isLola?24:0))*scale+'px';npc.setScale(scale*(isLola?lolaScale:CHARACTER_SCALE));requestAnimationFrame(frame)}requestAnimationFrame(frame);
  if(readProfile().character==='momo')return;
  let momoX=MOMO_X, direction=1, previous=0;
  const quest=await mountFirstMeeting({dialog,world:$('stage'),onApproach:()=>{cancelArrival();street.walkTo(momoX-110,WALK_Y,()=>quest.beginConversation())},onStart(){},onClose(){quest.walk()},onProgress:renderCareerBoard});quest.setVisible(true);quest.walk();const momo=$('milli-npc');momo.style.cssText='position:absolute;right:auto;bottom:auto;transform:translate(-50%,-96%);z-index:905'; const updateMomo=(now=performance.now())=>{
@@ -229,5 +232,5 @@ async function mountStreetNPCs(){
    if(avatar)avatar.style.scale=direction+' 1';
   }
   previous=now;
-  const stage=$('stage');const scale=parseFloat(stage.style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const camera=parseFloat(stage.style.getPropertyValue('--street-x'))||0;const top=parseFloat(stage.style.getPropertyValue('--street-top'))||0;momo.hidden=scene!=='shops';momo.style.left=(momoX*scale+camera)+'px';momo.style.top=(top+WALK_Y*scale)+'px';momo.style.width=(440*CHARACTER_SCALE*.86*scale)+'px';momo.style.height=(475*CHARACTER_SCALE*.86*scale)+'px';requestAnimationFrame(updateMomo)};updateMomo();$('first-quest').hidden=true;
+  const stage=$('stage');const scale=parseFloat(stage.style.getPropertyValue('--street-width'))/STREET_WIDTH||1;const camera=parseFloat(stage.style.getPropertyValue('--street-x'))||0;const top=parseFloat(stage.style.getPropertyValue('--street-top'))||0;momo.hidden=scene!=='shops';momo.style.left=(momoX*scale+camera)+'px';momo.style.top=(top+WALK_Y*scale)+'px';momo.style.width=(440*momoScale*scale)+'px';momo.style.height=(475*momoScale*scale)+'px';requestAnimationFrame(updateMomo)};updateMomo();$('first-quest').hidden=true;
 }

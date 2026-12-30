@@ -124,7 +124,7 @@ export function initialState() {
  return {
   version: 1, revision: 0, updatedAt: 0,
   life:newLife(counters()),
-  wallet: {coins: 0}, inventory: {},
+  wallet: {coins: 0, peak: 0}, inventory: {},
   home: {rug: false, house: null}, appearance: {outfit: 'default',outfits:{popa:'default',lola:'default'}},
   onboarding: {stage: 'intro', character: 'popa', career: null},
   career: {sales: {chef: 0, beautician: 0, hairdresser: 0, farmer: 0, designer: 0}},
@@ -148,6 +148,7 @@ export function validateState(state) {
  if(record(state.career.sales))for(const id of CAREERS)state.career.sales[id] ??= 0;
  require(count(state.revision) && timestamp(state.updatedAt), 'Invalid progress revision');
  require(record(state.wallet) && count(state.wallet.coins), 'Invalid wallet');
+ state.wallet.peak = Math.max(state.wallet.coins, count(state.wallet.peak) ? state.wallet.peak : 0);
  quantities(state.inventory);
  require(typeof state.home?.rug === 'boolean' && (state.home.house===null||HOUSES.includes(state.home.house)) && identifier(state.appearance?.outfit)&&identifier(state.appearance.outfits.popa)&&identifier(state.appearance.outfits.lola), 'Invalid home or outfit');
  require(['intro','character','house','career','complete'].includes(state.onboarding?.stage)&&['popa','lola','mao','momo'].includes(state.onboarding?.character)&&(state.onboarding.career===null||CAREERS.includes(state.onboarding.career)), 'Invalid onboarding');
@@ -200,7 +201,7 @@ export function migrateLegacy(legacy = {}) {
  if (!record(legacy)) return state;
  if(Object.keys(legacy).length){state.onboarding.stage='complete';state.home.house='coastal';}
  for (const key of ['coins', 'best', 'rounds']) if (count(legacy[key])) {
-  if (key === 'coins') state.wallet.coins = legacy[key]; else state.activities.garden[key] = legacy[key];
+  if (key === 'coins') state.wallet.peak = state.wallet.coins = legacy[key]; else state.activities.garden[key] = legacy[key];
  }
  state.home.rug = legacy.rug === true;
  if (identifier(legacy.outfit)){state.appearance.outfit = legacy.outfit;state.appearance.outfits.popa=legacy.outfit;}

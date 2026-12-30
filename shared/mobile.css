@@ -1,0 +1,116 @@
+#rotate-phone {
+  position:fixed;inset:0;margin:auto;width:min(86vw,360px);max-height:92dvh;
+  padding:30px 18px;border:4px solid #855033;border-radius:32px;
+  text-align:center;font:16px/1.45 Rubik,Arial,sans-serif;color:#603c2b;
+  background:#fff6e4;box-shadow:0 7px #a97451,0 20px 45px #6d40333b;
+  box-sizing:border-box;overscroll-behavior:contain;
+}
+#rotate-phone::backdrop{background:radial-gradient(ellipse at bottom,#ffe5c9,#fad9df 45%,#b7dbf5)}
+#rotate-phone h2{font:700 clamp(20px,5.8vw,25px)/1.3 Rubik,Arial,sans-serif;margin:12px 0 6px}
+#rotate-phone p{margin:0 0 18px;font-size:16px}
+#rotate-phone small{display:block;color:#795846;font:14px/1.5 Rubik,Arial,sans-serif}
+@media (orientation:landscape) and (max-height:600px) {
+  html #arrival-panel[data-step=house]{padding:6px;overflow:auto}
+  html #arrival-panel[data-step=house] .arrival-dialog{
+    width:min(97vw,calc(177.78dvh + 140px));max-height:98dvh;
+    padding:6px 10px 10px;border-width:3px;border-radius:20px;box-shadow:0 4px #704932;
+  }
+  html #arrival-panel[data-step=house] h1{margin:0 0 5px;font-size:clamp(17px,5.7dvh,26px);line-height:1.2}
+  #arrival-panel .arrival-house-scene{
+    grid-template-columns:clamp(155px,25vw,230px) minmax(0,1fr);
+    align-items:center;gap:8px;min-height:0;
+  }
+  #arrival-panel .arrival-house-map{width:min(100%,calc((100dvh - 79px) * 1.77778));justify-self:center;min-width:0;min-height:0;border-radius:15px}
+  #arrival-panel .arrival-map-house strong{white-space:nowrap;padding:3px 5px;font-size:clamp(10px,1.45vw,14px)}
+  #arrival-panel .arrival-realtor{align-self:center;flex-direction:column;width:100%;margin:0;gap:2px}
+  #arrival-panel .arrival-realtor-actor{height:min(40dvh,205px);width:100%;overflow:visible}
+  #arrival-panel .arrival-realtor-actor .lola-browser{transform:scale(.68);transform-origin:center bottom;margin:0}
+  #arrival-panel .arrival-realtor p{font-size:clamp(11px,3.3dvh,15px);line-height:1.25;margin:0;padding:6px;border:2px solid #87573c;border-radius:14px;box-shadow:0 3px #af8060}
+  #stage #career-board{left:max(9px,env(safe-area-inset-left));width:min(17vw,134px);bottom:6px}
+  #stage #career-board-toggle{height:clamp(53px,16dvh,80px)}
+  #stage #career-board-body{
+    box-sizing:border-box;width:min(410px,65vw);max-height:calc(100dvh - 16dvh - 24px);
+    margin:0 0 4px;padding:9px 12px;font-size:13px;line-height:1.25;border-width:3px;
+    touch-action:pan-y;overflow-y:auto;
+  }
+  body:has(#career-board-body:not([hidden])) #status{display:none}
+  #stage #career-board:has(#career-board-body:not([hidden])){z-index:1010}
+  #stage:has(#career-board-body:not([hidden])) #home-return{left:auto;right:max(10px,env(safe-area-inset-right));top:58px}
+  #stage #career-list{display:grid;grid-template-columns:1fr .85fr .95fr .85fr 1.3fr;gap:3px}
+  #stage #career-list[hidden]{display:none}
+  #stage #career-list button{font-size:12px;padding:2px;line-height:1.15;min-height:37px}
+  #stage #career-board-body :is(p,strong){margin:4px 0}
+  #stage #career-target{max-width:32vw;width:max-content}
+  body #worldExit{left:max(6px,env(safe-area-inset-left));top:6px;font-size:12px;padding:6px 9px;line-height:1.3;max-width:130px}
+  body:has(.wrap #room)>header{
+    left:auto!important;right:max(5px,env(safe-area-inset-right))!important;top:50%!important;
+    transform:translateY(-50%);height:auto!important;width:auto!important;
+    flex-direction:column;align-items:center;max-height:96dvh
+  }
+  body:has(.wrap #room)>header>button{width:34px!important;min-height:32px!important}
+  body main.wrap:has(#room){--scene-h:min(100dvh,74.074vw);--scene-w:calc(var(--scene-h)*1.35);background:linear-gradient(#ecaa78,#ffd1b4 42%,#ffa477 42%,#ffaf7a 80%,#ea9557 80%,#ffbb78)!important}
+  body main.wrap:has(#room)::before{background-repeat:no-repeat!important}
+  #studio[data-open] .book{box-sizing:border-box;max-width:calc(100vw - 26px);max-height:94dvh;padding:8px 44px 8px 8px;overflow:hidden}
+  #studio[data-open] #closeBook{right:5px;top:8px;width:34px;height:34px}
+  #studio[data-open] .page{box-sizing:border-box;width:min(74vw,610px);max-height:calc(94dvh - 24px);padding:12px 16px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+  #studio[data-open] .page h3{font-size:19px;margin:0 0 6px}
+  #studio[data-open=fabric] .page:has(#swatches){display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:12px;align-content:start}
+  #studio[data-open=fabric] #swatches{grid-column:1;grid-row:2/5;align-content:start;gap:4px}
+  #studio[data-open=fabric] #swatches button{height:clamp(28px,8dvh,40px);min-height:0;padding:1px;font-size:11px}
+  #studio[data-open=fabric] #partFabric{grid-column:1;grid-row:5;margin:5px 0!important;padding:5px!important}
+  #studio[data-open=fabric] .page>label,#studio[data-open=fabric] .page>select,#studio[data-open=fabric] .fabricControls{grid-column:2;min-width:0;margin:3px 0}
+  #studio[data-open=fabric] .page>label:first-of-type{grid-row:1}
+  #studio[data-open=fabric] #print{grid-row:2}
+  #studio[data-open=fabric] .page>label:nth-of-type(2){grid-row:3}
+  #studio[data-open=fabric] #material{grid-row:4}
+  #studio[data-open=fabric] .fabricControls{grid-row:5}
+  body:has(#studio[data-open]) #worldExit{visibility:hidden}
+}
+@media (orientation:landscape) and (max-height:360px){
+  #arrival-panel .arrival-realtor-actor .lola-browser{transform:scale(.52)}
+  #arrival-panel .arrival-realtor-actor{height:34dvh}
+}
+@media (orientation:landscape) and (max-height:360px) {
+  #studio[data-open=fabric] .page:has(#swatches){font-size:13px;padding:10px 14px;column-gap:9px}
+  #studio[data-open=fabric] .page h3{font-size:16px;margin:0 0 3px}
+  #studio[data-open=fabric] .page select{height:32px;padding:3px 6px;font-size:13px}
+  #studio[data-open=fabric] .fabricControls label{margin:2px 0;font-size:12px}
+  #studio[data-open=fabric] .fabricControls input[type=range]{width:46%}
+  #studio[data-open=fabric] #copyFabric{padding:5px}
+}
+
+/* Keep polish, paw and finishing tools in separate touch areas. */
+@media (orientation:landscape) and (max-height:600px){
+  #scene .care-note{width:54%;top:3px;padding:4px 9px}
+  #scene .care-note strong{font-size:13px}
+  #scene .care-note p{font-size:11px;margin:2px 0}
+  #scene .care-note progress{margin:2px auto}
+  #scene .work-area{inset:64px 24% 52px 32%;grid-template-rows:minmax(0,1fr)}
+  #scene #overview{min-height:0;grid-template-rows:minmax(0,1fr)}
+  #scene #paw-frame{height:100%;margin:0;max-height:100%;width:auto}
+  #scene .paw-note{display:none}
+  #scene #bottles{left:3%;top:10dvh;bottom:auto;transform:none;grid-template-columns:repeat(3,46px);width:auto;gap:2px}
+  #scene .polish-bottle{width:46px;height:min(19dvh,82px)}
+  #scene .bottle-unit{left:3px;transform:scale(.126)}
+  #scene .brush-width-buttons{left:3%;top:49dvh;bottom:auto;transform:none;gap:3px}
+  #scene .brush-width-buttons button{font-size:12px;min-height:32px;padding:4px 9px}
+  #scene .care-tools{bottom:17dvh;left:1%;transform:none;padding:5px;gap:3px}
+  #scene .care-tools button{width:min(7vw,57px);height:17dvh}
+  #scene .care-tools button>img{height:11dvh}
+  #scene .care-tools span{font-size:10px;padding:1px}
+  #scene .finishing{right:1%;top:18dvh;width:21%;max-height:80dvh;overflow:auto;touch-action:pan-y}
+  #scene #dryer{height:22dvh;width:100%}
+  #scene #dryer img{height:16dvh}
+  #scene #stickers{display:grid;grid-template-columns:repeat(2,40px);justify-content:center;margin-top:3px}
+  #scene #stickers button{width:38px;height:36px}
+  #scene #detail{padding:36px 0 0}
+  #scene #nail-strip{top:0;left:60%;gap:3px}
+  #scene #nail-strip button{width:30px;height:36px}
+  #scene #back-paw{left:0;top:0;max-width:25%;font-size:10px;white-space:normal;padding:4px}
+  #scene .nail-desk{height:96%;max-width:95%}
+  #scene .session-actions{bottom:5px;max-width:78%;flex-wrap:nowrap}
+}
+@media (orientation:landscape) and (max-height:600px){
+  #scene #completion{inset:5px auto auto 3px;width:22%;font-size:clamp(9px,1.3vw,12px);line-height:1.2;margin:0;text-align:center}
+  #scene #companion{bottom:2px;left:5px;width:9vw;height:15dvh}
+}
