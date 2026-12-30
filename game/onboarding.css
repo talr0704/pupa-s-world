@@ -106,3 +106,21 @@
   .career-options small{font-size:3.6cqw}
   .arrival-dialog:has(.career-options)::before,.arrival-dialog:has(.career-options)::after{width:24vw;bottom:1%}
 }
+
+.character-portrait > .momo-browser { top: 5%; overflow: visible; }
+.character-options .arrival-choice:disabled {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  outline: none;
+  border-color: #aa8c74;
+  box-shadow: 0 6px #b7997f;
+}
+.character-options :disabled .character-portrait { filter: saturate(.55); }
+.character-options :disabled small {
+  background: #76513b;
+  color: #fff8e6;
+  border-radius: 1em;
+  padding-inline: 1em;
+  font-weight: 700;
+}

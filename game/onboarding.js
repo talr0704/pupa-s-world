@@ -31,9 +31,13 @@ export function mountArrival({onComplete}){
    const title=document.createElement('h1');title.textContent='עם מי נתחיל את הסיפור?';
    const cards=document.createElement('div');cards.className='arrival-options character-options';
    for(const [name,label,create] of [['popa','פופה',createPopa],['lola','לולה',createLola],['momo','מומו',createMomo]]){
-    const b=document.createElement('button');b.className='arrival-choice';b.type='button';b.innerHTML=`<span class="character-portrait"></span><strong>${label}</strong><small>להתחלת ההרפתקה</small>`;
-    const portrait=b.querySelector('.character-portrait');b.onclick=()=>{commit('character',name);reveal()};cards.append(b);
-    create(portrait,{scale:.32,autoplay:'idle'}).then(actor=>{if(portrait.isConnected)previews.push(actor);else actor.destroy()}).catch(console.error);
+    const b=document.createElement('button');b.className='arrival-choice';b.type='button';
+    b.disabled=name!=='popa';
+    b.innerHTML=`<span class="character-portrait"></span><strong>${label}</strong><small>${b.disabled?'בקרוב':'להתחלת ההרפתקה'}</small>`;
+    const portrait=b.querySelector('.character-portrait');
+    if(!b.disabled)b.onclick=()=>{commit('character',name);reveal()};
+    cards.append(b);
+    create(portrait,{scale:name==='momo'?0.265:0.32,autoplay:'idle'}).then(actor=>{if(portrait.isConnected)previews.push(actor);else actor.destroy()}).catch(console.error);
    }
    content.append(title,cards);
   }else if(step==='house'){

@@ -14,7 +14,7 @@ import { createPopa } from '../popa-browser.js?v=scene1';
 import {createLola,createLolaWardrobe} from './lola.js';
 import { POPA_CLIPS } from '../popa-clips.js';
 import { GardenRound } from './garden-round.js';
-import {mountArrival} from './onboarding.js?v=14';
+import {mountArrival} from './onboarding.js?v=15';
 const $ = id => document.getElementById(id);
 const initialProgress=progressStore.initialize();if(!initialProgress.persisted)$('save-status').textContent='שמירה אינה זמינה — ההתקדמות בביקור הזה זמנית';
 let profile = readProfile();
