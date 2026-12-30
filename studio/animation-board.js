@@ -1,5 +1,5 @@
 const cards=document.getElementById('animation-cards'),status=document.getElementById('board-status');
-const github=path=>'https://github.com/talr0704/animation_studio/blob/main/'+path;
+const github=path=>'https://github.com/talr0704/pupa-s-world/blob/main/'+path;
 function addCard({label,editor,files,note}){
  const card=document.createElement('article');card.className='animation-card';const heading=document.createElement('h2');heading.textContent=label;const explanation=document.createElement('p');explanation.textContent=note;const nav=document.createElement('nav'),link=document.createElement('a');link.href=editor;link.textContent='פתיחת לוח העריכה';nav.append(link);card.append(heading,explanation,nav);
  for(const file of files){const row=document.createElement('div');row.className='animation-file';const title=document.createElement('strong');title.textContent=file.label;const path=document.createElement('code');path.textContent=file.path;const open=document.createElement('a');open.href=github(file.path);open.target='_blank';open.rel='noopener';open.textContent='הקובץ בגיטהאב ↗';const copy=document.createElement('button');copy.type='button';copy.textContent='העתקת הנתיב';copy.onclick=async()=>{try{await navigator.clipboard.writeText(file.path);status.textContent='הועתק: '+file.path;}catch{status.textContent='העתיקי את הנתיב המוצג בכרטיס.';}};row.append(title,path,open,document.createTextNode(' '),copy);card.append(row);}
@@ -7,6 +7,8 @@ function addCard({label,editor,files,note}){
 }
 try{
  const response=await fetch(new URL('../assets/catalog.json',import.meta.url));if(!response.ok)throw Error('הקטלוג לא נטען');const catalog=await response.json();
+ const loading=catalog.scenes.find(s=>s.id==='loading');
+ if(loading)addCard({label:'מסך טעינה — פופה וכדור הארץ',editor:loading.animationEditor,files:[{label:'תנועה ומיקום',path:loading.sceneMotion}],note:'בחרי בסיבוב כדור הארץ כדי לכוון את המיקום והקצב.'});
  addCard({label:'דלת הגינה והשלטים',editor:'game.html?gardenEditor=1',files:[{label:'מיקום, גודל ושני מצבי הדלת',path:'assets/scenes/garden/layout/signs.json'}],note:'עריכה בתוך הגינה, עם מצב סגור וחצי־פתוח. הקובץ משמש ישירות במשחק. ההורדה נקראת signs.json; מחליפים את הקובץ הקיים בנתיב המוצג.'});
  for(const entry of catalog.props.filter(p=>p.editable&&p.assembly&&p.animation))addCard({label:entry.label??entry.id,editor:entry.category==='furniture'?'game.html?animationEdit=1':'salon.html?animationEdit=1',files:[{label:'עריכה בתוך מסך המשחק',path:`assets/scenes/${entry.category==='furniture'?'home':'salon'}/animations/in-scene.json`}],note:'הלוח נפתח על מסך המשחק. בחרי את הפעולה, החלק והזמן, וגררי בסצנה עצמה.'});
  addCard({label:'פופה — תנועות הדמות',editor:'game.html?animationEdit=1',files:[{label:'תנועות בתוך הבית',path:'assets/scenes/home/animations/in-scene.json'}],note:'בחרי תנועת פופה על רקע הבית, ואז חלק וזמן. השינויים מיוצאים לקובץ הסצנה.'});

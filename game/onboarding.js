@@ -15,18 +15,27 @@ export function mountArrival({onComplete}){
  const commit=(action,value)=>progressStore.commit(actionId('arrival'),{setup:{action,value}});
  const button=(label,action)=>{const b=document.createElement('button');b.type='button';b.className='arrival-action';b.textContent=label;b.onclick=action;return b;};
  function reveal(){
+  const loader=window.startSceneLoading?.();
+  const wait=task=>loader ? loader.wait(task) : task.catch(console.error);
   realtorActor?.destroy();realtorActor=null;previews.forEach(p=>p.destroy());previews=[];
   const step=forced?'intro':progressStore.read().onboarding.stage;
-  if(step==='complete'){panel.hidden=true;onComplete?.();return;}
+  if(step==='complete'){panel.hidden=true;const done=onComplete?.();window.startSceneLoading?.()?.wait(done);return;}
   panel.hidden=false;panel.dataset.step=step;content.replaceChildren();
+  const art={house:['world/new/map.webp'],career:['scenes/arrival/careers.webp','scenes/arrival/garland.svg','scenes/home/background/coastal-room.png']};
+  for(const path of art[step]??[]){
+   const image=new Image();
+   image.src='assets/'+path;
+   wait(image.decode());
+  }
   if(step==='intro'){
    let advanced=false;
-   const advance=()=>{if(advanced)return;advanced=true;forced=false;video.pause();if(progressStore.read().onboarding.stage==='complete'){panel.hidden=true;onComplete?.();return;}commit('intro');reveal()};
+   const advance=()=>{if(advanced)return;advanced=true;forced=false;video.pause();if(progressStore.read().onboarding.stage==='complete'){panel.hidden=true;const done=onComplete?.();window.startSceneLoading?.()?.wait(done);return;}commit('intro');reveal()};
    const frame=document.createElement('iframe');frame.className='intro-wood';frame.src='assets/world/new/wood-frame.html';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
-   const video=document.createElement('video');video.className='arrival-video';video.src='assets/world/new/intro.mp4';video.autoplay=true;video.muted=true;video.playsInline=true;video.preload='auto';video.controls=false;video.onended=advance;
+   const video=document.createElement('video');video.className='arrival-video';video.src='assets/world/new/intro.mp4';video.autoplay=!window.popaLoading;video.muted=true;video.playsInline=true;video.preload='auto';video.controls=false;video.onended=advance;
    video.onerror=()=>{const replay=button('נסי להפעיל את הסרטון',()=>video.play());content.append(replay)};
    content.append(frame,video,button('דלגי על הפתיח',advance));
-   video.play().catch(()=>{if(!video.isConnected)return;content.append(button('הפעילי את סרטון הפתיחה',()=>video.play()))});
+   const playIntro=()=>{if(video.isConnected)video.play().catch(()=>{if(!video.isConnected)return;content.append(button('הפעילי את סרטון הפתיחה',()=>video.play()))});};
+   if(window.popaLoading)window.popaLoading.revealed.then(playIntro);else playIntro();
   }else if(step==='character'){
    const title=document.createElement('h1');title.textContent='עם מי נתחיל את הסיפור?';
    const cards=document.createElement('div');cards.className='arrival-options character-options';
@@ -37,7 +46,7 @@ export function mountArrival({onComplete}){
     const portrait=b.querySelector('.character-portrait');
     if(!b.disabled)b.onclick=()=>{commit('character',name);reveal()};
     cards.append(b);
-    create(portrait,{scale:name==='momo'?0.265:0.32,autoplay:'idle'}).then(actor=>{if(portrait.isConnected)previews.push(actor);else actor.destroy()}).catch(console.error);
+    wait(create(portrait,{scale:name==='momo'?0.265:0.32,autoplay:'idle'}).then(actor=>{if(portrait.isConnected)previews.push(actor);else actor.destroy()}));
    }
    content.append(title,cards);
   }else if(step==='house'){
@@ -53,7 +62,7 @@ export function mountArrival({onComplete}){
     b.onclick=()=>{commit('house',id);reveal()};cards.append(b);
    }
    const city=document.createElement('div');city.className='arrival-house-scene';city.append(realtor,cards);content.append(title,city);
-   createLola(actor,{scale:.48,realtor:true,autoplay:'wave',label:'לולה, סוכנת הנדל״ן'}).then(instance=>{if(actor.isConnected)realtorActor=instance;else instance.destroy()}).catch(console.error);
+   wait(createLola(actor,{scale:.48,realtor:true,autoplay:'wave',label:'לולה, סוכנת הנדל״ן'}).then(instance=>{if(actor.isConnected)realtorActor=instance;else instance.destroy()}));
   }else if(step==='career'){
    const title=document.createElement('h1');title.textContent='מה תרצי לעשות בעיר?';
    const copy=document.createElement('p');copy.textContent='בחרי קריירה להתחלה. בהמשך אפשר לעבור למסלול אחר.';

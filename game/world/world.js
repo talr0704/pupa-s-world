@@ -169,7 +169,7 @@ function syncStreetUI(){
  $('tailor-visit').hidden=scene!=='tailor';
  renderCareerBoard();
 }
-function navigate(id){if(!Object.hasOwn(locations,id))id='shops';clearTimeout(arrival);document.body.dataset.motionWorld=id;scene=id;$('stage').dataset.scene=id;group=null;page=0;selected=null;$('title').textContent=locations[id];history.replaceState(null,'','?scene='+id+(new URLSearchParams(location.search).get('animationEdit')==='1'?'&animationEdit=1':''));for(const b of $('locations').children)b.setAttribute('aria-current',String(b.dataset.scene===id));
+function navigate(id){if(scene!==id)window.startSceneLoading?.();if(!Object.hasOwn(locations,id))id='shops';clearTimeout(arrival);document.body.dataset.motionWorld=id;scene=id;$('stage').dataset.scene=id;group=null;page=0;selected=null;$('title').textContent=locations[id];history.replaceState(null,'','?scene='+id+(new URLSearchParams(location.search).get('animationEdit')==='1'?'&animationEdit=1':''));for(const b of $('locations').children)b.setAttribute('aria-current',String(b.dataset.scene===id));
  let hasSaved=false;try{const saved=JSON.parse(localStorage.getItem(key()));hasSaved=Array.isArray(saved);objects=hasSaved?saved.filter(o=>catalog.groups.some(g=>g.parts.some(p=>p.asset===o.asset))&&['x','y','width','rotation','layer'].every(k=>Number.isFinite(o[k]))&&o.width>=40&&o.width<=maxObjectWidth()&&o.x>=0&&o.x<=100&&o.y>=0&&o.y<=100).slice(0,60):[];}catch{objects=[];}
  if(scene==='shops'&&hasSaved){
   objects=objects.filter(item=>catalog.groups.flatMap(g=>g.parts).find(p=>p.asset===item.asset)?.id!=='home-door');
@@ -200,11 +200,11 @@ try{const response=await fetch(new URL('assets/world/catalog.json',root));if(!re
    if(popa.action==='walk')popa.play('idle');
   }
  });
- for(const [id,label]of Object.entries(locations)){const b=document.createElement('button');b.type='button';b.dataset.scene=id;b.textContent=label;b.onclick=()=>navigate(id);$('locations').append(b);}navigate(new URLSearchParams(location.search).get('scene')??'shops');mountStreetNPCs().catch(console.error);const observer=new ResizeObserver(()=>render());
+ for(const [id,label]of Object.entries(locations)){const b=document.createElement('button');b.type='button';b.dataset.scene=id;b.textContent=label;b.onclick=()=>navigate(id);$('locations').append(b);}navigate(new URLSearchParams(location.search).get('scene')??'shops');mountStreetNPCs().catch(console.error).finally(()=>window.popaLoading?.ready());const observer=new ResizeObserver(()=>render());
  observer.observe($('stage'));
  window.addEventListener('pagehide',event=>{if(!event.persisted)observer.disconnect();});
  window.addEventListener('pageshow',event=>{if(event.persisted)cancelArrival();});
-}catch(error){message('לא הצלחנו לטעון את הסצנה. נסי לרענן.');console.error(error);}
+}catch(error){window.popaLoading?.fail();message('לא הצלחנו לטעון את הסצנה. נסי לרענן.');console.error(error);}
 window.addEventListener('pagehide',event=>{if(event.persisted)return;clearTimeout(arrival);street?.destroy();wardrobe?.destroy();popa?.destroy();});
 
 async function mountStreetNPCs(){

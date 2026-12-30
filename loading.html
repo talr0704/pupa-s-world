@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="fetch" crossorigin href="assets/characters/popa/assembly.json">
+<link rel="modulepreload" href="popa-browser.js">
+<link rel="modulepreload" href="shared/scene-motion.js?v=loading1">
+<title>פופה בדרך</title>
+<link rel="stylesheet" href="popa-browser.css">
+<link rel="stylesheet" href="shared/loading.css">
+</head>
+<body>
+<canvas id="sceneCanvas" data-motion-part="planet" aria-hidden="true"></canvas>
+<div id="walker" data-motion-part="popa" aria-hidden="true"></div>
+<div id="loading-note" role="status">
+ <div id="caption">פופה בדרך אלייך…</div>
+ <div id="track"><div id="fill"></div></div>
+ <div id="percent" dir="ltr">5%</div>
+</div>
+<script type="module" src="shared/loading-view.js"></script>
+</body></html>

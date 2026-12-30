@@ -36,6 +36,11 @@
   ],
   "scenes": [
     {
+      "id": "loading",
+      "sceneMotion": "assets/scenes/loading/animations/in-scene.json",
+      "animationEditor": "loading.html?animationEdit=1"
+    },
+    {
       "id": "home",
       "assembly": "assets/scenes/home/furniture/layout.json",
       "sceneMotion": "assets/scenes/home/animations/in-scene.json",
