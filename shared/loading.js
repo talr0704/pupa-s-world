@@ -1,6 +1,6 @@
 // Run before the first scene markup, including on the streaming kitchen and tailor pages.
 (() => {
- const showAfterMs = 700;
+ const showAfterMs = 1000;
  const page = location.pathname.split('/').pop();
  function start(initial=false) {
  if(window.popaLoading)return window.popaLoading;
